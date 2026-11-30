@@ -64,6 +64,7 @@ class TiDBSupportedDatabase {
     // Connect & load sync from TiDB Cloud MySQL
     try {
       await initializeDatabaseSchema();
+      this._tableColumns = {};
       await this.syncFromTiDB();
     } catch (e) {
       console.error('[TiDB SYNC INIT ERROR]', e.message);
@@ -333,15 +334,28 @@ class TiDBSupportedDatabase {
         cleanRow.remarks = cleanRow.admin_remarks;
       }
 
-      // Filter only columns that physically exist in the TiDB table
-      const keys = Object.keys(cleanRow).filter(k => k !== 'id' && (!validCols || validCols.has(k)));
+      // Filter only columns that physically exist in the TiDB table (keep id if table requires it or it's explicitly set)
+      const keys = Object.keys(cleanRow).filter(k => (!validCols || validCols.has(k)) && cleanRow[k] !== undefined);
       if (keys.length === 0) return;
 
-      const values = keys.map(k => typeof cleanRow[k] === 'object' && cleanRow[k] !== null ? JSON.stringify(cleanRow[k]) : cleanRow[k]);
-      const placeholders = keys.map(() => '?').join(', ');
+      const formatVal = (k, v) => {
+        if ((k === 'created_at' || k === 'updated_at') && typeof v === 'string' && v.includes('T')) {
+          return v.slice(0, 19).replace('T', ' ');
+        }
+        return (typeof v === 'object' && v !== null) ? JSON.stringify(v) : v;
+      };
 
-      const sql = `INSERT INTO ${tableName} (${keys.join(', ')}) VALUES (${placeholders})`;
-      await pool.query(sql, values);
+      const values = keys.map(k => formatVal(k, cleanRow[k]));
+      const placeholders = keys.map(() => '?').join(', ');
+      const updateCols = keys.filter(k => k !== 'id').map(k => `${k} = VALUES(${k})`).join(', ');
+
+      const sql = updateCols
+        ? `INSERT INTO ${tableName} (${keys.join(', ')}) VALUES (${placeholders}) ON DUPLICATE KEY UPDATE ${updateCols}`
+        : `INSERT INTO ${tableName} (${keys.join(', ')}) VALUES (${placeholders})`;
+      const [result] = await pool.query(sql, values);
+      if (result && result.insertId && !row.id) {
+        row.id = result.insertId;
+      }
     } catch (e) {
       console.warn(`[TiDB SQL INSERT ERROR] ${tableName}:`, e.message);
     }
@@ -396,15 +410,28 @@ class TiDBSupportedDatabase {
       }
 
       // Filter only columns that exist in TiDB table
-      const keys = Object.keys(cleanUpdates).filter(k => !validCols || validCols.has(k));
+      const keys = Object.keys(cleanUpdates).filter(k => k !== 'id' && (!validCols || validCols.has(k)) && cleanUpdates[k] !== undefined);
       if (keys.length === 0) return;
 
+      const formatVal = (k, v) => {
+        if ((k === 'created_at' || k === 'updated_at') && typeof v === 'string' && v.includes('T')) {
+          return v.slice(0, 19).replace('T', ' ');
+        }
+        return (typeof v === 'object' && v !== null) ? JSON.stringify(v) : v;
+      };
+
       const setClause = keys.map(k => `${k} = ?`).join(', ');
-      const values = keys.map(k => typeof cleanUpdates[k] === 'object' && cleanUpdates[k] !== null ? JSON.stringify(cleanUpdates[k]) : cleanUpdates[k]);
+      const values = keys.map(k => formatVal(k, cleanUpdates[k]));
       values.push(id);
 
       const sql = `UPDATE ${tableName} SET ${setClause} WHERE id = ?`;
-      await pool.query(sql, values);
+      const [result] = await pool.query(sql, values);
+      if (result && result.affectedRows === 0) {
+        const memRow = (this.data[tableName] || []).find(r => r.id === id);
+        if (memRow) {
+          await this.persistInsertToTiDB(tableName, memRow);
+        }
+      }
     } catch (e) {
       console.warn(`[TiDB SQL UPDATE ERROR] ${tableName}:`, e.message);
     }

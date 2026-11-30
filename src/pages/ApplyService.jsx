@@ -1445,24 +1445,24 @@ export default function ApplyService() {
                   </div>
 
                   {/* BOTTOM ACTION AREA */}
-                  <div className="pt-6 border-t border-slate-100 flex items-center justify-between gap-4">
+                  <div className="pt-6 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={handleSaveDraft}
                       disabled={savingDraft}
-                      className="px-5 py-3.5 bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-bold text-xs sm:text-sm rounded-xl border border-slate-200/80 flex items-center gap-2 transition-colors"
+                      className="w-full sm:w-auto justify-center px-5 py-3.5 bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-bold text-xs sm:text-sm rounded-xl border border-slate-200/80 flex items-center gap-2 transition-colors"
                     >
-                      <Save className="w-4 h-4 text-orange-500" />
+                      <Save className="w-4 h-4 text-orange-500 shrink-0" />
                       <span>{savingDraft ? t.savingDraftText : t.saveDraftBtn}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={handleNextStep}
-                      className="px-6 sm:px-7 py-3 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2 group/btn"
+                      className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2 group/btn"
                     >
                       <span>{t.continueToDocuments}</span>
-                      <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-4 h-4 shrink-0 group-hover/btn:translate-x-1 transition-transform" />
                     </button>
                   </div>
 
@@ -1716,30 +1716,30 @@ export default function ApplyService() {
                     <button
                       type="button"
                       onClick={handlePrevStep}
-                      className="px-5 py-3.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-xs rounded-xl flex items-center gap-2 border border-slate-200/80"
+                      className="w-full sm:w-auto justify-center px-5 py-3.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-xs rounded-xl flex items-center gap-2 border border-slate-200/80"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-4 h-4 shrink-0" />
                       <span>{t.backToDetails}</span>
                     </button>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3">
                       <button
                         type="button"
                         onClick={handleSaveDraft}
                         disabled={savingDraft}
-                        className="px-4 py-3.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-xs rounded-xl border border-slate-200/80 flex items-center gap-2 transition-colors"
+                        className="w-full sm:w-auto justify-center px-4 py-3.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-xs rounded-xl border border-slate-200/80 flex items-center gap-2 transition-colors"
                       >
-                        <Save className="w-4 h-4 text-orange-500" />
+                        <Save className="w-4 h-4 text-orange-500 shrink-0" />
                         <span>{savingDraft ? t.savingDraftText : t.saveDraftBtn}</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={handleNextStep}
-                        className="px-8 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2 group/btn"
+                        className="w-full sm:w-auto justify-center px-6 sm:px-8 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2 group/btn"
                       >
                         <span>{t.continueToReview}</span>
-                        <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                        <ArrowRight className="w-4 h-4 shrink-0 group-hover/btn:translate-x-1 transition-transform" />
                       </button>
                     </div>
                   </div>

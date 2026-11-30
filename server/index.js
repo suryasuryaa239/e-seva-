@@ -349,6 +349,7 @@ const DEFAULT_SITE_SETTINGS = {
 };
 
 app.get('/api/settings', (req, res) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate');
   try {
     const list = db.all('site_settings');
     const settings = (list && list.length > 0) ? { ...DEFAULT_SITE_SETTINGS, ...list[0] } : { ...DEFAULT_SITE_SETTINGS };
@@ -945,6 +946,7 @@ app.get('/api/categories/:slug', (req, res) => {
 
 // Search Services & List All Services
 app.get('/api/services', (req, res) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate');
   const { query, search, category_id, category_slug, sort } = req.query;
   const searchTerm = (search || query || '').toLowerCase().trim();
   let services = db.all('services', s => s.is_active !== false);
