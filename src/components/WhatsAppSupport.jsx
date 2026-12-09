@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { MessageSquare, Share2, Send, X, ShieldCheck, FileText, Phone, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -8,11 +8,28 @@ export default function WhatsAppSupport() {
   const [shareDocModal, setShareDocModal] = useState(false);
   const [appIdInput, setAppIdInput] = useState('');
   const [userMsgInput, setUserMsgInput] = useState('');
+  const [whatsappNumber, setWhatsappNumber] = useState('919894059591');
   const location = useLocation();
   const { lang } = useLanguage();
 
-  // Support WhatsApp Number (Configurable - User Specified 6374889944)
-  const whatsappNumber = '919894059591'; 
+  useEffect(() => {
+    const loadWhatsApp = () => {
+      fetch('/api/settings')
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (data && data.social_whatsapp) {
+            const digits = String(data.social_whatsapp).replace(/[^0-9]/g, '');
+            if (digits.length >= 10) {
+              setWhatsappNumber(digits.length === 10 ? `91${digits}` : digits);
+            }
+          }
+        })
+        .catch(() => {});
+    };
+    loadWhatsApp();
+    window.addEventListener('site-settings-updated', loadWhatsApp);
+    return () => window.removeEventListener('site-settings-updated', loadWhatsApp);
+  }, []); 
 
   // Generate contextual WhatsApp message based on current page
   const getContextualChatMessage = () => {

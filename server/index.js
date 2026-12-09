@@ -345,7 +345,14 @@ const DEFAULT_SITE_SETTINGS = {
   service_form_bg: '#f8fafc',
   service_card_bg: '#ffffff',
   service_form_border: '#e2e8f0',
-  service_form_title_color: '#334155'
+  service_form_title_color: '#334155',
+  site_logo_url: '',
+  site_font_family: 'Inter',
+  site_font_size: '16px',
+  terms_content_en: '',
+  terms_content_ta: '',
+  privacy_content_en: '',
+  privacy_content_ta: ''
 };
 
 app.get('/api/settings', (req, res) => {
@@ -382,7 +389,14 @@ app.put('/api/admin/settings', authenticateAdmin, (req, res) => {
       service_form_bg,
       service_card_bg,
       service_form_border,
-      service_form_title_color
+      service_form_title_color,
+      site_logo_url,
+      site_font_family,
+      site_font_size,
+      terms_content_en,
+      terms_content_ta,
+      privacy_content_en,
+      privacy_content_ta
     } = req.body;
     const list = db.all('site_settings');
     const existing = (list && list.length > 0) ? list[0] : {};
@@ -406,6 +420,13 @@ app.put('/api/admin/settings', authenticateAdmin, (req, res) => {
       service_card_bg: service_card_bg !== undefined ? String(service_card_bg).trim() : (existing.service_card_bg || DEFAULT_SITE_SETTINGS.service_card_bg),
       service_form_border: service_form_border !== undefined ? String(service_form_border).trim() : (existing.service_form_border || DEFAULT_SITE_SETTINGS.service_form_border),
       service_form_title_color: service_form_title_color !== undefined ? String(service_form_title_color).trim() : (existing.service_form_title_color || DEFAULT_SITE_SETTINGS.service_form_title_color),
+      site_logo_url: site_logo_url !== undefined ? String(site_logo_url).trim() : (existing.site_logo_url || ''),
+      site_font_family: site_font_family !== undefined ? String(site_font_family).trim() : (existing.site_font_family || DEFAULT_SITE_SETTINGS.site_font_family),
+      site_font_size: site_font_size !== undefined ? String(site_font_size).trim() : (existing.site_font_size || DEFAULT_SITE_SETTINGS.site_font_size),
+      terms_content_en: terms_content_en !== undefined ? String(terms_content_en) : (existing.terms_content_en || ''),
+      terms_content_ta: terms_content_ta !== undefined ? String(terms_content_ta) : (existing.terms_content_ta || ''),
+      privacy_content_en: privacy_content_en !== undefined ? String(privacy_content_en) : (existing.privacy_content_en || ''),
+      privacy_content_ta: privacy_content_ta !== undefined ? String(privacy_content_ta) : (existing.privacy_content_ta || ''),
       updated_at: new Date().toISOString()
     };
 
@@ -419,6 +440,33 @@ app.put('/api/admin/settings', authenticateAdmin, (req, res) => {
     res.json({ message: 'Site, social media & footer settings updated successfully', settings: current });
   } catch (err) {
     res.status(500).json({ error: 'Failed to update site settings: ' + err.message });
+  }
+});
+
+// Admin Upload Portal Logo
+app.post('/api/admin/upload-logo', authenticateAdmin, upload.any(), async (req, res) => {
+  try {
+    const uploadedImg = req.file || (req.files && req.files.find(f => f.fieldname === 'logo' || f.fieldname === 'image' || (f.mimetype && f.mimetype.startsWith('image/'))));
+    if (!uploadedImg) {
+      return res.status(400).json({ error: 'Logo image file is required' });
+    }
+    let logo_url = '';
+    const fileBuffer = uploadedImg.buffer || (uploadedImg.path && fs.existsSync(uploadedImg.path) ? fs.readFileSync(uploadedImg.path) : null);
+    if (fileBuffer) {
+      logo_url = await storeUploadedFile({
+        buffer: fileBuffer,
+        originalname: uploadedImg.originalname,
+        mimetype: uploadedImg.mimetype,
+        filename: uploadedImg.filename,
+        subDir: 'branding'
+      });
+    }
+    if (!logo_url && uploadedImg.filename) {
+      logo_url = `/api/documents/preview-file/${uploadedImg.filename}`;
+    }
+    res.json({ message: 'Logo uploaded successfully', logo_url });
+  } catch (err) {
+    res.status(500).json({ error: 'Logo upload failed: ' + err.message });
   }
 });
 

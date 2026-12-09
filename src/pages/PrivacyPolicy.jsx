@@ -1,8 +1,29 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Lock, Eye, FileText, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function PrivacyPolicy() {
+  const { lang } = useLanguage();
+  const [customPrivacy, setCustomPrivacy] = useState({ en: '', ta: '' });
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data) {
+          setCustomPrivacy({
+            en: data.privacy_content_en || '',
+            ta: data.privacy_content_ta || ''
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const activeCustomText = lang === 'ta'
+    ? (customPrivacy.ta?.trim() || customPrivacy.en?.trim())
+    : (customPrivacy.en?.trim() || customPrivacy.ta?.trim());
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-4xl mx-auto space-y-8">
@@ -21,6 +42,12 @@ export default function PrivacyPolicy() {
 
         {/* Policy Content Body */}
         <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6 text-slate-700 text-xs sm:text-sm leading-relaxed">
+          {activeCustomText ? (
+            <div className="space-y-4 whitespace-pre-line text-slate-700 leading-relaxed">
+              {activeCustomText}
+            </div>
+          ) : (
+            <>
 
           {/* Section 1 */}
           <div className="space-y-2">
@@ -76,6 +103,8 @@ export default function PrivacyPolicy() {
               This platform provides private digital service assistance and dynamic application form processing. It is not an official government agency unless explicitly specified.
             </p>
           </div>
+            </>
+          )}
 
         </div>
 

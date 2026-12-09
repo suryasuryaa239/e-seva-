@@ -8,6 +8,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import NotificationBell from './NotificationBell';
+import { resolveMediaUrl } from '../utils/mediaUrl';
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -23,6 +24,23 @@ export default function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [navSearch, setNavSearch] = useState('');
+  const [siteLogoUrl, setSiteLogoUrl] = useState('');
+
+  useEffect(() => {
+    const loadLogo = () => {
+      fetch('/api/settings')
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (data && data.site_logo_url !== undefined) {
+            setSiteLogoUrl(data.site_logo_url || '');
+          }
+        })
+        .catch(() => {});
+    };
+    loadLogo();
+    window.addEventListener('site-settings-updated', loadLogo);
+    return () => window.removeEventListener('site-settings-updated', loadLogo);
+  }, []);
 
   const servicesMenuRef = useRef(null);
   const moreMenuRef = useRef(null);
@@ -105,8 +123,9 @@ export default function Navbar() {
           <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0 py-1">
             {/* EConnect Official Brand Logo */}
             <img 
-              src="/logo.png" 
+              src={siteLogoUrl ? resolveMediaUrl(siteLogoUrl) : '/logo.png'} 
               alt="EConnect" 
+              onError={(e) => { if (!e.currentTarget.src.endsWith('/logo.png')) e.currentTarget.src = '/logo.png'; }}
               className="w-10 h-10 sm:w-11 sm:h-11 object-contain rounded-xl drop-shadow-sm group-hover:scale-105 transition-transform shrink-0" 
             />
             

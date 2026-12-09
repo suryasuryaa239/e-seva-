@@ -289,8 +289,16 @@ export default function AdminDashboard() {
     service_form_bg: '#f8fafc',
     service_card_bg: '#ffffff',
     service_form_border: '#e2e8f0',
-    service_form_title_color: '#334155'
+    service_form_title_color: '#334155',
+    site_logo_url: '',
+    site_font_family: 'Inter',
+    site_font_size: '16px',
+    terms_content_en: '',
+    terms_content_ta: '',
+    privacy_content_en: '',
+    privacy_content_ta: ''
   });
+  const [uploadingLogo, setUploadingLogo] = useState(false);
   const [savingSiteSettings, setSavingSiteSettings] = useState(false);
 
   const fetchSiteSettings = async () => {
@@ -316,7 +324,14 @@ export default function AdminDashboard() {
           service_form_bg: data.service_form_bg || '#f8fafc',
           service_card_bg: data.service_card_bg || '#ffffff',
           service_form_border: data.service_form_border || '#e2e8f0',
-          service_form_title_color: data.service_form_title_color || '#334155'
+          service_form_title_color: data.service_form_title_color || '#334155',
+          site_logo_url: data.site_logo_url || '',
+          site_font_family: data.site_font_family || 'Inter',
+          site_font_size: data.site_font_size || '16px',
+          terms_content_en: data.terms_content_en || '',
+          terms_content_ta: data.terms_content_ta || '',
+          privacy_content_en: data.privacy_content_en || '',
+          privacy_content_ta: data.privacy_content_ta || ''
         });
       }
     } catch (e) {
@@ -340,6 +355,7 @@ export default function AdminDashboard() {
       const data = await res.json();
       if (res.ok) {
         addToast('Settings & Form Theme configuration saved successfully!', 'success');
+        window.dispatchEvent(new Event('site-settings-updated'));
       } else {
         addToast(data.error || 'Failed to save site settings', 'error');
       }
@@ -5860,6 +5876,7 @@ export default function AdminDashboard() {
               <div className="flex items-center space-x-2 border-b border-slate-200 pb-2 overflow-x-auto">
                 {[
                   { id: 'profile', label: 'Profile Details', icon: User },
+                  { id: 'branding_legal', label: 'Logo, Fonts, Contact & Legal (லோகோ & விதிகள்)', icon: Sparkles },
                   { id: 'security', label: 'Security & Password', icon: Key },
                   { id: 'form_theme', label: 'Service Form Theme & Colors (படிவ நிறங்கள்)', icon: Palette },
                   { id: 'payment_gateway', label: 'Payment Gateway (PhonePe)', icon: CreditCard },
@@ -5887,6 +5904,261 @@ export default function AdminDashboard() {
                   );
                 })}
               </div>
+
+              {/* SUB-TAB: BRANDING (LOGO, FONTS), CONTACT/WHATSAPP & LEGAL (TERMS/PRIVACY) */}
+              {activeSettingsTab === 'branding_legal' && (
+                <form onSubmit={handleSaveSiteSettings} className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-sm space-y-8">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                    <div>
+                      <div className="flex items-center space-x-2">
+                        <div className="w-8 h-8 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center font-bold">
+                          <Sparkles className="w-4 h-4" />
+                        </div>
+                        <h4 className="font-extrabold text-base sm:text-lg text-slate-900">
+                          Portal Logo, Fonts, Contact & Legal Pages (லோகோ, எழுத்துரு, தொடர்பு & விதிகள்)
+                        </h4>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-1">
+                        Customize the portal logo, global font name & size, helpline/WhatsApp numbers, and Terms & Conditions / Privacy Policy content.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* 1. LOGO CHANGE OPTION */}
+                  <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h5 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
+                        <ImageIcon className="w-4 h-4 text-orange-500" />
+                        <span>1. Portal Logo Change (தள லோகோ மாற்றம்)</span>
+                      </h5>
+                      {siteSettingsForm.site_logo_url && (
+                        <button
+                          type="button"
+                          onClick={() => setSiteSettingsForm(prev => ({ ...prev, site_logo_url: '' }))}
+                          className="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer"
+                        >
+                          Reset to Default (/logo.png)
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                      <div className="w-20 h-20 rounded-2xl bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0 shadow-xs">
+                        <img
+                          src={siteSettingsForm.site_logo_url ? resolveMediaUrl(siteSettingsForm.site_logo_url) : '/logo.png'}
+                          alt="Portal Logo Preview"
+                          onError={(e) => { if (!e.currentTarget.src.endsWith('/logo.png')) e.currentTarget.src = '/logo.png'; }}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+
+                      <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-bold text-slate-700 block">Upload New Logo File</label>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={uploadingLogo}
+                            onChange={async (e) => {
+                              const file = e.target.files[0];
+                              if (!file) return;
+                              setUploadingLogo(true);
+                              try {
+                                const fd = new FormData();
+                                fd.append('logo', file);
+                                const res = await fetch('/api/admin/upload-logo', {
+                                  method: 'POST',
+                                  headers: { Authorization: `Bearer ${getAuthToken()}` },
+                                  body: fd
+                                });
+                                const d = await res.json();
+                                if (res.ok && d.logo_url) {
+                                  setSiteSettingsForm(prev => ({ ...prev, site_logo_url: d.logo_url }));
+                                  addToast('Logo uploaded! Click "Save All Changes" below to apply.', 'success');
+                                } else {
+                                  addToast(d.error || 'Logo upload failed', 'error');
+                                }
+                              } catch (err) {
+                                addToast('Logo upload error', 'error');
+                              } finally {
+                                setUploadingLogo(false);
+                              }
+                            }}
+                            className="w-full bg-white border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2 outline-none file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#0b192c] file:text-white cursor-pointer"
+                          />
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-bold text-slate-700 block">Or Paste Logo Image URL</label>
+                          <input
+                            type="text"
+                            placeholder="https://... or /logo.png"
+                            value={siteSettingsForm.site_logo_url || ''}
+                            onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, site_logo_url: e.target.value }))}
+                            className="w-full bg-white border border-slate-200 text-slate-900 rounded-xl px-3 py-2 text-xs outline-none focus:border-orange-500 font-medium"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 2. FONT NAME & FONT SIZE */}
+                  <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-4">
+                    <h5 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
+                      <Sliders className="w-4 h-4 text-orange-500" />
+                      <span>2. Typography: Font Name & Global Size (எழுத்துரு & அளவு)</span>
+                    </h5>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-700 block">Font Family (எழுத்துரு பெயர்)</label>
+                        <select
+                          value={siteSettingsForm.site_font_family || 'Inter'}
+                          onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, site_font_family: e.target.value }))}
+                          className="w-full bg-white border border-slate-200 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-orange-500 font-bold"
+                        >
+                          <option value="Inter">Inter (Default Clean)</option>
+                          <option value="Plus Jakarta Sans">Plus Jakarta Sans (Modern)</option>
+                          <option value="Poppins">Poppins (Rounded Geometric)</option>
+                          <option value="Roboto">Roboto (Classic Standard)</option>
+                          <option value="Open Sans">Open Sans (Readable Neutral)</option>
+                          <option value="Outfit">Outfit (Bold Display)</option>
+                          <option value="Noto Sans Tamil">Noto Sans Tamil (Tamil Optimized)</option>
+                          <option value="Mukta Malar">Mukta Malar (Bilingual Tamil + EN)</option>
+                        </select>
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-700 block">Base Font Size (எழுத்து அளவு)</label>
+                        <select
+                          value={siteSettingsForm.site_font_size || '16px'}
+                          onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, site_font_size: e.target.value }))}
+                          className="w-full bg-white border border-slate-200 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-orange-500 font-bold"
+                        >
+                          <option value="14px">14px — Compact</option>
+                          <option value="15px">15px — Balanced</option>
+                          <option value="16px">16px — Standard (Default)</option>
+                          <option value="17px">17px — Comfortable Large</option>
+                          <option value="18px">18px — Extra Readable</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 3. CONTACT NUMBER & WHATSAPP NUMBER */}
+                  <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-4">
+                    <h5 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-orange-500" />
+                      <span>3. Contact Phone & WhatsApp Support Number (தொடர்பு & வாட்ஸ்அப் எண்)</span>
+                    </h5>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-700 block">Helpline Contact Phone</label>
+                        <input
+                          type="text"
+                          placeholder="+91 98940 59591"
+                          value={siteSettingsForm.contact_phone || ''}
+                          onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, contact_phone: e.target.value }))}
+                          className="w-full bg-white border border-slate-200 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-orange-500 font-bold"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-700 block">WhatsApp Support Number</label>
+                        <input
+                          type="text"
+                          placeholder="+919894059591"
+                          value={siteSettingsForm.social_whatsapp || ''}
+                          onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, social_whatsapp: e.target.value }))}
+                          className="w-full bg-white border border-slate-200 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-emerald-500 font-bold"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-700 block">Official Support Email</label>
+                        <input
+                          type="email"
+                          placeholder="econnectindia@gmail.com"
+                          value={siteSettingsForm.contact_email || ''}
+                          onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, contact_email: e.target.value }))}
+                          className="w-full bg-white border border-slate-200 text-slate-900 text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-orange-500 font-bold"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 4. TERMS & CONDITIONS AND PRIVACY POLICY EDITOR */}
+                  <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-5">
+                    <div>
+                      <h5 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
+                        <FileText className="w-4 h-4 text-orange-500" />
+                        <span>4. Terms & Conditions and Privacy Policy (விதிமுறைகள் & தனியுரிமைக் கொள்கை)</span>
+                      </h5>
+                      <p className="text-[11px] text-slate-500 mt-1">
+                        Leave blank to show the built-in default legal text, or enter your custom policy text below.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="text-[11px] font-bold text-slate-800 block">Terms & Conditions (English)</label>
+                        <textarea
+                          rows={5}
+                          placeholder="Enter custom Terms & Conditions in English (leave empty for default)..."
+                          value={siteSettingsForm.terms_content_en || ''}
+                          onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, terms_content_en: e.target.value }))}
+                          className="w-full bg-white border border-slate-200 text-slate-900 text-xs rounded-xl p-3 outline-none focus:border-orange-500 leading-relaxed"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-[11px] font-bold text-slate-800 block">Terms & Conditions (தமிழ்)</label>
+                        <textarea
+                          rows={5}
+                          placeholder="தமிழில் சேவை விதிமுறைகளை உள்ளிடவும் (காலியாக விட்டால் இயல்புநிலை காட்டப்படும்)..."
+                          value={siteSettingsForm.terms_content_ta || ''}
+                          onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, terms_content_ta: e.target.value }))}
+                          className="w-full bg-white border border-slate-200 text-slate-900 text-xs rounded-xl p-3 outline-none focus:border-orange-500 leading-relaxed"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-[11px] font-bold text-slate-800 block">Privacy Policy (English)</label>
+                        <textarea
+                          rows={5}
+                          placeholder="Enter custom Privacy Policy in English (leave empty for default)..."
+                          value={siteSettingsForm.privacy_content_en || ''}
+                          onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, privacy_content_en: e.target.value }))}
+                          className="w-full bg-white border border-slate-200 text-slate-900 text-xs rounded-xl p-3 outline-none focus:border-indigo-500 leading-relaxed"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-[11px] font-bold text-slate-800 block">Privacy Policy (தமிழ்)</label>
+                        <textarea
+                          rows={5}
+                          placeholder="தமிழில் தனியுரிமைக் கொள்கையை உள்ளிடவும் (காலியாக விட்டால் இயல்புநிலை காட்டப்படும்)..."
+                          value={siteSettingsForm.privacy_content_ta || ''}
+                          onChange={(e) => setSiteSettingsForm(prev => ({ ...prev, privacy_content_ta: e.target.value }))}
+                          className="w-full bg-white border border-slate-200 text-slate-900 text-xs rounded-xl p-3 outline-none focus:border-indigo-500 leading-relaxed"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="submit"
+                      disabled={savingSiteSettings}
+                      className="px-6 py-3 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center space-x-2 cursor-pointer disabled:opacity-50"
+                    >
+                      <Save className="w-4 h-4 text-orange-400" />
+                      <span>{savingSiteSettings ? 'Saving Settings...' : 'Save All Changes (அனைத்தையும் சேமிக்கவும்)'}</span>
+                    </button>
+                  </div>
+                </form>
+              )}
 
               {/* SUB-TAB 1: PROFILE DETAILS FORM */}
               {activeSettingsTab === 'profile' && (

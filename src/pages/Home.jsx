@@ -42,6 +42,11 @@ export default function Home() {
   });
 
   const [heroBanners, setHeroBanners] = useState([]);
+  const [siteInfo, setSiteInfo] = useState({
+    contact_phone: '+91 98940 59591',
+    contact_email: 'econnectindia@gmail.com',
+    contact_address: '45, New Bus stand complex, Sathyamangalam-638402.'
+  });
   const [currentSlide, setCurrentSlide] = useState(0);
   const [bannerViewport, setBannerViewport] = useState(() => {
     if (typeof window === 'undefined') return 'desktop';
@@ -74,6 +79,12 @@ export default function Home() {
         }
       })
       .catch((e) => console.error(e));
+    fetch('/api/settings')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data) setSiteInfo(prev => ({ ...prev, ...data }));
+      })
+      .catch(() => {});
   }, []);
 
   // Timer-driven slide auto-rotation
@@ -987,7 +998,7 @@ export default function Home() {
                   <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-orange-600 transition-colors">
                     {t.phoneSupport || (lang === 'ta' ? 'தொலைபேசி ஆதரவு' : 'Phone Support')}
                   </h4>
-                  <p className="text-xs text-slate-600 font-mono font-medium">+91 98940 59591 / 9894059591</p>
+                  <p className="text-xs text-slate-600 font-mono font-medium">{siteInfo.contact_phone || '+91 98940 59591'}</p>
                   <p className="text-[11px] text-slate-400 font-normal">{lang === 'ta' ? 'உதவி எண் (திங்கள் - சனி)' : 'Helpline (Mon - Sat)'}</p>
                 </div>
               </div>
@@ -1001,7 +1012,7 @@ export default function Home() {
                   <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-orange-600 transition-colors">
                     {t.emailSupport || (lang === 'ta' ? 'மின்னஞ்சல் ஆதரவு' : 'Email Support')}
                   </h4>
-                  <p className="text-xs text-slate-600 font-medium">econnectindia@gmail.com</p>
+                  <p className="text-xs text-slate-600 font-medium">{siteInfo.contact_email || 'econnectindia@gmail.com'}</p>
                   <p className="text-[11px] text-slate-400 font-normal">{lang === 'ta' ? '24 மணிநேர பதில் சேவை' : '24-hour response SLA'}</p>
                 </div>
               </div>
@@ -1016,7 +1027,7 @@ export default function Home() {
                     {t.serviceLocation || (lang === 'ta' ? 'சேவை மையம்' : 'Service Location')}
                   </h4>
                   <p className="text-xs text-slate-600 font-normal leading-relaxed">
-                    45, New Bus stand complex, Sathyamangalam-638402.
+                    {siteInfo.contact_address || '45, New Bus stand complex, Sathyamangalam-638402.'}
                   </p>
                 </div>
               </div>

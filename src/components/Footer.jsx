@@ -5,6 +5,7 @@ import {
   ShieldCheck, ArrowRight, AlertTriangle, Send, Linkedin, Twitter, Globe
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { resolveMediaUrl } from '../utils/mediaUrl';
 
 export default function Footer() {
   const { lang, t } = useLanguage();
@@ -20,20 +21,28 @@ export default function Footer() {
     contact_phone: '+91 98940 59591',
     contact_email: 'econnectindia@gmail.com',
     contact_address: '45, New Bus stand complex, Sathyamangalam-638402.',
-    working_hours: ''
+    working_hours: '',
+    site_logo_url: ''
   });
 
   useEffect(() => {
     let isMounted = true;
-    fetch('/api/settings')
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (isMounted && data) {
-          setSettings(prev => ({ ...prev, ...data }));
-        }
-      })
-      .catch(() => {});
-    return () => { isMounted = false; };
+    const loadSettings = () => {
+      fetch('/api/settings')
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+          if (isMounted && data) {
+            setSettings(prev => ({ ...prev, ...data }));
+          }
+        })
+        .catch(() => {});
+    };
+    loadSettings();
+    window.addEventListener('site-settings-updated', loadSettings);
+    return () => {
+      isMounted = false;
+      window.removeEventListener('site-settings-updated', loadSettings);
+    };
   }, []);
 
   const formatExternalUrl = (url) => {
@@ -127,8 +136,9 @@ export default function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
               <img 
-                src="/logo.png" 
+                src={settings.site_logo_url ? resolveMediaUrl(settings.site_logo_url) : '/logo.png'} 
                 alt="EConnect" 
+                onError={(e) => { if (!e.currentTarget.src.endsWith('/logo.png')) e.currentTarget.src = '/logo.png'; }}
                 className="w-10 h-10 object-contain rounded-xl bg-white p-1 shadow-md shrink-0" 
               />
               <div>

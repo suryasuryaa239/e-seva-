@@ -1,10 +1,29 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, FileCheck, AlertCircle, HelpCircle, CheckCircle2, Lock, ArrowLeft, RefreshCw } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function TermsOfService() {
   const { lang, t } = useLanguage();
+  const [customTerms, setCustomTerms] = useState({ en: '', ta: '' });
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data) {
+          setCustomTerms({
+            en: data.terms_content_en || '',
+            ta: data.terms_content_ta || ''
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const activeCustomText = lang === 'ta'
+    ? (customTerms.ta?.trim() || customTerms.en?.trim())
+    : (customTerms.en?.trim() || customTerms.ta?.trim());
 
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8 font-sans selection:bg-orange-500 selection:text-white">
@@ -32,6 +51,12 @@ export default function TermsOfService() {
 
         {/* Terms Body */}
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm space-y-8 text-slate-700 text-xs sm:text-sm leading-relaxed">
+          {activeCustomText ? (
+            <div className="space-y-4 whitespace-pre-line text-slate-700 leading-relaxed">
+              {activeCustomText}
+            </div>
+          ) : (
+            <>
 
           {/* Section 1 */}
           <div className="space-y-2.5 border-b border-slate-100 pb-6">
@@ -110,6 +135,8 @@ export default function TermsOfService() {
                 : 'When creating an account or submitting an application via the E-Seva portal, you explicitly confirm that all submitted details and uploaded proof files belong to you and are fully authentic.'}
             </p>
           </div>
+            </>
+          )}
 
         </div>
 

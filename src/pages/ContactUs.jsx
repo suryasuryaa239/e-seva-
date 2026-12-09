@@ -1,10 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Send, MessageSquare, Clock } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 import Breadcrumbs from '../components/Breadcrumbs';
 
 export default function ContactUs() {
   const { addToast } = useToast();
+  const [siteInfo, setSiteInfo] = useState({
+    contact_phone: '+91 98940 59591',
+    social_whatsapp: '+91 98940 59591',
+    contact_email: 'econnectindia@gmail.com',
+    contact_address: '45, New Bus stand complex, Sathyamangalam-638402.',
+    working_hours: 'Mon - Sat: 8:00 AM - 8:00 PM'
+  });
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data) setSiteInfo(prev => ({ ...prev, ...data }));
+      })
+      .catch(() => {});
+  }, []);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -59,9 +75,12 @@ export default function ContactUs() {
               <Phone className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-bold text-sm text-slate-900">Helpline Support</h4>
-              <p className="text-xs text-slate-500 mt-1 font-mono font-bold">+91 98940 59591 / 9894059591</p>
-              <p className="text-[11px] text-slate-400">Mon - Sat: 8:00 AM - 8:00 PM</p>
+              <h4 className="font-bold text-sm text-slate-900">Helpline & WhatsApp Support</h4>
+              <p className="text-xs text-slate-500 mt-1 font-mono font-bold">{siteInfo.contact_phone || '+91 98940 59591'}</p>
+              {siteInfo.social_whatsapp && (
+                <p className="text-xs text-emerald-600 mt-0.5 font-mono font-bold">WhatsApp: {siteInfo.social_whatsapp}</p>
+              )}
+              <p className="text-[11px] text-slate-400">{siteInfo.working_hours || 'Mon - Sat: 8:00 AM - 8:00 PM'}</p>
             </div>
           </div>
 
@@ -71,7 +90,7 @@ export default function ContactUs() {
             </div>
             <div>
               <h4 className="font-bold text-sm text-slate-900">Official Support Email</h4>
-              <p className="text-xs text-slate-500 mt-1 font-medium">econnectindia@gmail.com</p>
+              <p className="text-xs text-slate-500 mt-1 font-medium">{siteInfo.contact_email || 'econnectindia@gmail.com'}</p>
               <p className="text-[11px] text-slate-400">Guaranteed 24-hour SLA response</p>
             </div>
           </div>
@@ -83,7 +102,7 @@ export default function ContactUs() {
             <div>
               <h4 className="font-bold text-sm text-slate-900">EConnect Office</h4>
               <p className="text-xs text-slate-500 mt-1">
-                45, New Bus stand complex, Sathyamangalam-638402.
+                {siteInfo.contact_address || '45, New Bus stand complex, Sathyamangalam-638402.'}
               </p>
             </div>
           </div>

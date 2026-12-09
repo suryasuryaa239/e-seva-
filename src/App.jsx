@@ -111,6 +111,47 @@ function AppContent() {
   const isLoginPage = ['/login', '/register', '/admin/login', '/admin-login'].includes(location.pathname);
   const hideFooter = isAdminDashboard || isLoginPage;
 
+  React.useEffect(() => {
+    const applyGlobalBranding = () => {
+      fetch('/api/settings')
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (!data) return;
+          if (data.site_font_size) {
+            document.documentElement.style.fontSize = data.site_font_size;
+          }
+          if (data.site_font_family) {
+            const fontName = String(data.site_font_family).trim();
+            const safeId = 'dynamic-google-font';
+            const fontQuery = encodeURIComponent(fontName) + ':wght@400;500;600;700;800';
+            let linkEl = document.getElementById(safeId);
+            if (!linkEl) {
+              linkEl = document.createElement('link');
+              linkEl.id = safeId;
+              linkEl.rel = 'stylesheet';
+              document.head.appendChild(linkEl);
+            }
+            linkEl.href = `https://fonts.googleapis.com/css2?family=${fontQuery}&display=swap`;
+            document.documentElement.style.setProperty('--site-font-family', `'${fontName}', 'Noto Sans Tamil', system-ui, sans-serif`);
+            document.body.style.fontFamily = `'${fontName}', 'Noto Sans Tamil', system-ui, sans-serif`;
+          }
+          if (data.site_logo_url) {
+            const iconLink = document.querySelector("link[rel~='icon']");
+            if (iconLink) {
+              const apiBase = import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? 'https://e-seva-portal-iyau.onrender.com' : '');
+              const url = String(data.site_logo_url).trim();
+              iconLink.href = (apiBase && (url.startsWith('/api/') || url.startsWith('/uploads/'))) ? `${apiBase}${url}` : url;
+            }
+          }
+        })
+        .catch(() => {});
+    };
+
+    applyGlobalBranding();
+    window.addEventListener('site-settings-updated', applyGlobalBranding);
+    return () => window.removeEventListener('site-settings-updated', applyGlobalBranding);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-100 font-sans text-slate-900 selection:bg-indigo-500 selection:text-white">
       <ScrollToTop />
