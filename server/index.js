@@ -5053,7 +5053,19 @@ app.get('/api/categories', (req, res) => {
 // Admin Add Category
 app.post('/api/admin/categories', authenticateAdmin, upload.any(), async (req, res) => {
   try {
-    const { name, description, icon, image_url_input, image_url: bodyImageUrl } = req.body;
+    const {
+      name,
+      description,
+      icon,
+      image_url_input,
+      image_url: bodyImageUrl,
+      desktop_image_url_input,
+      desktop_image_url: bodyDesktopUrl,
+      mobile_image_url_input,
+      mobile_image_url: bodyMobileUrl,
+      tablet_image_url_input,
+      tablet_image_url: bodyTabletUrl
+    } = req.body;
     if (!name || !name.trim()) {
       return res.status(400).json({ error: 'Category name is required' });
     }
@@ -5064,34 +5076,45 @@ app.post('/api/admin/categories', authenticateAdmin, upload.any(), async (req, r
       return res.status(400).json({ error: 'Category with this name already exists' });
     }
 
-    let image_url = (image_url_input || bodyImageUrl || '').trim();
-    const uploadedImg = req.file || (req.files && req.files.find(f => f.fieldname === 'image' || f.fieldname === 'image_file' || (f.mimetype && f.mimetype.startsWith('image/'))));
-    if (uploadedImg) {
-      try {
-        const fileBuffer = uploadedImg.buffer || (uploadedImg.path && fs.existsSync(uploadedImg.path) ? fs.readFileSync(uploadedImg.path) : null);
-        if (fileBuffer) {
-          image_url = await storeUploadedFile({
-            buffer: fileBuffer,
-            originalname: uploadedImg.originalname,
-            mimetype: uploadedImg.mimetype,
-            filename: uploadedImg.filename,
-            subDir: 'categories'
-          });
+    const resolveCategoryUpload = async (fieldnames, fallbackInput) => {
+      let url = String(fallbackInput || '').trim();
+      const file = req.files && req.files.find(f => fieldnames.includes(f.fieldname));
+      if (file) {
+        try {
+          const fileBuffer = file.buffer || (file.path && fs.existsSync(file.path) ? fs.readFileSync(file.path) : null);
+          if (fileBuffer) {
+            url = await storeUploadedFile({
+              buffer: fileBuffer,
+              originalname: file.originalname,
+              mimetype: file.mimetype,
+              filename: file.filename,
+              subDir: 'categories'
+            });
+          }
+        } catch (uploadErr) {
+          console.warn('[Category Upload Error]:', uploadErr.message);
         }
-      } catch (uploadErr) {
-        console.warn('[Category Create Upload Error]:', uploadErr.message);
+        if (!url && file.filename) {
+          url = `/api/documents/preview-file/${file.filename}`;
+        }
       }
-      if (!image_url && uploadedImg.filename) {
-        image_url = `/api/documents/preview-file/${uploadedImg.filename}`;
-      }
-    }
+      return url;
+    };
+
+    const desktop_image_url = await resolveCategoryUpload(['desktop_image_file', 'image', 'image_file'], desktop_image_url_input || bodyDesktopUrl || image_url_input || bodyImageUrl || '');
+    const mobile_image_url = await resolveCategoryUpload(['mobile_image_file'], mobile_image_url_input || bodyMobileUrl || '');
+    const tablet_image_url = await resolveCategoryUpload(['tablet_image_file'], tablet_image_url_input || bodyTabletUrl || '');
+    const image_url = desktop_image_url || tablet_image_url || mobile_image_url || '';
 
     const slug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
     const newCategory = db.insert('categories', {
       name: cleanName,
       slug,
       icon: icon || 'Grid',
-      image_url: image_url || '',
+      image_url,
+      desktop_image_url,
+      mobile_image_url,
+      tablet_image_url,
       description: description ? description.trim() : `Official services under ${cleanName}`
     });
 
@@ -5101,7 +5124,7 @@ app.post('/api/admin/categories', authenticateAdmin, upload.any(), async (req, r
   }
 });
 
-// Admin Update Category (Name, Description, Icon, Image)
+// Admin Update Category (Name, Description, Icon, Responsive Images)
 app.put('/api/admin/categories/:id', authenticateAdmin, upload.any(), async (req, res) => {
   try {
     const catId = Number(req.params.id);
@@ -5110,39 +5133,67 @@ app.put('/api/admin/categories/:id', authenticateAdmin, upload.any(), async (req
       return res.status(404).json({ error: 'Category not found' });
     }
 
-    const { name, description, icon, image_url_input, image_url: bodyImageUrl } = req.body;
+    const {
+      name,
+      description,
+      icon,
+      image_url_input,
+      image_url: bodyImageUrl,
+      desktop_image_url_input,
+      desktop_image_url: bodyDesktopUrl,
+      mobile_image_url_input,
+      mobile_image_url: bodyMobileUrl,
+      tablet_image_url_input,
+      tablet_image_url: bodyTabletUrl
+    } = req.body;
     const cleanName = name && name.trim() ? name.trim() : existing.name;
 
-    let image_url = existing.image_url || '';
-    const uploadedImg = req.file || (req.files && req.files.find(f => f.fieldname === 'image' || f.fieldname === 'image_file' || (f.mimetype && f.mimetype.startsWith('image/'))));
-    if (uploadedImg) {
-      try {
-        const fileBuffer = uploadedImg.buffer || (uploadedImg.path && fs.existsSync(uploadedImg.path) ? fs.readFileSync(uploadedImg.path) : null);
-        if (fileBuffer) {
-          image_url = await storeUploadedFile({
-            buffer: fileBuffer,
-            originalname: uploadedImg.originalname,
-            mimetype: uploadedImg.mimetype,
-            filename: uploadedImg.filename,
-            subDir: 'categories'
-          });
+    const resolveCategoryUpdate = async (fieldnames, explicitInput, existingVal) => {
+      const file = req.files && req.files.find(f => fieldnames.includes(f.fieldname));
+      if (file) {
+        let url = '';
+        try {
+          const fileBuffer = file.buffer || (file.path && fs.existsSync(file.path) ? fs.readFileSync(file.path) : null);
+          if (fileBuffer) {
+            url = await storeUploadedFile({
+              buffer: fileBuffer,
+              originalname: file.originalname,
+              mimetype: file.mimetype,
+              filename: file.filename,
+              subDir: 'categories'
+            });
+          }
+        } catch (uploadErr) {
+          console.warn('[Category Update Upload Error]:', uploadErr.message);
         }
-      } catch (uploadErr) {
-        console.warn('[Category Update Upload Error]:', uploadErr.message);
+        if (!url && file.filename) {
+          url = `/api/documents/preview-file/${file.filename}`;
+        }
+        return url;
       }
-      if (!image_url && uploadedImg.filename) {
-        image_url = `/api/documents/preview-file/${uploadedImg.filename}`;
+      if (explicitInput !== undefined) {
+        return String(explicitInput || '').trim();
       }
-    } else if (image_url_input !== undefined || bodyImageUrl !== undefined) {
-      const inputVal = (image_url_input !== undefined ? image_url_input : bodyImageUrl) || '';
-      image_url = inputVal.trim();
-    }
+      return existingVal || '';
+    };
+
+    const desktopInput = desktop_image_url_input !== undefined ? desktop_image_url_input : (bodyDesktopUrl !== undefined ? bodyDesktopUrl : (image_url_input !== undefined ? image_url_input : bodyImageUrl));
+    const mobileInput = mobile_image_url_input !== undefined ? mobile_image_url_input : bodyMobileUrl;
+    const tabletInput = tablet_image_url_input !== undefined ? tablet_image_url_input : bodyTabletUrl;
+
+    const desktop_image_url = await resolveCategoryUpdate(['desktop_image_file', 'image', 'image_file'], desktopInput, existing.desktop_image_url || existing.image_url);
+    const mobile_image_url = await resolveCategoryUpdate(['mobile_image_file'], mobileInput, existing.mobile_image_url);
+    const tablet_image_url = await resolveCategoryUpdate(['tablet_image_file'], tabletInput, existing.tablet_image_url);
+    const image_url = desktop_image_url || tablet_image_url || mobile_image_url || '';
 
     const updated = db.update('categories', c => Number(c.id) === catId, {
       name: cleanName,
       description: description !== undefined ? String(description).trim() : existing.description,
       icon: icon || existing.icon || 'Grid',
-      image_url
+      image_url,
+      desktop_image_url,
+      mobile_image_url,
+      tablet_image_url
     });
 
     if (cleanName !== existing.name) {
@@ -5152,7 +5203,7 @@ app.put('/api/admin/categories/:id', authenticateAdmin, upload.any(), async (req
       });
     }
 
-    res.json({ message: 'Category updated successfully', category: updated || { ...existing, name: cleanName, image_url } });
+    res.json({ message: 'Category updated successfully', category: updated || { ...existing, name: cleanName, image_url, desktop_image_url, mobile_image_url, tablet_image_url } });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

@@ -401,7 +401,18 @@ export default function Home() {
             );
             return {
               ...cat,
-              image: (liveCat && liveCat.image_url) ? resolveMediaUrl(liveCat.image_url) : cat.image
+              image: (() => {
+                if (!liveCat) return cat.image;
+                let chosen = '';
+                if (bannerViewport === 'mobile') {
+                  chosen = liveCat.mobile_image_url || liveCat.tablet_image_url || liveCat.desktop_image_url || liveCat.image_url;
+                } else if (bannerViewport === 'tablet') {
+                  chosen = liveCat.tablet_image_url || liveCat.desktop_image_url || liveCat.mobile_image_url || liveCat.image_url;
+                } else {
+                  chosen = liveCat.desktop_image_url || liveCat.image_url || liveCat.tablet_image_url || liveCat.mobile_image_url;
+                }
+                return chosen ? resolveMediaUrl(chosen) : cat.image;
+              })()
             };
           }).map((cat, idx) => (
             <Link

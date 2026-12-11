@@ -28,6 +28,23 @@ const getCategoryImage = (slug = '') => {
 export default function Categories() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [viewport, setViewport] = useState(() => {
+    if (typeof window === 'undefined') return 'desktop';
+    if (window.innerWidth < 768) return 'mobile';
+    if (window.innerWidth < 1024) return 'tablet';
+    return 'desktop';
+  });
+
+  useEffect(() => {
+    const updateViewport = () => {
+      if (window.innerWidth < 768) setViewport('mobile');
+      else if (window.innerWidth < 1024) setViewport('tablet');
+      else setViewport('desktop');
+    };
+    updateViewport();
+    window.addEventListener('resize', updateViewport);
+    return () => window.removeEventListener('resize', updateViewport);
+  }, []);
 
   useEffect(() => {
     fetch('/api/categories')
@@ -65,7 +82,12 @@ export default function Categories() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((cat) => {
             const IconComp = iconMap[cat.icon] || Grid;
-            const imgPath = cat.image_url ? resolveMediaUrl(cat.image_url) : getCategoryImage(cat.slug);
+            const chosenDeviceImg = viewport === 'mobile'
+              ? (cat.mobile_image_url || cat.tablet_image_url || cat.desktop_image_url || cat.image_url)
+              : viewport === 'tablet'
+                ? (cat.tablet_image_url || cat.desktop_image_url || cat.mobile_image_url || cat.image_url)
+                : (cat.desktop_image_url || cat.image_url || cat.tablet_image_url || cat.mobile_image_url);
+            const imgPath = chosenDeviceImg ? resolveMediaUrl(chosenDeviceImg) : getCategoryImage(cat.slug);
             return (
               <div
                 key={cat.id}

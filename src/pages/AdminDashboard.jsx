@@ -753,9 +753,15 @@ export default function AdminDashboard() {
     name: '',
     description: '',
     icon: 'Grid',
-    image_url_input: '',
-    image_file: null,
-    image_preview: ''
+    desktop_image_url_input: '',
+    desktop_image_file: null,
+    desktop_image_preview: '',
+    mobile_image_url_input: '',
+    mobile_image_file: null,
+    mobile_image_preview: '',
+    tablet_image_url_input: '',
+    tablet_image_file: null,
+    tablet_image_preview: ''
   });
   const [showEditCategoryModal, setShowEditCategoryModal] = useState(false);
   const [savingEditCategory, setSavingEditCategory] = useState(false);
@@ -792,9 +798,17 @@ export default function AdminDashboard() {
       formData.append('name', String(newCategoryForm.name || '').trim());
       formData.append('description', String(newCategoryForm.description || '').trim());
       formData.append('icon', newCategoryForm.icon || 'Grid');
-      formData.append('image_url_input', String(newCategoryForm.image_url_input || '').trim());
-      if (newCategoryForm.image_file) {
-        formData.append('image', newCategoryForm.image_file);
+      formData.append('desktop_image_url_input', String(newCategoryForm.desktop_image_url_input || '').trim());
+      formData.append('mobile_image_url_input', String(newCategoryForm.mobile_image_url_input || '').trim());
+      formData.append('tablet_image_url_input', String(newCategoryForm.tablet_image_url_input || '').trim());
+      if (newCategoryForm.desktop_image_file) {
+        formData.append('desktop_image_file', newCategoryForm.desktop_image_file);
+      }
+      if (newCategoryForm.mobile_image_file) {
+        formData.append('mobile_image_file', newCategoryForm.mobile_image_file);
+      }
+      if (newCategoryForm.tablet_image_file) {
+        formData.append('tablet_image_file', newCategoryForm.tablet_image_file);
       }
 
       const res = await fetch('/api/admin/categories', {
@@ -809,7 +823,20 @@ export default function AdminDashboard() {
       if (res.ok) {
         addToast(`New Category "${newCategoryForm.name}" created successfully!`, 'success');
         setShowAddCategoryModal(false);
-        setNewCategoryForm({ name: '', description: '', icon: 'Grid', image_url_input: '', image_file: null, image_preview: '' });
+        setNewCategoryForm({
+          name: '',
+          description: '',
+          icon: 'Grid',
+          desktop_image_url_input: '',
+          desktop_image_file: null,
+          desktop_image_preview: '',
+          mobile_image_url_input: '',
+          mobile_image_file: null,
+          mobile_image_preview: '',
+          tablet_image_url_input: '',
+          tablet_image_file: null,
+          tablet_image_preview: ''
+        });
         fetchCategories();
         fetchServices();
       } else {
@@ -824,14 +851,23 @@ export default function AdminDashboard() {
 
   const openEditCategoryModal = (catObj) => {
     if (!catObj) return;
+    const desktopInitial = catObj.desktop_image_url || catObj.image_url || '';
+    const mobileInitial = catObj.mobile_image_url || '';
+    const tabletInitial = catObj.tablet_image_url || '';
     setEditingCategoryForm({
       id: catObj.id,
       name: catObj.name || '',
       description: catObj.description || '',
       icon: catObj.icon || 'Grid',
-      image_url_input: catObj.image_url || '',
-      image_file: null,
-      image_preview: resolveMediaUrl(catObj.image_url) || ''
+      desktop_image_url_input: desktopInitial,
+      desktop_image_file: null,
+      desktop_image_preview: resolveMediaUrl(desktopInitial) || '',
+      mobile_image_url_input: mobileInitial,
+      mobile_image_file: null,
+      mobile_image_preview: resolveMediaUrl(mobileInitial) || '',
+      tablet_image_url_input: tabletInitial,
+      tablet_image_file: null,
+      tablet_image_preview: resolveMediaUrl(tabletInitial) || ''
     });
     setShowEditCategoryModal(true);
   };
@@ -849,9 +885,17 @@ export default function AdminDashboard() {
       formData.append('name', String(editingCategoryForm.name || '').trim());
       formData.append('description', String(editingCategoryForm.description || '').trim());
       formData.append('icon', editingCategoryForm.icon || 'Grid');
-      formData.append('image_url_input', String(editingCategoryForm.image_url_input || '').trim());
-      if (editingCategoryForm.image_file) {
-        formData.append('image', editingCategoryForm.image_file);
+      formData.append('desktop_image_url_input', String(editingCategoryForm.desktop_image_url_input || '').trim());
+      formData.append('mobile_image_url_input', String(editingCategoryForm.mobile_image_url_input || '').trim());
+      formData.append('tablet_image_url_input', String(editingCategoryForm.tablet_image_url_input || '').trim());
+      if (editingCategoryForm.desktop_image_file) {
+        formData.append('desktop_image_file', editingCategoryForm.desktop_image_file);
+      }
+      if (editingCategoryForm.mobile_image_file) {
+        formData.append('mobile_image_file', editingCategoryForm.mobile_image_file);
+      }
+      if (editingCategoryForm.tablet_image_file) {
+        formData.append('tablet_image_file', editingCategoryForm.tablet_image_file);
       }
 
       const res = await fetch(`/api/admin/categories/${editingCategoryForm.id}`, {
@@ -9011,41 +9055,6 @@ export default function AdminDashboard() {
                           ]).find(c => Number(c.id) === catId);
                           setNewServiceForm({
                             ...newServiceForm,
-                            is_custom_category: false,
-                            category_id: catId,
-                            category_name: catObj ? catObj.name : 'Revenue Certificates'
-                          });
-                        }
-                      }}
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-orange-500 font-semibold"
-                    >
-                      {categoriesList.length > 0 ? (
-                        categoriesList.map((cat) => (
-                          <option key={cat.id} value={cat.id}>{cat.name}</option>
-                        ))
-                      ) : (
-                        <>
-                          <option value="4">Revenue Certificates</option>
-                          <option value="1">Aadhaar Services</option>
-                          <option value="2">PAN Card Services</option>
-                          <option value="3">Voter ID Services</option>
-                          <option value="5">Land & Patta Services</option>
-                          <option value="6">Passport Services</option>
-                          <option value="7">RTO & Driving License</option>
-                          <option value="8">Business & GST</option>
-                          <option value="9">Utility Bill Payments</option>
-                          <option value="10">Ration Card & Social Welfare</option>
-                        </>
-                      )}
-                      <option value="CUSTOM">➕ Create New Custom Category...</option>
-                    </select>
-
-                    {newServiceForm.is_custom_category && (
-                      <input
-                        type="text"
-                        placeholder="Enter New Category Name (e.g. Pension Services)"
-                        value={newServiceForm.custom_category_name}
-                        onChange={(e) => setNewServiceForm({ ...newServiceForm, custom_category_name: e.target.value })}
                         className="w-full mt-2 bg-amber-50 border border-amber-300 text-slate-900 rounded-xl px-3.5 py-2 outline-none focus:border-amber-500 font-semibold"
                         required
                       />
@@ -10688,56 +10697,76 @@ export default function AdminDashboard() {
                 />
               </div>
 
-              {/* Category Card Image Upload / URL */}
-              <div className="space-y-2.5 pt-2 border-t border-slate-100">
+              {/* Category Responsive Images (PC / Mobile / Tablet) */}
+              <div className="space-y-3 pt-2 border-t border-slate-100">
                 <label className="font-bold text-slate-900 flex items-center space-x-1.5">
                   <ImageIcon className="w-4 h-4 text-amber-600" />
-                  <span>Category Card Image (வகை படம் - Optional)</span>
+                  <span>Category Images by Device (PC / Mobile / Tablet)</span>
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files[0];
-                      if (file) {
-                        const previewUrl = URL.createObjectURL(file);
-                        setNewCategoryForm(prev => ({
-                          ...prev,
-                          image_file: file,
-                          image_preview: previewUrl
-                        }));
-                      }
-                    }}
-                    className="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2 outline-none file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#0b192c] file:text-white cursor-pointer"
-                  />
-                  <input
-                    type="url"
-                    placeholder="Or paste image URL..."
-                    value={newCategoryForm.image_url_input || ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setNewCategoryForm(prev => ({
-                        ...prev,
-                        image_url_input: val,
-                        image_preview: val || (prev.image_file ? URL.createObjectURL(prev.image_file) : '')
-                      }));
-                    }}
-                    className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3 py-2 outline-none focus:border-amber-500 font-medium"
-                  />
-                </div>
-                {newCategoryForm.image_preview && (
-                  <div className="relative w-full h-28 bg-slate-100 rounded-2xl border border-slate-200 overflow-hidden flex items-center justify-center group">
-                    <img src={newCategoryForm.image_preview} alt="Category Preview" className="w-full h-full object-contain p-2" />
-                    <button
-                      type="button"
-                      onClick={() => setNewCategoryForm(prev => ({ ...prev, image_file: null, image_url_input: '', image_preview: '' }))}
-                      className="absolute top-2 right-2 px-2.5 py-1 bg-rose-600 text-white rounded-lg text-[11px] font-bold shadow cursor-pointer"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                )}
+
+                {[
+                  { key: 'desktop', label: '1. Desktop / PC Image', icon: Monitor, fileKey: 'desktop_image_file', urlKey: 'desktop_image_url_input', prevKey: 'desktop_image_preview' },
+                  { key: 'mobile', label: '2. Mobile Image', icon: Smartphone, fileKey: 'mobile_image_file', urlKey: 'mobile_image_url_input', prevKey: 'mobile_image_preview' },
+                  { key: 'tablet', label: '3. Tablet Image', icon: Tablet, fileKey: 'tablet_image_file', urlKey: 'tablet_image_url_input', prevKey: 'tablet_image_preview' }
+                ].map((slot) => {
+                  const IconComp = slot.icon;
+                  return (
+                    <div key={slot.key} className="p-3 bg-slate-50/90 border border-slate-200 rounded-2xl space-y-2">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1.5 font-extrabold text-slate-800 text-[11px]">
+                          <IconComp className="w-3.5 h-3.5 text-amber-600" />
+                          <span>{slot.label}</span>
+                        </div>
+                        {newCategoryForm[slot.prevKey] && (
+                          <button
+                            type="button"
+                            onClick={() => setNewCategoryForm(prev => ({ ...prev, [slot.fileKey]: null, [slot.urlKey]: '', [slot.prevKey]: '' }))}
+                            className="text-[10px] font-bold text-rose-600 hover:underline cursor-pointer"
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const file = e.target.files[0];
+                            if (file) {
+                              const previewUrl = URL.createObjectURL(file);
+                              setNewCategoryForm(prev => ({
+                                ...prev,
+                                [slot.fileKey]: file,
+                                [slot.prevKey]: previewUrl
+                              }));
+                            }
+                          }}
+                          className="w-full bg-white border border-slate-200 text-slate-700 text-[11px] rounded-xl px-2.5 py-1.5 outline-none file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-[#0b192c] file:text-white cursor-pointer"
+                        />
+                        <input
+                          type="url"
+                          placeholder="Or paste image URL..."
+                          value={newCategoryForm[slot.urlKey] || ''}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setNewCategoryForm(prev => ({
+                              ...prev,
+                              [slot.urlKey]: val,
+                              [slot.prevKey]: val || (prev[slot.fileKey] ? URL.createObjectURL(prev[slot.fileKey]) : '')
+                            }));
+                          }}
+                          className="w-full bg-white border border-slate-200 text-slate-900 rounded-xl px-3 py-1.5 text-[11px] outline-none focus:border-amber-500 font-medium"
+                        />
+                      </div>
+                      {newCategoryForm[slot.prevKey] && (
+                        <div className="w-full h-20 bg-white rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center">
+                          <img src={newCategoryForm[slot.prevKey]} alt={`${slot.label} Preview`} className="w-full h-full object-contain p-1.5" />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Actions */}
@@ -10811,55 +10840,75 @@ export default function AdminDashboard() {
                 />
               </div>
 
-              <div className="space-y-2.5 pt-2 border-t border-slate-100">
+              <div className="space-y-3 pt-2 border-t border-slate-100">
                 <label className="font-bold text-slate-900 flex items-center space-x-1.5">
                   <ImageIcon className="w-4 h-4 text-amber-600" />
-                  <span>Category Card Image (வகை படம்)</span>
+                  <span>Category Images by Device (PC / Mobile / Tablet)</span>
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files[0];
-                      if (file) {
-                        const previewUrl = URL.createObjectURL(file);
-                        setEditingCategoryForm(prev => ({
-                          ...prev,
-                          image_file: file,
-                          image_preview: previewUrl
-                        }));
-                      }
-                    }}
-                    className="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2 outline-none file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#0b192c] file:text-white cursor-pointer"
-                  />
-                  <input
-                    type="url"
-                    placeholder="Or paste image URL..."
-                    value={editingCategoryForm.image_url_input || ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setEditingCategoryForm(prev => ({
-                        ...prev,
-                        image_url_input: val,
-                        image_preview: val || (prev.image_file ? URL.createObjectURL(prev.image_file) : '')
-                      }));
-                    }}
-                    className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3 py-2 outline-none focus:border-amber-500 font-medium"
-                  />
-                </div>
-                {editingCategoryForm.image_preview && (
-                  <div className="relative w-full h-28 bg-slate-100 rounded-2xl border border-slate-200 overflow-hidden flex items-center justify-center">
-                    <img src={editingCategoryForm.image_preview} alt="Category Preview" className="w-full h-full object-contain p-2" />
-                    <button
-                      type="button"
-                      onClick={() => setEditingCategoryForm(prev => ({ ...prev, image_file: null, image_url_input: '', image_preview: '' }))}
-                      className="absolute top-2 right-2 px-2.5 py-1 bg-rose-600 text-white rounded-lg text-[11px] font-bold shadow cursor-pointer"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                )}
+
+                {[
+                  { key: 'desktop', label: '1. Desktop / PC Image', icon: Monitor, fileKey: 'desktop_image_file', urlKey: 'desktop_image_url_input', prevKey: 'desktop_image_preview' },
+                  { key: 'mobile', label: '2. Mobile Image', icon: Smartphone, fileKey: 'mobile_image_file', urlKey: 'mobile_image_url_input', prevKey: 'mobile_image_preview' },
+                  { key: 'tablet', label: '3. Tablet Image', icon: Tablet, fileKey: 'tablet_image_file', urlKey: 'tablet_image_url_input', prevKey: 'tablet_image_preview' }
+                ].map((slot) => {
+                  const IconComp = slot.icon;
+                  return (
+                    <div key={slot.key} className="p-3 bg-slate-50/90 border border-slate-200 rounded-2xl space-y-2">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1.5 font-extrabold text-slate-800 text-[11px]">
+                          <IconComp className="w-3.5 h-3.5 text-amber-600" />
+                          <span>{slot.label}</span>
+                        </div>
+                        {editingCategoryForm[slot.prevKey] && (
+                          <button
+                            type="button"
+                            onClick={() => setEditingCategoryForm(prev => ({ ...prev, [slot.fileKey]: null, [slot.urlKey]: '', [slot.prevKey]: '' }))}
+                            className="text-[10px] font-bold text-rose-600 hover:underline cursor-pointer"
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const file = e.target.files[0];
+                            if (file) {
+                              const previewUrl = URL.createObjectURL(file);
+                              setEditingCategoryForm(prev => ({
+                                ...prev,
+                                [slot.fileKey]: file,
+                                [slot.prevKey]: previewUrl
+                              }));
+                            }
+                          }}
+                          className="w-full bg-white border border-slate-200 text-slate-700 text-[11px] rounded-xl px-2.5 py-1.5 outline-none file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-[#0b192c] file:text-white cursor-pointer"
+                        />
+                        <input
+                          type="url"
+                          placeholder="Or paste image URL..."
+                          value={editingCategoryForm[slot.urlKey] || ''}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setEditingCategoryForm(prev => ({
+                              ...prev,
+                              [slot.urlKey]: val,
+                              [slot.prevKey]: val || (prev[slot.fileKey] ? URL.createObjectURL(prev[slot.fileKey]) : '')
+                            }));
+                          }}
+                          className="w-full bg-white border border-slate-200 text-slate-900 rounded-xl px-3 py-1.5 text-[11px] outline-none focus:border-amber-500 font-medium"
+                        />
+                      </div>
+                      {editingCategoryForm[slot.prevKey] && (
+                        <div className="w-full h-20 bg-white rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center">
+                          <img src={editingCategoryForm[slot.prevKey]} alt={`${slot.label} Preview`} className="w-full h-full object-contain p-1.5" />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
 
               <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
