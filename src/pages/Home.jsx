@@ -424,7 +424,7 @@ export default function Home() {
               <div className="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 rounded-full blur-xl pointer-events-none group-hover:bg-orange-500/10 transition-all"></div>
 
               {/* FLUSH 100% EDGE-TO-EDGE TOP IMAGE BANNER */}
-              <div className="relative w-full h-44 bg-gradient-to-br from-slate-50 via-orange-50/20 to-white border-b border-slate-100 p-4 flex items-center justify-center overflow-hidden">
+              <div className="relative w-full aspect-square md:aspect-[4/3] lg:aspect-video max-h-56 bg-gradient-to-br from-slate-50 via-orange-50/20 to-white border-b border-slate-100 p-4 flex items-center justify-center overflow-hidden">
                 <img
                   src={cat.image}
                   alt={lang === 'ta' ? cat.name_ta : cat.name}

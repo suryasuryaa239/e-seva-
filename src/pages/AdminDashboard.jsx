@@ -9055,6 +9055,41 @@ export default function AdminDashboard() {
                           ]).find(c => Number(c.id) === catId);
                           setNewServiceForm({
                             ...newServiceForm,
+                            is_custom_category: false,
+                            category_id: catId,
+                            category_name: catObj ? catObj.name : 'Revenue Certificates'
+                          });
+                        }
+                      }}
+                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-orange-500 font-semibold"
+                    >
+                      {categoriesList.length > 0 ? (
+                        categoriesList.map((cat) => (
+                          <option key={cat.id} value={cat.id}>{cat.name}</option>
+                        ))
+                      ) : (
+                        <>
+                          <option value="4">Revenue Certificates</option>
+                          <option value="1">Aadhaar Services</option>
+                          <option value="2">PAN Card Services</option>
+                          <option value="3">Voter ID Services</option>
+                          <option value="5">Land & Patta Services</option>
+                          <option value="6">Passport Services</option>
+                          <option value="7">RTO & Driving License</option>
+                          <option value="8">Business & GST</option>
+                          <option value="9">Utility Bill Payments</option>
+                          <option value="10">Ration Card & Social Welfare</option>
+                        </>
+                      )}
+                      <option value="CUSTOM">➕ Create New Custom Category...</option>
+                    </select>
+
+                    {newServiceForm.is_custom_category && (
+                      <input
+                        type="text"
+                        placeholder="Enter New Category Name (e.g. Pension Services)"
+                        value={newServiceForm.custom_category_name}
+                        onChange={(e) => setNewServiceForm({ ...newServiceForm, custom_category_name: e.target.value })}
                         className="w-full mt-2 bg-amber-50 border border-amber-300 text-slate-900 rounded-xl px-3.5 py-2 outline-none focus:border-amber-500 font-semibold"
                         required
                       />
@@ -10705,17 +10740,20 @@ export default function AdminDashboard() {
                 </label>
 
                 {[
-                  { key: 'desktop', label: '1. Desktop / PC Image', icon: Monitor, fileKey: 'desktop_image_file', urlKey: 'desktop_image_url_input', prevKey: 'desktop_image_preview' },
-                  { key: 'mobile', label: '2. Mobile Image', icon: Smartphone, fileKey: 'mobile_image_file', urlKey: 'mobile_image_url_input', prevKey: 'mobile_image_preview' },
-                  { key: 'tablet', label: '3. Tablet Image', icon: Tablet, fileKey: 'tablet_image_file', urlKey: 'tablet_image_url_input', prevKey: 'tablet_image_preview' }
+                  { key: 'desktop', label: '1. Desktop / PC Image', ratioLabel: 'Ratio 16:9 • 800×450 px', aspectClass: 'aspect-video max-h-28', icon: Monitor, fileKey: 'desktop_image_file', urlKey: 'desktop_image_url_input', prevKey: 'desktop_image_preview' },
+                  { key: 'mobile', label: '2. Mobile Image', ratioLabel: 'Ratio 1:1 • 500×500 px', aspectClass: 'aspect-square max-h-28 mx-auto', icon: Smartphone, fileKey: 'mobile_image_file', urlKey: 'mobile_image_url_input', prevKey: 'mobile_image_preview' },
+                  { key: 'tablet', label: '3. Tablet Image', ratioLabel: 'Ratio 4:3 • 600×450 px', aspectClass: 'aspect-[4/3] max-h-28 mx-auto', icon: Tablet, fileKey: 'tablet_image_file', urlKey: 'tablet_image_url_input', prevKey: 'tablet_image_preview' }
                 ].map((slot) => {
                   const IconComp = slot.icon;
                   return (
                     <div key={slot.key} className="p-3 bg-slate-50/90 border border-slate-200 rounded-2xl space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 font-extrabold text-slate-800 text-[11px]">
-                          <IconComp className="w-3.5 h-3.5 text-amber-600" />
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5 font-extrabold text-slate-800 text-[11px] flex-wrap">
+                          <IconComp className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                           <span>{slot.label}</span>
+                          <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                            {slot.ratioLabel}
+                          </span>
                         </div>
                         {newCategoryForm[slot.prevKey] && (
                           <button
@@ -10760,7 +10798,7 @@ export default function AdminDashboard() {
                         />
                       </div>
                       {newCategoryForm[slot.prevKey] && (
-                        <div className="w-full h-20 bg-white rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center">
+                        <div className={`w-full ${slot.aspectClass} bg-white rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center`}>
                           <img src={newCategoryForm[slot.prevKey]} alt={`${slot.label} Preview`} className="w-full h-full object-contain p-1.5" />
                         </div>
                       )}
@@ -10847,17 +10885,20 @@ export default function AdminDashboard() {
                 </label>
 
                 {[
-                  { key: 'desktop', label: '1. Desktop / PC Image', icon: Monitor, fileKey: 'desktop_image_file', urlKey: 'desktop_image_url_input', prevKey: 'desktop_image_preview' },
-                  { key: 'mobile', label: '2. Mobile Image', icon: Smartphone, fileKey: 'mobile_image_file', urlKey: 'mobile_image_url_input', prevKey: 'mobile_image_preview' },
-                  { key: 'tablet', label: '3. Tablet Image', icon: Tablet, fileKey: 'tablet_image_file', urlKey: 'tablet_image_url_input', prevKey: 'tablet_image_preview' }
+                  { key: 'desktop', label: '1. Desktop / PC Image', ratioLabel: 'Ratio 16:9 • 800×450 px', aspectClass: 'aspect-video max-h-28', icon: Monitor, fileKey: 'desktop_image_file', urlKey: 'desktop_image_url_input', prevKey: 'desktop_image_preview' },
+                  { key: 'mobile', label: '2. Mobile Image', ratioLabel: 'Ratio 1:1 • 500×500 px', aspectClass: 'aspect-square max-h-28 mx-auto', icon: Smartphone, fileKey: 'mobile_image_file', urlKey: 'mobile_image_url_input', prevKey: 'mobile_image_preview' },
+                  { key: 'tablet', label: '3. Tablet Image', ratioLabel: 'Ratio 4:3 • 600×450 px', aspectClass: 'aspect-[4/3] max-h-28 mx-auto', icon: Tablet, fileKey: 'tablet_image_file', urlKey: 'tablet_image_url_input', prevKey: 'tablet_image_preview' }
                 ].map((slot) => {
                   const IconComp = slot.icon;
                   return (
                     <div key={slot.key} className="p-3 bg-slate-50/90 border border-slate-200 rounded-2xl space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 font-extrabold text-slate-800 text-[11px]">
-                          <IconComp className="w-3.5 h-3.5 text-amber-600" />
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5 font-extrabold text-slate-800 text-[11px] flex-wrap">
+                          <IconComp className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                           <span>{slot.label}</span>
+                          <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                            {slot.ratioLabel}
+                          </span>
                         </div>
                         {editingCategoryForm[slot.prevKey] && (
                           <button
@@ -10902,7 +10943,7 @@ export default function AdminDashboard() {
                         />
                       </div>
                       {editingCategoryForm[slot.prevKey] && (
-                        <div className="w-full h-20 bg-white rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center">
+                        <div className={`w-full ${slot.aspectClass} bg-white rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center`}>
                           <img src={editingCategoryForm[slot.prevKey]} alt={`${slot.label} Preview`} className="w-full h-full object-contain p-1.5" />
                         </div>
                       )}
