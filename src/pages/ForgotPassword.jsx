@@ -73,15 +73,15 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 flex items-center justify-center font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#F1F6FF] py-12 px-4 sm:px-6 flex items-center justify-center font-sans selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
         
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 bg-orange-50 text-orange-500 rounded-2xl flex items-center justify-center mx-auto border border-orange-100">
+          <div className="w-12 h-12 bg-[#F1F6FF] text-[#155EEF] rounded-2xl flex items-center justify-center mx-auto border border-[#155EEF]/20">
             <KeyRound className="w-6 h-6" />
           </div>
-          <h2 className="text-xl font-extrabold text-slate-900">{t.forgotPasswordTitle}</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-xl font-extrabold text-[#061638]">{t.forgotPasswordTitle}</h2>
+          <p className="text-xs text-[#64748B]">
             {step === 1 ? t.forgotPasswordDesc : (lang === 'ta' ? 'மீட்டமைப்பு டோக்கன் மற்றும் புதிய கடவுச்சொல்லை உள்ளிடவும்.' : 'Enter your reset token and new password.')}
           </p>
         </div>
@@ -120,7 +120,7 @@ export default function ForgotPassword() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-sm rounded-xl shadow transition-colors"
+              className="w-full py-3 bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-sm rounded-xl shadow transition-colors cursor-pointer"
             >
               {loading ? (lang === 'ta' ? 'கோரிக்கை அனுப்பப்படுகிறது...' : 'Sending Request...') : t.sendResetLinkBtn}
             </button>
@@ -181,7 +181,7 @@ export default function ForgotPassword() {
           <div className="text-center space-y-4 pt-2">
             <Link
               to="/login"
-              className="inline-block w-full py-3 bg-[#0b192c] hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-colors text-center"
+              className="inline-block w-full py-3 bg-[#061638] hover:bg-[#155EEF] text-white font-bold text-xs rounded-xl shadow transition-colors text-center"
             >
               {t.loginBtn}
             </Link>
@@ -189,7 +189,7 @@ export default function ForgotPassword() {
         )}
 
         <div className="pt-4 border-t border-slate-100 text-center">
-          <Link to="/login" className="text-xs font-bold text-orange-600 hover:underline inline-flex items-center space-x-1">
+          <Link to="/login" className="text-xs font-bold text-[#155EEF] hover:underline inline-flex items-center space-x-1">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{t.backToLoginLink}</span>
           </Link>
