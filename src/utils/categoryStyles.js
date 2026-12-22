@@ -132,6 +132,32 @@ const CATEGORY_STYLE_MAP = {
     hoverText: 'group-hover:text-purple-700',
     accentBar: 'bg-purple-700'
   },
+  business: {
+    key: 'business',
+    iconBg: 'bg-slate-100',
+    iconText: 'text-slate-700',
+    iconBorder: 'border-slate-300/80',
+    gradientBg: 'from-slate-100/80 via-slate-50/30 to-white',
+    badgeBg: 'bg-slate-100',
+    badgeText: 'text-slate-800',
+    badgeBorder: 'border-slate-300',
+    accentBorder: 'hover:border-slate-400/70',
+    hoverText: 'group-hover:text-slate-800',
+    accentBar: 'bg-slate-700'
+  },
+  utility: {
+    key: 'utility',
+    iconBg: 'bg-sky-50',
+    iconText: 'text-sky-600',
+    iconBorder: 'border-sky-200/80',
+    gradientBg: 'from-sky-50/80 via-cyan-50/30 to-white',
+    badgeBg: 'bg-sky-50',
+    badgeText: 'text-sky-700',
+    badgeBorder: 'border-sky-200',
+    accentBorder: 'hover:border-sky-400/60',
+    hoverText: 'group-hover:text-sky-700',
+    accentBar: 'bg-sky-500'
+  },
   default: {
     key: 'default',
     iconBg: 'bg-slate-100',
@@ -157,12 +183,14 @@ export function getCategoryStyle(slugOrName = '') {
     return CATEGORY_STYLE_MAP.vehicle;
   }
   if (s.includes('voter') || s.includes('epic')) return CATEGORY_STYLE_MAP.voter;
-  if (s.includes('ration') || s.includes('smart card') || s.includes('welfare')) return CATEGORY_STYLE_MAP.ration;
+  if (s.includes('ration') || s.includes('smart card') || s.includes('welfare') || s.includes('other-digital-services')) return CATEGORY_STYLE_MAP.ration;
   if (s.includes('farmer') || s.includes('agri') || s.includes('kisan')) return CATEGORY_STYLE_MAP.farmer;
   if (s.includes('certificate') || s.includes('revenue')) return CATEGORY_STYLE_MAP.certificates;
   if (s.includes('land') || s.includes('patta') || s.includes('chitta') || s.includes('ec')) return CATEGORY_STYLE_MAP.land;
   if (s.includes('passport') || s.includes('travel')) return CATEGORY_STYLE_MAP.passport;
   if (s.includes('astro') || s.includes('jathagam') || s.includes('horoscope')) return CATEGORY_STYLE_MAP.astrology;
+  if (s.includes('business') || s.includes('gst') || s.includes('msme')) return CATEGORY_STYLE_MAP.business;
+  if (s.includes('utility') || s.includes('bill') || s.includes('eb') || s.includes('water')) return CATEGORY_STYLE_MAP.utility;
 
   return CATEGORY_STYLE_MAP.default;
 }

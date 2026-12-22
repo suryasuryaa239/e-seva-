@@ -35,6 +35,59 @@ export default function UserDashboard() {
     fetchDashboardData();
   }, []);
 
+  useEffect(() => {
+    const fetchCatalogData = async () => {
+      try {
+        const [srvRes, catRes, setRes] = await Promise.all([
+          fetch('/api/services'),
+          fetch('/api/categories'),
+          fetch('/api/settings')
+        ]);
+        if (srvRes.ok) {
+          const srvData = await srvRes.json();
+          setServices(Array.isArray(srvData) ? srvData.filter(s => s.is_active !== 0) : []);
+        }
+        if (catRes.ok) {
+          const catData = await catRes.json();
+          setCategories(Array.isArray(catData) ? catData : []);
+        }
+        if (setRes.ok) {
+          const setData = await setRes.json();
+          setSiteSettings(setData || {});
+        }
+      } catch (err) {
+        console.error('Failed to load catalog data:', err);
+      }
+    };
+    fetchCatalogData();
+  }, []);
+
+  const filteredApplications = useMemo(() => {
+    if (selectedStatusFilter === 'ALL') return applications;
+    if (selectedStatusFilter === 'DRAFT') return applications.filter(a => a.status === 'DRAFT');
+    if (selectedStatusFilter === 'PENDING') return applications.filter(a => ['SUBMITTED', 'Pending', 'PENDING'].includes(a.status));
+    if (selectedStatusFilter === 'PROCESSING') return applications.filter(a => ['UNDER_REVIEW', 'Processing', 'PROCESSING'].includes(a.status));
+    if (selectedStatusFilter === 'APPROVED') return applications.filter(a => ['Approved', 'APPROVED', 'Completed', 'COMPLETED'].includes(a.status));
+    if (selectedStatusFilter === 'REJECTED') return applications.filter(a => ['Rejected', 'REJECTED'].includes(a.status));
+    return applications;
+  }, [applications, selectedStatusFilter]);
+
+  const filteredServices = useMemo(() => {
+    return services.filter(srv => {
+      const catMatch = selectedCatSlug === 'all' || srv.category_slug === selectedCatSlug || srv.category_name === selectedCatSlug;
+      if (!catMatch) return false;
+      if (!serviceSearch.trim()) return true;
+      const q = serviceSearch.toLowerCase();
+      const loc = getLocalizedService(srv, lang);
+      return (
+        (srv.name || '').toLowerCase().includes(q) ||
+        (loc.title || '').toLowerCase().includes(q) ||
+        (loc.description || '').toLowerCase().includes(q) ||
+        (srv.category_name || '').toLowerCase().includes(q)
+      );
+    });
+  }, [services, selectedCatSlug, serviceSearch, lang]);
+
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
@@ -142,72 +195,17 @@ export default function UserDashboard() {
     );
   }
 
-  useEffect(() => {
-    const fetchCatalogData = async () => {
-      try {
-        const [srvRes, catRes, setRes] = await Promise.all([
-          fetch('/api/services'),
-          fetch('/api/categories'),
-          fetch('/api/settings')
-        ]);
-        if (srvRes.ok) {
-          const srvData = await srvRes.json();
-          setServices(Array.isArray(srvData) ? srvData.filter(s => s.is_active !== 0) : []);
-        }
-        if (catRes.ok) {
-          const catData = await catRes.json();
-          setCategories(Array.isArray(catData) ? catData : []);
-        }
-        if (setRes.ok) {
-          const setData = await setRes.json();
-          setSiteSettings(setData || {});
-        }
-      } catch (err) {
-        console.error('Failed to load catalog data:', err);
-      }
-    };
-    fetchCatalogData();
-  }, []);
-
   // Calculate Real Metrics from applications
   const totalCount = applications.length;
   const draftCount = applications.filter(a => a.status === 'DRAFT').length;
   const pendingCount = applications.filter(a => ['SUBMITTED', 'Pending', 'PENDING'].includes(a.status)).length;
   const processingCount = applications.filter(a => ['UNDER_REVIEW', 'Processing', 'PROCESSING'].includes(a.status)).length;
-  const resubmitCount = applications.filter(a => ['RESUBMIT', 'Resubmit', 'RESUBMIT_REQUIRED'].includes(a.status)).length;
   const completedCount = applications.filter(a => ['Approved', 'APPROVED', 'Completed', 'COMPLETED'].includes(a.status)).length;
   const rejectedCount = applications.filter(a => ['Rejected', 'REJECTED'].includes(a.status)).length;
 
   const walletBalance = Number(user?.wallet_balance || 0);
 
-  const filteredApplications = useMemo(() => {
-    if (selectedStatusFilter === 'ALL') return applications;
-    if (selectedStatusFilter === 'DRAFT') return applications.filter(a => a.status === 'DRAFT');
-    if (selectedStatusFilter === 'PENDING') return applications.filter(a => ['SUBMITTED', 'Pending', 'PENDING'].includes(a.status));
-    if (selectedStatusFilter === 'PROCESSING') return applications.filter(a => ['UNDER_REVIEW', 'Processing', 'PROCESSING'].includes(a.status));
-    if (selectedStatusFilter === 'RESUBMIT') return applications.filter(a => ['RESUBMIT', 'Resubmit', 'RESUBMIT_REQUIRED'].includes(a.status));
-    if (selectedStatusFilter === 'APPROVED') return applications.filter(a => ['Approved', 'APPROVED', 'Completed', 'COMPLETED'].includes(a.status));
-    if (selectedStatusFilter === 'REJECTED') return applications.filter(a => ['Rejected', 'REJECTED'].includes(a.status));
-    return applications;
-  }, [applications, selectedStatusFilter]);
-
   const recentApps = filteredApplications.slice(0, 6);
-
-  const filteredServices = useMemo(() => {
-    return services.filter(srv => {
-      const catMatch = selectedCatSlug === 'all' || srv.category_slug === selectedCatSlug || srv.category_name === selectedCatSlug;
-      if (!catMatch) return false;
-      if (!serviceSearch.trim()) return true;
-      const q = serviceSearch.toLowerCase();
-      const loc = getLocalizedService(srv, lang);
-      return (
-        (srv.name || '').toLowerCase().includes(q) ||
-        (loc.title || '').toLowerCase().includes(q) ||
-        (loc.description || '').toLowerCase().includes(q) ||
-        (srv.category_name || '').toLowerCase().includes(q)
-      );
-    });
-  }, [services, selectedCatSlug, serviceSearch, lang]);
 
   const sidebarLinks = [
     { to: '/dashboard', label: lang === 'ta' ? 'டாஷ்போர்டு' : 'Dashboard', icon: LayoutDashboard },
@@ -253,17 +251,6 @@ export default function UserDashboard() {
       text: 'text-indigo-700',
       border: 'border-indigo-200',
       activeRing: 'ring-2 ring-indigo-600',
-    },
-    {
-      key: 'RESUBMIT',
-      label: lang === 'ta' ? 'மீண்டும் சமர்ப்பிக்க' : 'Resubmit',
-      count: resubmitCount,
-      sub: lang === 'ta' ? 'திருத்தம் தேவை' : 'Action required',
-      icon: RotateCcw,
-      bg: 'bg-amber-50',
-      text: 'text-amber-700',
-      border: 'border-amber-200',
-      activeRing: 'ring-2 ring-amber-500',
     },
     {
       key: 'APPROVED',
@@ -521,7 +508,7 @@ export default function UserDashboard() {
                 </button>
               )}
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
               {statusCards.map((card) => {
                 const Icon = card.icon;
                 const isSelected = selectedStatusFilter === card.key;

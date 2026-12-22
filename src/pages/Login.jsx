@@ -157,114 +157,100 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] bg-[#F1F6FF] py-4 sm:py-6 px-3 sm:px-4 font-sans selection:bg-[#155EEF] selection:text-white flex items-center justify-center overflow-hidden">
-      <div className="max-w-3xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
+    <div className="min-h-[calc(100vh-80px)] bg-[#F1F6FF] py-6 sm:py-10 px-3 sm:px-6 font-sans selection:bg-[#155EEF] selection:text-white flex items-center justify-center">
+      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 bg-white rounded-3xl border border-slate-200/90 shadow-2xl overflow-hidden">
 
-        {/* LEFT PANEL: BRANDING & GOVT TRUST BADGES (DESKTOP) */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] p-5 lg:p-6 text-white relative overflow-hidden flex flex-col justify-between hidden lg:flex border-r border-white/10">
-          
-          <div className="space-y-4 relative z-10">
-            {/* Header Brand Badge */}
-            <Link to="/" className="flex items-center space-x-2.5 group">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#155EEF] to-[#08C7E8] text-white font-black text-sm flex items-center justify-center shadow-md shadow-[#155EEF]/30 group-hover:scale-105 transition-transform">
-                eS
+        {/* LEFT PANEL: BRANDING & SERVICE CHIPS (DESKTOP) */}
+        <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] p-8 lg:p-10 text-white relative overflow-hidden hidden lg:flex flex-col justify-between items-center text-center">
+          {/* Faint large ring in top corner */}
+          <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full border-[28px] border-[#08C7E8]/10 pointer-events-none" />
+          <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-[#08C7E8]/10 blur-3xl pointer-events-none" />
+
+          <div className="space-y-5 relative z-10 w-full flex flex-col items-center">
+            {/* Logo in white rounded box with cyan border */}
+            <Link to="/" className="group flex flex-col items-center space-y-3">
+              <div className="w-16 h-16 rounded-2xl bg-white border-2 border-[#08C7E8] p-2 flex items-center justify-center shadow-lg shadow-[#08C7E8]/20 group-hover:scale-105 transition-transform">
+                <img
+                  src="/logo.png"
+                  alt="E-Seva Logo"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  className="w-full h-full object-contain"
+                />
               </div>
-              <div>
-                <span className="font-heading font-black text-lg tracking-tight text-white block leading-none">
-                  {t.portalName || 'E-Seva TN'}
+              <div className="space-y-1.5">
+                <span className="font-heading font-black text-2xl tracking-tight text-white block leading-none">
+                  {t.portalName || 'E-Connect Seva'}
                 </span>
-                <span className="text-[9px] text-[#08C7E8] font-bold tracking-wider uppercase block mt-0.5">
-                  Govt of Tamil Nadu
+                <span className="inline-flex items-center space-x-1.5 bg-[#08C7E8]/15 border border-[#08C7E8]/40 px-3 py-0.5 rounded-full text-[10px] font-black text-[#08C7E8] uppercase tracking-widest">
+                  <ShieldCheck className="w-3 h-3" />
+                  <span>{lang === 'ta' ? 'பிரீமியம் போர்ட்டல்' : 'Premium Portal'}</span>
                 </span>
               </div>
             </Link>
 
-            <div className="space-y-2 pt-1">
-              <div className="inline-flex items-center space-x-1.5 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
-                <ShieldCheck className="w-3 h-3 text-[#08C7E8]" />
-                <span className="text-[9px] font-extrabold text-[#08C7E8] uppercase tracking-wider">
-                  {lang === 'ta' ? 'பாதுகாப்பான சேவை' : 'OFFICIAL CITIZEN PORTAL'}
-                </span>
-              </div>
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-sm">
+              {isRegister
+                ? (lang === 'ta' ? 'டிஜிட்டல் அரசு சேவைகளுக்கு உங்கள் கணக்கைத் தொடங்குங்கள்.' : 'Create your citizen account to access verified Tamil Nadu digital services.')
+                : (lang === 'ta' ? 'அரசு சான்றிதழ்கள், விண்ணப்ப நிலை மற்றும் கட்டணங்களை எளிதாக நிர்வகிக்கவும்.' : 'Access digital government services, track live applications, and download verified certificates.')}
+            </p>
 
-              <h2 className="text-xl font-black text-white leading-snug tracking-tight">
-                {isRegister 
-                  ? (lang === 'ta' ? 'புதிய குடிமகன் கணக்கு' : 'Empowering Citizens with Digital Access') 
-                  : (lang === 'ta' ? 'டிஜிட்டல் அரசு சேவைகள் 24/7' : 'Access Digital Govt Services 24/7')}
-              </h2>
-
-              <p className="text-[11px] text-slate-200 leading-relaxed font-normal">
-                {lang === 'ta' 
-                  ? 'சான்றிதழ்களுக்கு விண்ணப்பிக்கவும், சரிபார்ப்பைக் கண்காணிக்கவும்.' 
-                  : 'Apply for certificates, track verifications, and download official documents.'}
-              </p>
+            {/* Existing Service Chips */}
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              {[
+                { label: lang === 'ta' ? 'ஆதார்' : 'Aadhaar', to: '/services/aadhaar' },
+                { label: 'PAN', to: '/services/pan-services' },
+                { label: 'RC & DL', to: '/services/driving-licence' },
+                { label: lang === 'ta' ? 'ரேஷன்' : 'Ration', to: '/services/other-digital-services' },
+                { label: lang === 'ta' ? 'வாக்காளர்' : 'Voter', to: '/services/voter' }
+              ].map((chip) => (
+                <Link
+                  key={chip.label}
+                  to={chip.to}
+                  className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-slate-100 transition-colors"
+                >
+                  {chip.label}
+                </Link>
+              ))}
             </div>
           </div>
 
-          {/* Feature Highlights */}
-          <div className="space-y-3 py-3 relative z-10 border-t border-b border-white/10 my-2">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-7 h-7 rounded-lg bg-white/10 text-[#08C7E8] flex items-center justify-center shrink-0 border border-white/15">
-                <Zap className="w-3.5 h-3.5 text-[#08C7E8]" />
-              </div>
-              <div>
-                <h4 className="text-[11px] font-bold text-slate-100">{lang === 'ta' ? 'விரைவான சேவை விண்ணப்பம்' : 'Instant Online Application'}</h4>
-                <p className="text-[10px] text-slate-300">{lang === 'ta' ? 'நேரடியாக விண்ணப்பிக்கவும்.' : 'Paperless digital submissions.'}</p>
-              </div>
+          {/* Three Small Glass Cards */}
+          <div className="grid grid-cols-3 gap-2.5 w-full relative z-10 pt-6">
+            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center space-y-1">
+              <Shield className="w-4 h-4 text-[#08C7E8] mx-auto" />
+              <span className="text-[11px] font-extrabold text-white block">{lang === 'ta' ? 'பாதுகாப்பு' : 'Secure Login'}</span>
             </div>
-
-            <div className="flex items-center space-x-2.5">
-              <div className="w-7 h-7 rounded-lg bg-white/10 text-[#08C7E8] flex items-center justify-center shrink-0 border border-white/15">
-                <Clock className="w-3.5 h-3.5 text-[#08C7E8]" />
-              </div>
-              <div>
-                <h4 className="text-[11px] font-bold text-slate-100">{lang === 'ta' ? 'நிகழ்நேர கண்காணிப்பு' : 'Live Status Tracking'}</h4>
-                <p className="text-[10px] text-slate-300">{lang === 'ta' ? 'நிலைகளை உடனுக்குடன் அறியவும்.' : 'Track verification stage in real time.'}</p>
-              </div>
+            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center space-y-1">
+              <Zap className="w-4 h-4 text-[#08C7E8] mx-auto" />
+              <span className="text-[11px] font-extrabold text-white block">{lang === 'ta' ? 'விரைவு சேவை' : 'Fast Access'}</span>
             </div>
-
-            <div className="flex items-center space-x-2.5">
-              <div className="w-7 h-7 rounded-lg bg-white/10 text-[#08C7E8] flex items-center justify-center shrink-0 border border-white/15">
-                <Shield className="w-3.5 h-3.5 text-[#08C7E8]" />
-              </div>
-              <div>
-                <h4 className="text-[11px] font-bold text-slate-100">{lang === 'ta' ? 'பாதுகாக்கப்பட்ட முறை' : 'Bank-Grade Security'}</h4>
-                <p className="text-[10px] text-slate-300">{lang === 'ta' ? 'பாதுகாப்பான தரவு பரிமாற்றம்.' : 'Encrypted official data safety.'}</p>
-              </div>
+            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center space-y-1">
+              <Clock className="w-4 h-4 text-[#08C7E8] mx-auto" />
+              <span className="text-[11px] font-extrabold text-white block">{lang === 'ta' ? '24/7 சேவை' : 'Premium Portal'}</span>
             </div>
-          </div>
-
-          {/* Footer Note */}
-          <div className="text-[10px] text-slate-300 relative z-10 flex items-center justify-between">
-            <span>© 2026 E-Seva</span>
-            <span className="font-semibold text-[#08C7E8]">TNeGA Certified</span>
           </div>
         </div>
 
-        {/* RIGHT PANEL: CLEAN COMPACT FORM (FIT WITHOUT SCROLLING) */}
-        <div className="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-center space-y-4">
+        {/* RIGHT PANEL: CLEAN FORM */}
+        <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-5">
 
-          {/* Header & Mode Switcher Pill */}
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-[10px] font-black text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-[#155EEF]/20 px-2.5 py-0.5 rounded-full inline-block mb-1">
-                {isRegister ? (lang === 'ta' ? 'புதிய கணக்கு' : 'REGISTER ACCOUNT') : (lang === 'ta' ? 'வரவேற்கிறோம்' : 'CITIZEN LOGIN')}
-              </span>
-              <h2 className="font-heading font-extrabold text-xl sm:text-2xl text-[#061638] tracking-tight">
-                {isRegister 
-                  ? (lang === 'ta' ? 'கணக்கை உருவாக்குங்கள்' : 'Create Your Account') 
-                  : (lang === 'ta' ? 'உள்நுழையவும்' : 'Sign in to E-Seva')}
-              </h2>
-            </div>
-
-            {/* Quick Toggle Button */}
-            <button
-              type="button"
-              onClick={() => setIsRegister(!isRegister)}
-              className="text-[11px] font-bold text-[#061638] hover:text-[#155EEF] bg-[#F1F6FF] hover:bg-slate-200 px-3 py-1.5 rounded-xl border border-slate-200 transition-colors cursor-pointer"
-            >
-              {isRegister ? (lang === 'ta' ? 'உள்நுழைவு' : 'Sign In') : (lang === 'ta' ? 'பதிவு செய்ய' : 'Register')}
-            </button>
+          {/* Header */}
+          <div className="space-y-1.5">
+            <span className="text-[10px] font-black text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-[#155EEF]/20 px-3 py-1 rounded-full inline-block">
+              {isRegister ? (lang === 'ta' ? 'புதிய கணக்கு' : 'CITIZEN REGISTRATION') : (lang === 'ta' ? 'குடிமகன் உள்நுழைவு' : 'CITIZEN ACCESS')}
+            </span>
+            <h2 className="font-heading font-black text-2xl sm:text-3xl text-[#061638] tracking-tight">
+              {isRegister ? (
+                lang === 'ta' ? 'புதிய கணக்கைத் தொடங்குங்கள்' : <>Create <span className="text-[#155EEF]">Account</span></>
+              ) : (
+                lang === 'ta' ? 'மீண்டும் வருக!' : <>Welcome <span className="text-[#155EEF]">Back!</span></>
+              )}
+            </h2>
+            <p className="text-xs text-[#64748B]">
+              {isRegister
+                ? (lang === 'ta' ? 'உங்கள் விவரங்களை நிரப்பி பதிவு செய்யவும்.' : 'Fill in your details below to register for portal services.')
+                : (lang === 'ta' ? 'உங்கள் கணக்கில் உள்நுழைய விவரங்களை உள்ளிடவும்.' : 'Sign in with your Email, Mobile Number, or Aadhaar to continue.')}
+            </p>
           </div>
 
           {/* Form */}
@@ -445,11 +431,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className={`w-full font-extrabold text-xs sm:text-sm py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 group cursor-pointer ${
-                isRegister
-                  ? 'bg-[#155EEF] hover:bg-[#087BFF] text-white shadow-[#155EEF]/25'
-                  : 'bg-[#061638] hover:bg-[#155EEF] text-white shadow-[#061638]/20'
-              }`}
+              className="w-full font-extrabold text-xs sm:text-sm py-3.5 rounded-xl shadow-md shadow-[#155EEF]/20 transition-all flex items-center justify-center gap-2 group cursor-pointer bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#071D49] hover:to-[#087BFF] text-white"
             >
               {loading ? (
                 <>
@@ -459,38 +441,22 @@ export default function Login() {
               ) : (
                 <>
                   <span>{isRegister ? (t.authCreateAccount || (lang === 'ta' ? 'கணக்கை உருவாக்கு' : 'Create Account')) : (t.loginBtn || (lang === 'ta' ? 'உள்நுழைவு' : 'Sign In'))}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-orange-400 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#08C7E8] group-hover:translate-x-1 transition-transform" />
                 </>
               )}
             </button>
           </form>
 
-          {/* Bottom Navigation Link */}
-          <div className="text-center text-xs text-slate-500 pt-1.5 border-t border-slate-100">
-            {isRegister ? (
-              <span>
-                {t.authAlreadyHaveAccount || (lang === 'ta' ? 'ஏற்கனவே கணக்கு உள்ளதா?' : 'Already have an account?')}{' '}
-                <button
-                  type="button"
-                  onClick={() => setIsRegister(false)}
-                  className="text-[#0f172a] font-extrabold hover:text-orange-600 underline cursor-pointer ml-1"
-                >
-                  {t.loginBtn || (lang === 'ta' ? 'உள்நுழைவு' : 'Sign In')}
-                </button>
-              </span>
-            ) : (
-              <span>
-                {t.authDontHaveAccount || (lang === 'ta' ? 'புதிய பயனரா?' : "Don't have an account?")}{' '}
-                <button
-                  type="button"
-                  onClick={() => setIsRegister(true)}
-                  className="text-[#0f172a] font-extrabold hover:text-orange-600 underline cursor-pointer ml-1"
-                >
-                  {t.authCreateAccount || (lang === 'ta' ? 'கணக்கை உருவாக்குங்கள்' : 'Create Account')}
-                </button>
-              </span>
-            )}
-          </div>
+          {/* Full-Width Light-Blue Secondary Button to Switch Mode */}
+          <button
+            type="button"
+            onClick={() => setIsRegister(!isRegister)}
+            className="w-full py-3 rounded-xl bg-[#F1F6FF] hover:bg-blue-100/80 text-[#155EEF] border border-[#155EEF]/20 font-extrabold text-xs sm:text-sm transition-colors cursor-pointer"
+          >
+            {isRegister
+              ? (lang === 'ta' ? 'ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையவும்' : 'Already have an account? Sign In')
+              : (lang === 'ta' ? 'புதிய பயனரா? கணக்கை உருவாக்குங்கள்' : 'New here? Create an Account')}
+          </button>
 
         </div>
 
