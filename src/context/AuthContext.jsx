@@ -32,6 +32,10 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    try {
+      localStorage.removeItem('eseva_registered_users');
+    } catch (e) {}
+
     // Check saved tokens
     const userTok = localStorage.getItem('eseva_user_token') || localStorage.getItem('token');
     const adminTok = localStorage.getItem('eseva_admin_token') || localStorage.getItem('adminToken');
