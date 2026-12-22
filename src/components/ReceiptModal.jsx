@@ -75,9 +75,9 @@ export default function ReceiptModal({ application, service, applicantInfo, fiel
       >
         
         {/* MODAL ACTION HEADER (no-print) */}
-        <div className="px-5 py-3 bg-[#0b192c] text-white flex items-center justify-between border-b border-slate-800 no-print">
+        <div className="px-5 py-3 bg-[#061638] text-white flex items-center justify-between border-b border-white/10 no-print">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 bg-orange-500/20 text-orange-400 rounded-lg flex items-center justify-center border border-orange-500/30">
+            <div className="w-8 h-8 bg-[#155EEF]/25 text-[#08C7E8] rounded-lg flex items-center justify-center border border-[#08C7E8]/30">
               <Printer className="w-4 h-4" />
             </div>
             <div>
@@ -94,7 +94,7 @@ export default function ReceiptModal({ application, service, applicantInfo, fiel
             <button
               type="button"
               onClick={handlePrint}
-              className="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-[11px] rounded-lg transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 bg-[#155EEF] hover:bg-[#087BFF] text-white font-extrabold text-[11px] rounded-lg transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>{lang === 'ta' ? 'அச்சிடுக / PDF' : 'Print / Save PDF'}</span>
@@ -104,7 +104,7 @@ export default function ReceiptModal({ application, service, applicantInfo, fiel
               type="button"
               onClick={handleClose}
               aria-label="Close receipt modal"
-              className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              className="p-1.5 text-slate-400 hover:text-white hover:bg-[#071D49] rounded-lg transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

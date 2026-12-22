@@ -113,7 +113,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-xs text-slate-800 selection:bg-slate-900 selection:text-white">
+    <header className="bg-white/90 backdrop-blur-md border-b border-blue-100/80 sticky top-0 z-50 shadow-sm text-[#101D3A] selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-[1440px] w-full mx-auto px-3 sm:px-4 lg:px-5 xl:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-1.5 lg:gap-2 xl:gap-4 min-w-0">
           
@@ -131,14 +131,14 @@ export default function Navbar() {
             
             <div className="flex flex-col justify-center">
               <div className="flex items-center gap-1.5 sm:gap-2 leading-none">
-                <span className="font-heading font-extrabold text-lg sm:text-xl xl:text-2xl tracking-tight text-slate-900">
+                <span className="font-heading font-extrabold text-lg sm:text-xl xl:text-2xl tracking-tight text-[#061638]">
                   ECONNECT
                 </span>
-                <span className="bg-orange-50 text-orange-600 border border-orange-200 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md">
+                <span className="bg-[#F1F6FF] text-[#155EEF] border border-blue-200/80 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md">
                   PORTAL
                 </span>
               </div>
-              <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium tracking-wide mt-0.5 sm:mt-1 truncate max-w-[140px] sm:max-w-none hidden sm:block lg:hidden xl:block">
+              <p className="text-[10px] sm:text-[11px] text-[#64748B] font-medium tracking-wide mt-0.5 sm:mt-1 truncate max-w-[140px] sm:max-w-none hidden sm:block lg:hidden xl:block">
                 {t.tagline}
               </p>
             </div>
@@ -147,15 +147,15 @@ export default function Navbar() {
           {/* ========================================================================= */}
           {/* CENTER: DESKTOP NAVIGATION LINKS */}
           {/* ========================================================================= */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[11px] xl:text-xs font-semibold text-slate-800 shrink-0">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[11px] xl:text-xs font-semibold text-[#101D3A] shrink-0">
             
             {/* 1. HOME */}
             <Link
               to="/"
               className={`h-9 inline-flex items-center px-1.5 xl:px-2.5 2xl:px-3 rounded-lg transition-all ${
                 isActive('/') 
-                  ? 'text-slate-900 bg-slate-100 font-extrabold' 
-                  : 'hover:text-slate-900 hover:bg-slate-50'
+                  ? 'text-[#155EEF] bg-[#F1F6FF] font-extrabold' 
+                  : 'hover:text-[#155EEF] hover:bg-[#F1F6FF]/70'
               }`}
             >
               {t.home || (lang === 'ta' ? 'முகப்பு' : 'Home')}
@@ -170,12 +170,12 @@ export default function Navbar() {
                 }}
                 className={`h-9 inline-flex items-center gap-1 px-1.5 xl:px-2.5 2xl:px-3 rounded-lg transition-all ${
                   isActive('/services') || location.pathname.startsWith('/services') || servicesMenuOpen
-                    ? 'text-slate-900 bg-slate-100 font-extrabold'
-                    : 'hover:text-slate-900 hover:bg-slate-50'
+                    ? 'text-[#155EEF] bg-[#F1F6FF] font-extrabold'
+                    : 'hover:text-[#155EEF] hover:bg-[#F1F6FF]/70'
                 }`}
               >
                 <span>{t.eServices || t.services || (lang === 'ta' ? 'சேவைகள்' : 'Services')}</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesMenuOpen ? 'rotate-180 text-orange-500' : 'text-slate-400'}`} />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesMenuOpen ? 'rotate-180 text-[#08C7E8]' : 'text-slate-400'}`} />
               </button>
 
               {/* E-SERVICES MEGA-MENU */}
