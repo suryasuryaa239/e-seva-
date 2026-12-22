@@ -97,26 +97,26 @@ export default function UserNotifications() {
   const unreadCount = notifications.filter(n => !n.isRead && !n.is_read).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F1F6FF] py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-6">
 
         {/* Header Breadcrumb & Title */}
-        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm">
           <div>
             <div className="flex items-center space-x-3 mb-2">
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-600 font-extrabold text-xs rounded-xl border border-slate-200 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F1F6FF] hover:bg-[#155EEF] text-[#061638] hover:text-white font-extrabold text-xs rounded-xl border border-[#155EEF]/20 transition-all cursor-pointer"
                 title={lang === 'ta' ? 'முந்தைய பக்கத்திற்குச் செல்ல' : 'Go back'}
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>{lang === 'ta' ? 'பின்செல்ல' : 'Back'}</span>
               </button>
-              <div className="flex items-center space-x-2 text-xs text-slate-500">
-                <Link to="/dashboard" className="hover:text-orange-600 font-medium">{lang === 'ta' ? 'முகப்புப்பலகை' : 'Dashboard'}</Link>
+              <div className="flex items-center space-x-2 text-xs text-[#64748B]">
+                <Link to="/dashboard" className="hover:text-[#155EEF] font-medium">{lang === 'ta' ? 'முகப்புப்பலகை' : 'Dashboard'}</Link>
                 <span>/</span>
-                <span className="font-semibold text-slate-800">{t.notificationsTitle || 'Notifications Center'}</span>
+                <span className="font-semibold text-[#061638]">{t.notificationsTitle || 'Notifications Center'}</span>
               </div>
             </div>
             <div className="flex items-center space-x-3">

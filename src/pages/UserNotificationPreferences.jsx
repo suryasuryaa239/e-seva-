@@ -54,7 +54,7 @@ export default function UserNotificationPreferences() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#F1F6FF] py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-3xl mx-auto space-y-6">
 
         {/* Breadcrumb */}
@@ -64,15 +64,15 @@ export default function UserNotificationPreferences() {
         ]} />
 
         {/* Navy Header Banner */}
-        <div className="bg-[#0b192c] rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-slate-800 relative overflow-hidden space-y-2">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-white/10 relative overflow-hidden space-y-2">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
 
-          <span className="inline-block text-[10px] sm:text-xs font-black text-orange-400 uppercase tracking-widest bg-slate-800/80 border border-slate-700 px-3 py-1 rounded-full">
+          <span className="inline-block text-[10px] sm:text-xs font-black text-[#08C7E8] uppercase tracking-widest bg-white/10 border border-white/15 px-3 py-1 rounded-full">
             {lang === 'ta' ? 'தொடர்பு விருப்பத்தேர்வுகள் & விழிப்பூட்டல்கள்' : 'COMMUNICATION PREFERENCES & ALERTS'}
           </span>
 
           <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-3 tracking-tight">
-            <Bell className="w-7 h-7 text-orange-400" />
+            <Bell className="w-7 h-7 text-[#08C7E8]" />
             <span>{t.notificationsTitle || 'Communication Preferences'}</span>
           </h1>
 

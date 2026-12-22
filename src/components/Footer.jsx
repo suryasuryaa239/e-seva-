@@ -126,7 +126,7 @@ export default function Footer() {
     : socialLinks.slice(0, 4);
 
   return (
-    <footer className="bg-[#0b192c] text-slate-300 pt-16 pb-8 text-xs border-t border-slate-800 relative">
+    <footer className="bg-[#061638] text-slate-300 pt-16 pb-8 text-xs border-t border-white/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* 4-COLUMN FOOTER GRID */}
@@ -145,7 +145,7 @@ export default function Footer() {
                 <span className="font-heading font-extrabold text-xl text-white tracking-tight block">
                   {t.portalName}
                 </span>
-                <span className="text-[10px] text-orange-400 font-semibold uppercase tracking-wider block">
+                <span className="text-[10px] text-[#08C7E8] font-semibold uppercase tracking-wider block">
                   {t.tagline}
                 </span>
               </div>
@@ -184,20 +184,20 @@ export default function Footer() {
 
           {/* COLUMN 2: SERVICES */}
           <div className="space-y-4">
-            <h4 className="font-heading font-extrabold text-orange-400 text-xs tracking-widest uppercase border-b border-slate-800 pb-2">
+            <h4 className="font-heading font-extrabold text-[#08C7E8] text-xs tracking-widest uppercase border-b border-white/10 pb-2">
               {t.services || (lang === 'ta' ? 'சேவைகள்' : 'Services')}
             </h4>
             <ul className="space-y-3 text-slate-300 font-normal">
-              <li><Link to="/services/aadhaar" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.catAadhaar}</span></Link></li>
-              <li><Link to="/services/pan-services" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.catPan}</span></Link></li>
-              <li><Link to="/services/voter" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.catVoter}</span></Link></li>
-              <li><Link to="/services/certificates" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.catCertificate}</span></Link></li>
-              <li><Link to="/services/land" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.catLandPatta}</span></Link></li>
-              <li><Link to="/services/passport" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.catPassport}</span></Link></li>
-              <li><Link to="/services/driving-licence" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.catDriving}</span></Link></li>
-              <li><Link to="/services/vehicle" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.catVehicle}</span></Link></li>
+              <li><Link to="/services/aadhaar" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.catAadhaar}</span></Link></li>
+              <li><Link to="/services/pan-services" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.catPan}</span></Link></li>
+              <li><Link to="/services/voter" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.catVoter}</span></Link></li>
+              <li><Link to="/services/certificates" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.catCertificate}</span></Link></li>
+              <li><Link to="/services/land" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.catLandPatta}</span></Link></li>
+              <li><Link to="/services/passport" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.catPassport}</span></Link></li>
+              <li><Link to="/services/driving-licence" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.catDriving}</span></Link></li>
+              <li><Link to="/services/vehicle" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.catVehicle}</span></Link></li>
               <li className="pt-1.5">
-                <Link to="/services" className="text-orange-400 font-bold hover:text-orange-300 inline-flex items-center gap-1.5 transition-colors">
+                <Link to="/services" className="text-[#08C7E8] font-bold hover:text-white inline-flex items-center gap-1.5 transition-colors">
                   <span>{t.viewAllServices ? t.viewAllServices.replace(' →', '') : (lang === 'ta' ? 'அனைத்து சேவைகளையும் பார்க்க' : 'View All Services')}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -207,33 +207,33 @@ export default function Footer() {
 
           {/* COLUMN 3: QUICK LINKS */}
           <div className="space-y-4">
-            <h4 className="font-heading font-extrabold text-orange-400 text-xs tracking-widest uppercase border-b border-slate-800 pb-2">
+            <h4 className="font-heading font-extrabold text-[#08C7E8] text-xs tracking-widest uppercase border-b border-white/10 pb-2">
               {t.quickLinks || (lang === 'ta' ? 'முக்கிய இணைப்புகள்' : 'Quick Links')}
             </h4>
             <ul className="space-y-3 text-slate-300 font-normal">
-              <li><Link to="/" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.home}</span></Link></li>
-              <li><Link to="/services" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.allServices}</span></Link></li>
-              <li><Link to="/about" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.aboutUs}</span></Link></li>
-              <li><Link to="/contact" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.contactUs}</span></Link></li>
-              <li><Link to="/track" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.trackAppNav}</span></Link></li>
-              <li><Link to="/login" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.login}</span></Link></li>
-              <li><Link to="/register" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-orange-500/60 group-hover:bg-orange-400"></span><span>{t.registerNav}</span></Link></li>
+              <li><Link to="/" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.home}</span></Link></li>
+              <li><Link to="/services" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.allServices}</span></Link></li>
+              <li><Link to="/about" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.aboutUs}</span></Link></li>
+              <li><Link to="/contact" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.contactUs}</span></Link></li>
+              <li><Link to="/track" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.trackAppNav}</span></Link></li>
+              <li><Link to="/login" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.login}</span></Link></li>
+              <li><Link to="/register" className="hover:text-white hover:translate-x-1 inline-flex items-center gap-2 transition-all group"><span className="w-1.5 h-1.5 rounded-full bg-[#08C7E8]/60 group-hover:bg-[#08C7E8]"></span><span>{t.registerNav}</span></Link></li>
             </ul>
           </div>
 
           {/* COLUMN 4: CONTACT INFO */}
           <div className="space-y-4">
-            <h4 className="font-heading font-extrabold text-orange-400 text-xs tracking-widest uppercase border-b border-slate-800 pb-2">
+            <h4 className="font-heading font-extrabold text-[#08C7E8] text-xs tracking-widest uppercase border-b border-white/10 pb-2">
               {t.contactUs || (lang === 'ta' ? 'தொடர்புகொள்ள' : 'Contact Us')}
             </h4>
             
             <ul className="space-y-3 text-slate-400 font-normal leading-relaxed">
               <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+                <Phone className="w-4 h-4 text-[#08C7E8] shrink-0 mt-0.5" />
                 <div>
                   <a 
                     href={`tel:${(settings.contact_phone || '+91 98940 59591').replace(/\s+/g, '')}`} 
-                    className="block text-white font-mono font-medium hover:text-orange-400 transition-colors"
+                    className="block text-white font-mono font-medium hover:text-[#08C7E8] transition-colors"
                   >
                     {settings.contact_phone || '+91 98940 59591'}
                   </a>
@@ -242,11 +242,11 @@ export default function Footer() {
               </li>
 
               <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+                <Mail className="w-4 h-4 text-[#08C7E8] shrink-0 mt-0.5" />
                 <div>
                   <a 
                     href={`mailto:${settings.contact_email || 'econnectindia@gmail.com'}`} 
-                    className="block text-white font-medium hover:text-orange-400 transition-colors"
+                    className="block text-white font-medium hover:text-[#08C7E8] transition-colors"
                   >
                     {settings.contact_email || 'econnectindia@gmail.com'}
                   </a>
@@ -255,12 +255,12 @@ export default function Footer() {
               </li>
 
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#08C7E8] shrink-0 mt-0.5" />
                 <span>{settings.contact_address || '45, New Bus stand complex, Sathyamangalam-638402.'}</span>
               </li>
 
               <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+                <Clock className="w-4 h-4 text-[#08C7E8] shrink-0 mt-0.5" />
                 <div>
                   <span className="block text-white font-medium">
                     {settings.working_hours || (lang === 'ta' ? 'திங்கள் - சனி: காலை 08:00 - மாலை 08:00' : 'Mon - Sat: 08:00 AM - 08:00 PM')}

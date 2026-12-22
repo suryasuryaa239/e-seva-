@@ -115,13 +115,13 @@ export default function PaymentCallback() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 font-sans selection:bg-orange-500 selection:text-white flex items-center justify-center">
+    <div className="min-h-screen bg-[#F1F6FF] py-12 px-4 sm:px-6 lg:px-8 font-sans selection:bg-[#155EEF] selection:text-white flex items-center justify-center">
       <div className="max-w-2xl w-full">
 
         {/* LOADING STATE */}
         {loading && (
           <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-12 border border-slate-200/90 text-center space-y-6 animate-pulse">
-            <div className="w-16 h-16 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <div className="w-16 h-16 border-4 border-[#155EEF] border-t-transparent rounded-full animate-spin mx-auto"></div>
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-50 text-purple-700 text-xs font-bold rounded-full border border-purple-200">
                 <ShieldCheck className="w-4 h-4" />

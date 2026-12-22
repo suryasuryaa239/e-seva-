@@ -4,17 +4,17 @@ import { CreditCard, RefreshCw, CheckCircle2, AlertTriangle, FileText } from 'lu
 
 export default function RefundPolicy() {
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#F1F6FF] py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-4xl mx-auto space-y-8">
 
         {/* Header Banner */}
-        <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-8 text-white shadow-xl space-y-3 border border-slate-800">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-bold rounded-full border border-emerald-400/30">
-            <CreditCard className="w-4 h-4 text-emerald-400" />
+        <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-8 text-white shadow-xl space-y-3 border border-white/10">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/10 text-[#08C7E8] text-xs font-bold rounded-full border border-white/15">
+            <CreditCard className="w-4 h-4 text-[#08C7E8]" />
             <span>Service Fee & Refund SLA Policy</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white">Refund & Cancellation Policy</h1>
-          <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
+          <p className="text-slate-200 text-xs sm:text-sm max-w-2xl leading-relaxed">
             Transparent refund guidelines governing service charges, administrative desk review fees, and cancellation requests across all digital service applications.
           </p>
         </div>

@@ -60,28 +60,28 @@ export default function AdminNotificationTemplates() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8 font-sans">
+    <div className="min-h-screen bg-[#061638] text-slate-100 p-4 sm:p-8 font-sans">
       <div className="max-w-5xl mx-auto space-y-6">
 
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-[#071D49] border border-white/10 p-6 rounded-2xl shadow-xl">
           <div>
-            <div className="flex items-center space-x-2 text-xs text-slate-400 mb-1">
-              <Link to="/admin" className="hover:text-amber-400">Admin Cockpit</Link>
+            <div className="flex items-center space-x-2 text-xs text-slate-300 mb-1">
+              <Link to="/admin" className="hover:text-[#08C7E8]">Admin Cockpit</Link>
               <span>/</span>
-              <span className="text-amber-400 font-bold">Notification Templates</span>
+              <span className="text-[#08C7E8] font-bold">Notification Templates</span>
             </div>
             <h1 className="text-xl font-extrabold text-white flex items-center gap-2">
-              <FileText className="w-5 h-5 text-amber-400" /> Communication Template Management
+              <FileText className="w-5 h-5 text-[#08C7E8]" /> Communication Template Management
             </h1>
-            <p className="text-xs text-slate-400">Configure email, SMS, and in-app message text with dynamic variable substitution</p>
+            <p className="text-xs text-slate-300">Configure email, SMS, and in-app message text with dynamic variable substitution</p>
           </div>
 
           <Link
             to="/admin"
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs rounded-xl border border-slate-700 flex items-center gap-1.5 transition-colors self-start sm:self-auto"
+            className="px-4 py-2 bg-[#155EEF] hover:bg-[#087BFF] text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition-colors self-start sm:self-auto"
           >
-            <ShieldCheck className="w-4 h-4 text-amber-400" /> Back to Cockpit
+            <ShieldCheck className="w-4 h-4 text-[#08C7E8]" /> Back to Cockpit
           </Link>
         </div>
 

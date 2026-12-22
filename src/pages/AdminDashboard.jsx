@@ -2664,27 +2664,27 @@ export default function AdminDashboard() {
   );
 
   return (
-    <div className="h-screen max-h-screen overflow-hidden bg-slate-100 flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="h-screen max-h-screen overflow-hidden bg-[#F1F6FF] flex flex-col font-sans text-[#101D3A] selection:bg-[#155EEF] selection:text-white">
       
       {/* Top Main Admin Bar */}
-      <header className="bg-[#0b192c] border-b border-slate-800 text-white px-4 sm:px-6 py-3 flex justify-between items-center shrink-0 z-40 shadow-lg">
+      <header className="bg-[#061638] border-b border-white/10 text-white px-4 sm:px-6 py-3 flex justify-between items-center shrink-0 z-40 shadow-lg">
         
         <div className="flex items-center space-x-3">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-slate-300 hover:text-white rounded-lg bg-slate-800 border border-slate-700"
+            className="md:hidden p-2 text-slate-300 hover:text-white rounded-xl bg-[#071D49] border border-white/10"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center font-extrabold shadow-md">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#155EEF] to-[#08C7E8] text-white flex items-center justify-center font-extrabold shadow-md shadow-[#155EEF]/30">
               <ShieldAlert className="w-5 h-5 text-white" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
                 <h1 className="font-black text-base text-white tracking-tight">E-SEVA ADMIN</h1>
-                <span className="bg-orange-500/20 text-orange-400 text-[10px] font-black px-2 py-0.5 rounded border border-orange-500/30 uppercase tracking-widest">
+                <span className="bg-[#08C7E8]/15 text-[#08C7E8] text-[10px] font-black px-2 py-0.5 rounded-md border border-[#08C7E8]/30 uppercase tracking-widest">
                   Cockpit
                 </span>
               </div>
@@ -2698,7 +2698,7 @@ export default function AdminDashboard() {
         <div className="flex items-center space-x-3 sm:space-x-4">
           {/* Live Sync Status Indicator */}
           <div 
-            className="hidden sm:flex items-center space-x-2 px-3 py-1.5 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-400 text-xs font-semibold shadow-xs"
+            className="hidden sm:flex items-center space-x-2 px-3 py-1.5 bg-emerald-950/50 border border-emerald-500/30 rounded-xl text-emerald-400 text-xs font-semibold shadow-xs"
             title={`Auto-syncing every 5 seconds. Last synced: ${lastSyncTime.toLocaleTimeString()}`}
           >
             <span className="relative flex h-2 w-2">
@@ -2722,24 +2722,24 @@ export default function AdminDashboard() {
                 fetchPayments()
               ]).then(() => setLoading(false));
             }}
-            className="p-2 text-slate-400 hover:text-white bg-slate-900 border border-slate-800 rounded-xl transition-colors hidden sm:flex items-center space-x-1.5 text-xs font-semibold cursor-pointer"
+            className="p-2 text-slate-300 hover:text-white bg-[#071D49] hover:bg-[#155EEF] border border-white/10 rounded-xl transition-colors hidden sm:flex items-center space-x-1.5 text-xs font-semibold cursor-pointer"
             title="Refresh Data"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-orange-400' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#08C7E8]' : ''}`} />
             <span>Refresh</span>
           </button>
 
-          <div className="h-6 w-px bg-slate-800 hidden sm:block"></div>
+          <div className="h-6 w-px bg-white/10 hidden sm:block"></div>
 
           <div className="flex items-center space-x-3">
             <div className="text-right hidden sm:block">
               <span className="text-xs font-bold text-white block leading-none">{admin?.name || 'Administrator'}</span>
-              <span className="text-[10px] text-orange-400 font-mono tracking-wider uppercase leading-none mt-1 block">
+              <span className="text-[10px] text-[#08C7E8] font-mono tracking-wider uppercase leading-none mt-1 block">
                 {admin?.role || 'Super Admin'}
               </span>
             </div>
 
-            <div className="w-9 h-9 rounded-xl bg-slate-800 text-orange-400 border border-slate-700 flex items-center justify-center font-extrabold text-sm shadow">
+            <div className="w-9 h-9 rounded-xl bg-[#071D49] text-[#08C7E8] border border-white/15 flex items-center justify-center font-extrabold text-sm shadow">
               {(admin?.name || 'A')[0].toUpperCase()}
             </div>
 
@@ -2748,7 +2748,7 @@ export default function AdminDashboard() {
                 logoutAdmin();
                 navigate('/admin/login');
               }}
-              className="bg-slate-900 hover:bg-rose-900/80 text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 transition-colors"
+              className="bg-[#071D49] hover:bg-rose-600 text-slate-300 hover:text-white p-2 rounded-xl border border-white/10 transition-colors cursor-pointer"
               title="Sign Out"
             >
               <LogOut className="w-4 h-4" />
@@ -2762,17 +2762,17 @@ export default function AdminDashboard() {
         
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 md:hidden flex animate-in fade-in duration-150">
-            <div className="w-72 bg-[#0b192c] text-white h-full p-4 flex flex-col justify-between overflow-y-auto shadow-2xl border-r border-slate-800 animate-in slide-in-from-left duration-200">
+          <div className="fixed inset-0 bg-[#061638]/80 backdrop-blur-xs z-50 md:hidden flex animate-in fade-in duration-150">
+            <div className="w-72 bg-[#061638] text-white h-full p-4 flex flex-col justify-between overflow-y-auto shadow-2xl border-r border-white/10 animate-in slide-in-from-left duration-200">
               <div className="space-y-3">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div className="flex items-center justify-between pb-3 border-b border-white/10">
                   <div className="flex items-center space-x-2">
-                    <ShieldAlert className="w-5 h-5 text-orange-400" />
+                    <ShieldAlert className="w-5 h-5 text-[#08C7E8]" />
                     <span className="font-black text-sm text-white">ADMIN NAVIGATION</span>
                   </div>
                   <button
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-1.5 text-slate-400 hover:text-white rounded-xl bg-slate-800 border border-slate-700 cursor-pointer"
+                    className="p-1.5 text-slate-400 hover:text-white rounded-xl bg-[#071D49] border border-white/10 cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -2795,17 +2795,17 @@ export default function AdminDashboard() {
                         }}
                         className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                           isActive
-                            ? 'bg-orange-500 text-white shadow-md font-black'
-                            : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                            ? 'bg-gradient-to-r from-[#155EEF] to-[#087BFF] text-white shadow-lg shadow-[#155EEF]/30 font-black'
+                            : 'text-slate-300 hover:bg-[#071D49] hover:text-white'
                         }`}
                       >
                         <div className="flex items-center space-x-3">
-                          <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                          <Icon className={`w-4 h-4 ${isActive ? 'text-[#08C7E8]' : 'text-slate-400'}`} />
                           <span>{item.label}</span>
                         </div>
                         {item.count !== undefined && item.count > 0 && (
                           <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
-                            isActive ? 'bg-white text-orange-600' : 'bg-slate-800 text-orange-400'
+                            isActive ? 'bg-white text-[#155EEF]' : 'bg-[#071D49] text-[#08C7E8]'
                           }`}>
                             {item.count}
                           </span>
@@ -2816,14 +2816,14 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-800 mt-4 shrink-0">
-                <div className="p-3.5 bg-slate-900/90 rounded-2xl border border-slate-800 space-y-2">
+              <div className="pt-4 border-t border-white/10 mt-4 shrink-0">
+                <div className="p-3.5 bg-[#071D49] rounded-2xl border border-white/10 space-y-2">
                   <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-200">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <ShieldCheck className="w-4 h-4 text-[#08C7E8]" />
                     <span>Verified Desk Portal</span>
                   </div>
                   <p className="text-[11px] text-slate-400 leading-normal">
-                    Session active under ID <code className="text-orange-400 font-mono">#ADM-8492</code>. All updates logged.
+                    Session active under ID <code className="text-[#08C7E8] font-mono">#ADM-8492</code>. All updates logged.
                   </p>
                 </div>
               </div>
@@ -2833,8 +2833,8 @@ export default function AdminDashboard() {
         )}
 
         {/* Navigation Sidebar - Desktop with 100% Independent Scrolling */}
-        <aside className="w-64 bg-[#0b192c] text-white border-r border-slate-800 p-4 hidden md:flex md:flex-col justify-between h-full shrink-0 overflow-hidden">
-          <div className="flex-1 overflow-y-auto space-y-1.5 pr-1.5 py-1 [scrollbar-width:thin] [scrollbar-color:#334155_#0b192c]">
+        <aside className="w-64 bg-[#061638] text-white border-r border-white/10 p-4 hidden md:flex md:flex-col justify-between h-full shrink-0 overflow-hidden">
+          <div className="flex-1 overflow-y-auto space-y-1.5 pr-1.5 py-1 [scrollbar-width:thin] [scrollbar-color:#155EEF_#061638]">
             <div className="px-3 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">
               NAVIGATION MODULES
             </div>
@@ -2848,17 +2848,17 @@ export default function AdminDashboard() {
                   onClick={() => setActiveTab(item.id)}
                   className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-orange-500 text-white shadow-md font-black'
-                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      ? 'bg-gradient-to-r from-[#155EEF] to-[#087BFF] text-white shadow-lg shadow-[#155EEF]/30 font-black'
+                      : 'text-slate-300 hover:bg-[#071D49] hover:text-white'
                   }`}
                 >
                   <div className="flex items-center space-x-3">
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#08C7E8]' : 'text-slate-400'}`} />
                     <span>{item.label}</span>
                   </div>
                   {item.count !== undefined && item.count > 0 && (
                     <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
-                      isActive ? 'bg-white text-orange-600' : 'bg-slate-800 text-orange-400'
+                      isActive ? 'bg-white text-[#155EEF]' : 'bg-[#071D49] text-[#08C7E8]'
                     }`}>
                       {item.count}
                     </span>
@@ -2868,14 +2868,14 @@ export default function AdminDashboard() {
             })}
           </div>
 
-          <div className="pt-3 shrink-0 border-t border-slate-800/80 mt-2">
-            <div className="p-3.5 bg-slate-900/90 rounded-2xl border border-slate-800 space-y-2">
+          <div className="pt-3 shrink-0 border-t border-white/10 mt-2">
+            <div className="p-3.5 bg-[#071D49] rounded-2xl border border-white/10 space-y-2">
               <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-200">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-[#08C7E8]" />
                 <span>Verified Desk Portal</span>
               </div>
               <p className="text-[11px] text-slate-400 leading-normal">
-                Session active under ID <code className="text-orange-400 font-mono">#ADM-8492</code>. All updates logged.
+                Session active under ID <code className="text-[#08C7E8] font-mono">#ADM-8492</code>. All updates logged.
               </p>
             </div>
           </div>
@@ -2885,18 +2885,18 @@ export default function AdminDashboard() {
         <main className="flex-1 h-full overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl [scrollbar-width:thin]">
           
           {/* Breadcrumb Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
             <div>
-              <div className="flex items-center space-x-2 text-[11px] font-semibold text-slate-500">
-                <Link to="/" className="hover:text-slate-900 transition-colors">Portal Home</Link>
+              <div className="flex items-center space-x-2 text-[11px] font-semibold text-[#64748B]">
+                <Link to="/" className="hover:text-[#155EEF] transition-colors">Portal Home</Link>
                 <span>/</span>
-                <span className="text-slate-700">Admin Cockpit</span>
+                <span className="text-[#101D3A]">Admin Cockpit</span>
                 <span>/</span>
-                <span className="text-orange-600 font-bold uppercase tracking-wider">
+                <span className="text-[#155EEF] font-bold uppercase tracking-wider">
                   {activeTab === 'customers' ? 'Users' : activeTab}
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-1">
+              <h2 className="text-xl sm:text-2xl font-black text-[#061638] tracking-tight mt-1">
                 {activeTab === 'dashboard' && 'Dashboard Overview'}
                 {activeTab === 'reports' && 'Reports & Analytics Audit Desk'}
                 {activeTab === 'applications' && 'Application Management Directory'}
@@ -2912,9 +2912,9 @@ export default function AdminDashboard() {
               </h2>
             </div>
 
-            <div className="text-xs text-slate-500 font-medium flex items-center space-x-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-sm self-start sm:self-auto">
-              <Clock className="w-3.5 h-3.5 text-orange-500" />
-              <span>Session: <strong className="text-slate-800">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong></span>
+            <div className="text-xs text-[#64748B] font-medium flex items-center space-x-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 shadow-xs self-start sm:self-auto">
+              <Clock className="w-3.5 h-3.5 text-[#155EEF]" />
+              <span>Session: <strong className="text-[#061638]">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong></span>
             </div>
           </div>
 
@@ -2944,12 +2944,12 @@ export default function AdminDashboard() {
               <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                    <span className="text-[11px] font-black uppercase text-[#155EEF] tracking-wider bg-[#F1F6FF] px-2.5 py-0.5 rounded-md border border-[#155EEF]/20">
                       DOCUMENT REPOSITORY & ARCHIVE
                     </span>
-                    <span className="text-xs font-mono text-slate-500">• Citizen Proof Documents</span>
+                    <span className="text-xs font-mono text-[#64748B]">• Citizen Proof Documents</span>
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 mt-1">
+                  <h3 className="text-lg font-black text-[#061638] mt-1">
                     Uploaded Proof Documents Explorer & Archival System
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -3591,15 +3591,15 @@ export default function AdminDashboard() {
               <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                    <span className="text-[11px] font-black uppercase text-[#155EEF] tracking-wider bg-[#F1F6FF] px-2.5 py-0.5 rounded-md border border-[#155EEF]/20">
                       CITIZEN REGISTRY
                     </span>
-                    <span className="text-xs font-mono text-slate-500">• User Accounts</span>
+                    <span className="text-xs font-mono text-[#64748B]">• User Accounts</span>
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 mt-1">
+                  <h3 className="text-lg font-black text-[#061638] mt-1">
                     Registered Users Directory & Profiles
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#64748B]">
                     Manage registered citizen accounts, view contact details, and audit application history.
                   </p>
                 </div>
@@ -3610,7 +3610,7 @@ export default function AdminDashboard() {
                       setUserSearchQuery('');
                       setUserStatusFilter('All');
                     }}
-                    className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors flex items-center space-x-1.5"
+                    className="px-3.5 py-2 bg-[#F1F6FF] hover:bg-[#155EEF] text-[#061638] hover:text-white text-xs font-bold rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset Search</span>
@@ -3661,7 +3661,7 @@ export default function AdminDashboard() {
                       placeholder="Search User Name, Email, or Phone..."
                       value={userSearchQuery}
                       onChange={(e) => setUserSearchQuery(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 text-xs rounded-xl pl-10 pr-4 py-2.5 focus:border-[#0b192c] focus:bg-white outline-none transition-all shadow-inner"
+                      className="w-full bg-[#F1F6FF] border border-slate-200 text-[#101D3A] text-xs rounded-xl pl-10 pr-4 py-2.5 focus:border-[#155EEF] focus:bg-white outline-none transition-all shadow-inner"
                     />
                     {userSearchQuery && (
                       <button
@@ -3682,10 +3682,10 @@ export default function AdminDashboard() {
               {/* Desktop Users Table (`hidden md:block`) */}
               <div className="bg-white border border-slate-200/90 rounded-3xl overflow-hidden shadow-sm hidden md:block">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs text-slate-700">
-                    <thead className="bg-slate-50 text-slate-500 font-extrabold uppercase tracking-wider text-[10px] border-b border-slate-200 sticky top-0">
+                  <table className="w-full text-left text-xs text-[#101D3A]">
+                    <thead className="bg-[#061638] text-slate-200 font-extrabold uppercase tracking-wider text-[10px] border-b border-white/10 sticky top-0">
                       <tr>
-                        <th className="py-3.5 px-4">User</th>
+                        <th className="py-3.5 px-4 text-[#08C7E8]">User</th>
                         <th className="py-3.5 px-4">Contact Details</th>
                         <th className="py-3.5 px-4">Registration Date</th>
                         <th className="py-3.5 px-4">Applications</th>
@@ -3842,17 +3842,17 @@ export default function AdminDashboard() {
             <div className="space-y-6">
               
               {/* Highlight Banner to Configure Form Theme Colors */}
-              <div className="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-indigo-500/10 border border-orange-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+              <div className="bg-gradient-to-r from-[#061638]/5 via-[#155EEF]/10 to-[#08C7E8]/10 border border-[#155EEF]/20 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#155EEF] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
                     <Palette className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                    <h4 className="font-extrabold text-sm text-[#061638] flex items-center gap-2">
                       <span>Service Form Theme & Background Colors (படிவ பின்னணி நிறங்கள்)</span>
-                      <span className="text-[10px] bg-orange-500 text-white px-2 py-0.5 rounded font-bold">ALL SERVICES</span>
+                      <span className="text-[10px] bg-[#155EEF] text-white px-2 py-0.5 rounded font-bold">ALL SERVICES</span>
                     </h4>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-[#64748B] mt-0.5">
                       Configure the background color of the service details input box ("சேவை தொடர்பான விவரங்கள்") and card styling across all portal services.
                     </p>
                   </div>
@@ -3860,9 +3860,9 @@ export default function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('theme')}
-                  className="px-4 py-2 bg-[#0b192c] hover:bg-[#182d4a] text-white font-extrabold text-xs rounded-xl shadow-xs transition-all flex items-center space-x-2 shrink-0 cursor-pointer self-start sm:self-auto"
+                  className="px-4 py-2 bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs rounded-xl shadow-xs transition-all flex items-center space-x-2 shrink-0 cursor-pointer self-start sm:self-auto"
                 >
-                  <Palette className="w-3.5 h-3.5 text-orange-400" />
+                  <Palette className="w-3.5 h-3.5 text-[#08C7E8]" />
                   <span>Configure Form Colors</span>
                 </button>
               </div>
@@ -3870,12 +3870,12 @@ export default function AdminDashboard() {
               <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                    <span className="text-[11px] font-black uppercase text-[#155EEF] tracking-wider bg-[#F1F6FF] px-2.5 py-0.5 rounded-md border border-[#155EEF]/20">
                       SERVICES DIRECTORY
                     </span>
-                    <span className="text-xs font-mono text-slate-500">• Official Catalog</span>
+                    <span className="text-xs font-mono text-[#64748B]">• Official Catalog</span>
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 mt-1">
+                  <h3 className="text-lg font-black text-[#061638] mt-1">
                     Services Catalog & Configuration Manager
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -3901,7 +3901,7 @@ export default function AdminDashboard() {
                   </button>
                   <button
                     onClick={() => setShowAddServiceModal(true)}
-                    className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs rounded-xl shadow transition-all flex items-center space-x-1.5 cursor-pointer"
+                    className="px-4 py-2 bg-[#155EEF] hover:bg-[#087BFF] text-white font-extrabold text-xs rounded-xl shadow transition-all flex items-center space-x-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Create New Service</span>
@@ -4501,15 +4501,15 @@ export default function AdminDashboard() {
               <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                    <span className="text-[11px] font-black uppercase text-[#155EEF] tracking-wider bg-[#F1F6FF] px-2.5 py-0.5 rounded-md border border-[#155EEF]/20">
                       DESK VERIFICATION
                     </span>
-                    <span className="text-xs font-mono text-slate-500">• Real-Time Queue</span>
+                    <span className="text-xs font-mono text-[#64748B]">• Real-Time Queue</span>
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 mt-1">
+                  <h3 className="text-lg font-black text-[#061638] mt-1">
                     Application Review & Verification Desk
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#64748B]">
                     Review incoming customer requests, audit uploaded proof documents, and publish status updates.
                   </p>
                 </div>
@@ -4520,7 +4520,7 @@ export default function AdminDashboard() {
                       setSearchQuery('');
                       setStatusFilter('All');
                     }}
-                    className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors flex items-center space-x-1.5"
+                    className="px-3.5 py-2 bg-[#F1F6FF] hover:bg-[#155EEF] text-[#061638] hover:text-white text-xs font-bold rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset Filters</span>
@@ -4571,7 +4571,7 @@ export default function AdminDashboard() {
                       placeholder="Search Application ID, Name, Phone..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 text-xs rounded-xl pl-10 pr-4 py-2.5 focus:border-[#0b192c] focus:bg-white outline-none transition-all shadow-inner"
+                      className="w-full bg-[#F1F6FF] border border-slate-200 text-[#101D3A] text-xs rounded-xl pl-10 pr-4 py-2.5 focus:border-[#155EEF] focus:bg-white outline-none transition-all shadow-inner"
                     />
                     {searchQuery && (
                       <button
@@ -4593,10 +4593,10 @@ export default function AdminDashboard() {
                     <button
                       key={st}
                       onClick={() => setStatusFilter(st)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         statusFilter === st
-                          ? 'bg-[#0b192c] text-white shadow-sm font-black'
-                          : 'bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200'
+                          ? 'bg-[#061638] text-white shadow-sm font-black'
+                          : 'bg-[#F1F6FF] text-[#64748B] hover:text-[#061638] border border-slate-200'
                       }`}
                     >
                       {st}
@@ -4608,10 +4608,10 @@ export default function AdminDashboard() {
               {/* Desktop Table View (`hidden md:block`) */}
               <div className="bg-white border border-slate-200/90 rounded-3xl overflow-hidden shadow-sm hidden md:block">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs text-slate-700">
-                    <thead className="bg-slate-50 text-slate-500 font-extrabold uppercase tracking-wider text-[10px] border-b border-slate-200 sticky top-0">
+                  <table className="w-full text-left text-xs text-[#101D3A]">
+                    <thead className="bg-[#061638] text-slate-200 font-extrabold uppercase tracking-wider text-[10px] border-b border-white/10 sticky top-0">
                       <tr>
-                        <th className="py-3.5 px-4">Application ID</th>
+                        <th className="py-3.5 px-4 text-[#08C7E8]">Application ID</th>
                         <th className="py-3.5 px-4">Citizen Details</th>
                         <th className="py-3.5 px-4">Category / Service</th>
                         <th className="py-3.5 px-4">Submitted Date & Fee</th>
@@ -4649,20 +4649,20 @@ export default function AdminDashboard() {
                         </tr>
                       ) : (
                         applications.map((app) => (
-                          <tr key={app.id} className="hover:bg-slate-50/80 transition-colors">
-                            <td className="py-4 px-4 font-mono font-extrabold text-orange-600">
+                          <tr key={app.id} className="hover:bg-[#F1F6FF]/60 transition-colors">
+                            <td className="py-4 px-4 font-mono font-extrabold text-[#155EEF]">
                               {app.application_number}
                             </td>
                             <td className="py-4 px-4">
-                              <div className="font-bold text-slate-900">{app.user_name}</div>
-                              <div className="text-[11px] text-slate-500">{app.user_phone} • {app.user_email}</div>
+                              <div className="font-bold text-[#061638]">{app.user_name}</div>
+                              <div className="text-[11px] text-[#64748B]">{app.user_phone} • {app.user_email}</div>
                             </td>
                             <td className="py-4 px-4">
-                              <div className="font-semibold text-slate-800">{app.service_name}</div>
-                              <div className="text-[10px] text-slate-500">{app.category_name}</div>
+                              <div className="font-semibold text-[#101D3A]">{app.service_name}</div>
+                              <div className="text-[10px] text-[#64748B]">{app.category_name}</div>
                             </td>
                             <td className="py-4 px-4">
-                              <div className="text-slate-600">{new Date(app.created_at).toLocaleDateString()}</div>
+                              <div className="text-[#64748B]">{new Date(app.created_at).toLocaleDateString()}</div>
                               <div className="font-bold text-emerald-600">₹{app.total_fee}</div>
                             </td>
                             <td className="py-4 px-4">
@@ -4671,7 +4671,7 @@ export default function AdminDashboard() {
                             <td className="py-4 px-4 text-right">
                               <button
                                 onClick={() => openAppInspector(app.id)}
-                                className="bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-3.5 py-1.5 rounded-lg text-xs transition-colors shadow flex items-center space-x-1 ml-auto"
+                                className="bg-[#155EEF] hover:bg-[#087BFF] text-white font-extrabold px-3.5 py-1.5 rounded-xl text-xs transition-colors shadow flex items-center space-x-1 ml-auto cursor-pointer"
                               >
                                 <Eye className="w-3.5 h-3.5" />
                                 <span>Inspect & Review</span>
@@ -4713,25 +4713,25 @@ export default function AdminDashboard() {
                     <div key={app.id} className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm space-y-3">
                       <div className="flex justify-between items-start">
                         <div>
-                          <span className="font-mono text-xs font-extrabold text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                          <span className="font-mono text-xs font-extrabold text-[#155EEF] bg-[#F1F6FF] px-2 py-0.5 rounded border border-[#155EEF]/20">
                             {app.application_number}
                           </span>
-                          <h4 className="font-bold text-sm text-slate-900 mt-1">{app.service_name}</h4>
-                          <p className="text-[11px] text-slate-500">{app.user_name} ({app.user_phone})</p>
+                          <h4 className="font-bold text-sm text-[#061638] mt-1">{app.service_name}</h4>
+                          <p className="text-[11px] text-[#64748B]">{app.user_name} ({app.user_phone})</p>
                         </div>
                         <StatusBadge status={app.status} />
                       </div>
 
-                      <div className="flex justify-between items-center pt-2 border-t border-slate-100 text-xs text-slate-600">
-                        <div>Date: <strong className="text-slate-800">{new Date(app.created_at).toLocaleDateString()}</strong></div>
+                      <div className="flex justify-between items-center pt-2 border-t border-slate-100 text-xs text-[#64748B]">
+                        <div>Date: <strong className="text-[#061638]">{new Date(app.created_at).toLocaleDateString()}</strong></div>
                         <div>Fee: <strong className="text-emerald-700">₹{app.total_fee}</strong></div>
                       </div>
 
                       <button
                         onClick={() => openAppInspector(app.id)}
-                        className="w-full py-2.5 bg-[#0b192c] hover:bg-slate-800 text-white font-extrabold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
+                        className="w-full py-2.5 bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
                       >
-                        <Eye className="w-3.5 h-3.5 text-orange-400" />
+                        <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                         <span>Inspect Application</span>
                       </button>
                     </div>
@@ -4749,15 +4749,15 @@ export default function AdminDashboard() {
               <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                    <span className="text-[11px] font-black uppercase text-[#155EEF] tracking-wider bg-[#F1F6FF] px-2.5 py-0.5 rounded-md border border-[#155EEF]/20">
                       REVENUE LEDGER
                     </span>
-                    <span className="text-xs font-mono text-slate-500">• Transaction Audit</span>
+                    <span className="text-xs font-mono text-[#64748B]">• Transaction Audit</span>
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 mt-1">
+                  <h3 className="text-lg font-black text-[#061638] mt-1">
                     Payments & Revenue Audit Directory
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#64748B]">
                     Monitor online gateway transactions, review payment statuses, and process citizen refunds.
                   </p>
                 </div>
@@ -4768,7 +4768,7 @@ export default function AdminDashboard() {
                       setPaymentSearchQuery('');
                       setPaymentFilter('All');
                     }}
-                    className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors flex items-center space-x-1.5"
+                    className="px-3.5 py-2 bg-[#F1F6FF] hover:bg-[#155EEF] text-[#061638] hover:text-white text-xs font-bold rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset Filters</span>
@@ -4835,7 +4835,7 @@ export default function AdminDashboard() {
                       placeholder="Search Txn ID, App Number, or Citizen..."
                       value={paymentSearchQuery}
                       onChange={(e) => setPaymentSearchQuery(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 text-xs rounded-xl pl-10 pr-4 py-2.5 focus:border-[#0b192c] focus:bg-white outline-none transition-all shadow-inner"
+                      className="w-full bg-[#F1F6FF] border border-slate-200 text-[#101D3A] text-xs rounded-xl pl-10 pr-4 py-2.5 focus:border-[#155EEF] focus:bg-white outline-none transition-all shadow-inner"
                     />
                     {paymentSearchQuery && (
                       <button
@@ -4852,10 +4852,10 @@ export default function AdminDashboard() {
                       <button
                         key={status}
                         onClick={() => setPaymentFilter(status)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                           paymentFilter === status
-                            ? 'bg-[#0b192c] text-white shadow-sm font-black'
-                            : 'bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200'
+                            ? 'bg-[#061638] text-white shadow-sm font-black'
+                            : 'bg-[#F1F6FF] text-[#64748B] hover:text-[#061638] border border-slate-200'
                         }`}
                       >
                         {status}
@@ -5024,12 +5024,12 @@ export default function AdminDashboard() {
               <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                    <span className="text-[11px] font-black uppercase text-[#155EEF] tracking-wider bg-[#F1F6FF] px-2.5 py-0.5 rounded-md border border-[#155EEF]/20">
                       SUPPORT DESK
                     </span>
-                    <span className="text-xs font-mono text-slate-500">• Citizen Inquiries</span>
+                    <span className="text-xs font-mono text-[#64748B]">• Citizen Inquiries</span>
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 mt-1">
+                  <h3 className="text-lg font-black text-[#061638] mt-1">
                     Contact & Citizen Enquiry Directory
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -5859,12 +5859,12 @@ export default function AdminDashboard() {
               <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                    <span className="text-[11px] font-black uppercase text-[#155EEF] tracking-wider bg-[#F1F6FF] px-2.5 py-0.5 rounded-md border border-[#155EEF]/20">
                       ADMIN GOVERNANCE
                     </span>
-                    <span className="text-xs font-mono text-slate-500">• Account & Security Control</span>
+                    <span className="text-xs font-mono text-[#64748B]">• Account & Security Control</span>
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 mt-1">
+                  <h3 className="text-lg font-black text-[#061638] mt-1">
                     Profile & Account Settings
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -5881,17 +5881,17 @@ export default function AdminDashboard() {
               </div>
 
               {/* Profile Hero Card */}
-              <div className="bg-[#0b192c] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-800 relative overflow-hidden">
+              <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-white/10 relative overflow-hidden">
                 <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6 text-center sm:text-left">
                   
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr from-orange-500 to-amber-400 text-slate-950 text-3xl font-black flex items-center justify-center shadow-lg border-2 border-orange-400/40">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-[#08C7E8] text-[#061638] text-3xl font-black flex items-center justify-center shadow-lg border-2 border-white/30">
                     {((admin?.name || profileForm.name || 'Admin')[0]).toUpperCase()}
                   </div>
 
                   <div className="space-y-2 flex-1">
                     <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                       <h2 className="text-2xl font-black text-white">{admin?.name || profileForm.name}</h2>
-                      <span className="bg-orange-500/20 text-orange-400 border border-orange-500/40 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">
+                      <span className="bg-white/10 text-[#08C7E8] border border-white/15 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">
                         {admin?.role || profileForm.role}
                       </span>
                       <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">
@@ -7255,14 +7255,14 @@ export default function AdminDashboard() {
             <div className="space-y-6 animate-in fade-in duration-200">
               
               {/* Hero Banner */}
-              <div className="bg-[#0b192c] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-800 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
+              <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-white/10 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="absolute top-0 right-0 w-80 h-80 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#087BFF]/15 rounded-full blur-2xl pointer-events-none"></div>
 
                 <div className="relative z-10 space-y-2 max-w-2xl">
-                  <div className="flex items-center space-x-2">
-                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 bg-slate-800 text-orange-400 text-[10px] font-black uppercase tracking-widest rounded-full border border-slate-700">
-                      <ShieldCheck className="w-3.5 h-3.5 text-orange-400" />
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white/10 text-[#08C7E8] text-[10px] font-black uppercase tracking-widest rounded-full border border-white/15">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#08C7E8]" />
                       <span>E-SEVA CORE GOVERNANCE COCKPIT</span>
                     </span>
                     <span className="text-xs text-emerald-400 font-bold flex items-center space-x-1">
@@ -7274,7 +7274,7 @@ export default function AdminDashboard() {
                   <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                     Welcome back, {admin?.name || 'Super Admin'}
                   </h3>
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                  <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
                     Live operational overview of citizen application queues, service performance metrics, fee revenue audits, and incoming support enquiries.
                   </p>
                 </div>
@@ -7282,7 +7282,7 @@ export default function AdminDashboard() {
                 <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
                   <button
                     onClick={() => setActiveTab('applications')}
-                    className="px-5 py-3 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl shadow-lg transition-all flex items-center space-x-2 cursor-pointer"
+                    className="px-5 py-3 bg-[#08C7E8] hover:bg-white text-[#061638] font-black text-xs rounded-xl shadow-lg transition-all flex items-center space-x-2 cursor-pointer"
                   >
                     <FileText className="w-4 h-4" />
                     <span>Review Application Queue ({applications.filter(a => a.status === 'Submitted' || a.status === 'Processing').length})</span>
@@ -7296,20 +7296,20 @@ export default function AdminDashboard() {
                 {/* 1. Total Applications */}
                 <div 
                   onClick={() => setActiveTab('applications')}
-                  className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all cursor-pointer group"
+                  className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-[#155EEF]/40 transition-all cursor-pointer group"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-black group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <div className="w-12 h-12 rounded-2xl bg-[#F1F6FF] text-[#155EEF] flex items-center justify-center font-black group-hover:bg-[#155EEF] group-hover:text-white transition-colors">
                       <FileText className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100 uppercase tracking-wider">
+                    <span className="text-[10px] font-extrabold text-[#155EEF] bg-[#F1F6FF] px-2.5 py-1 rounded-full border border-[#155EEF]/20 uppercase tracking-wider">
                       Applications Logged
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-slate-900 tracking-tight">
+                  <div className="text-3xl font-black text-[#061638] tracking-tight">
                     {stats?.total_applications ?? applications.length}
                   </div>
-                  <p className="text-xs text-slate-500 font-medium mt-1 flex items-center justify-between">
+                  <p className="text-xs text-[#64748B] font-medium mt-1 flex items-center justify-between">
                     <span>Total Submissions</span>
                     <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
                   </p>
@@ -7321,20 +7321,20 @@ export default function AdminDashboard() {
                     setStatusFilter('Processing');
                     setActiveTab('applications');
                   }}
-                  className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all cursor-pointer group"
+                  className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-amber-400/60 transition-all cursor-pointer group"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-black group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                    <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-black group-hover:bg-amber-500 group-hover:text-white transition-colors">
                       <Clock className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-100 uppercase tracking-wider">
+                    <span className="text-[10px] font-extrabold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 uppercase tracking-wider">
                       Needs Action
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-slate-900 tracking-tight">
+                  <div className="text-3xl font-black text-[#061638] tracking-tight">
                     {stats?.pending_applications ?? applications.filter(a => a.status === 'Submitted' || a.status === 'Processing').length}
                   </div>
-                  <p className="text-xs text-slate-500 font-medium mt-1 flex items-center justify-between">
+                  <p className="text-xs text-[#64748B] font-medium mt-1 flex items-center justify-between">
                     <span>Pending Verification</span>
                     <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
                   </p>
@@ -7346,20 +7346,20 @@ export default function AdminDashboard() {
                     setStatusFilter('Approved');
                     setActiveTab('applications');
                   }}
-                  className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all cursor-pointer group"
+                  className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-400/60 transition-all cursor-pointer group"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 uppercase tracking-wider">
+                    <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 uppercase tracking-wider">
                       Success Rate
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-slate-900 tracking-tight">
+                  <div className="text-3xl font-black text-[#061638] tracking-tight">
                     {stats?.approved_applications ?? applications.filter(a => a.status === 'Approved' || a.status === 'Completed').length}
                   </div>
-                  <p className="text-xs text-slate-500 font-medium mt-1 flex items-center justify-between">
+                  <p className="text-xs text-[#64748B] font-medium mt-1 flex items-center justify-between">
                     <span>Approved & Issued</span>
                     <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
                   </p>
@@ -7368,20 +7368,20 @@ export default function AdminDashboard() {
                 {/* 4. Total Revenue Audit */}
                 <div 
                   onClick={() => setActiveTab('payments')}
-                  className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all cursor-pointer group"
+                  className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-[#08C7E8]/60 transition-all cursor-pointer group"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center font-black group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                    <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-700 flex items-center justify-center font-black group-hover:bg-[#08C7E8] group-hover:text-[#061638] transition-colors">
                       <DollarSign className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-extrabold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-100 uppercase tracking-wider">
+                    <span className="text-[10px] font-extrabold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-full border border-cyan-200 uppercase tracking-wider">
                       Revenue Ledger
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-slate-900 tracking-tight">
+                  <div className="text-3xl font-black text-[#061638] tracking-tight">
                     ₹{(stats?.total_revenue || adminPayments.reduce((acc, p) => acc + (Number(p.amount) || 0), 0) || 0).toLocaleString('en-IN')}
                   </div>
-                  <p className="text-xs text-slate-500 font-medium mt-1 flex items-center justify-between">
+                  <p className="text-xs text-[#64748B] font-medium mt-1 flex items-center justify-between">
                     <span>Audited Fee Receipts</span>
                     <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
                   </p>
@@ -7394,19 +7394,19 @@ export default function AdminDashboard() {
                 
                 <div 
                   onClick={() => setActiveTab('applications')}
-                  className="bg-slate-900 text-white p-5 rounded-3xl border border-slate-800 shadow-md hover:border-orange-500 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-[#061638] text-white p-5 rounded-3xl border border-white/10 shadow-md hover:border-[#08C7E8] transition-all cursor-pointer group flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-xl bg-[#155EEF]/25 text-[#08C7E8] flex items-center justify-center font-bold">
                       <FileText className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-mono text-orange-400">{applications.length} Items</span>
+                    <span className="text-[11px] font-mono text-[#08C7E8]">{applications.length} Items</span>
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-sm text-white group-hover:text-orange-400 transition-colors">
+                    <h4 className="font-extrabold text-sm text-white group-hover:text-[#08C7E8] transition-colors">
                       Applications Manager
                     </h4>
-                    <p className="text-[11px] text-slate-400 leading-tight mt-1">
+                    <p className="text-[11px] text-slate-300 leading-tight mt-1">
                       Verify submitted documents, update status, and issue official certificates.
                     </p>
                   </div>
@@ -7414,19 +7414,19 @@ export default function AdminDashboard() {
 
                 <div 
                   onClick={() => setActiveTab('services')}
-                  className="bg-slate-900 text-white p-5 rounded-3xl border border-slate-800 shadow-md hover:border-blue-500 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-[#061638] text-white p-5 rounded-3xl border border-white/10 shadow-md hover:border-[#087BFF] transition-all cursor-pointer group flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-xl bg-[#087BFF]/20 text-[#087BFF] flex items-center justify-center font-bold">
                       <Grid className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-mono text-blue-400">{services.length} Services</span>
+                    <span className="text-[11px] font-mono text-[#087BFF]">{services.length} Services</span>
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-sm text-white group-hover:text-blue-400 transition-colors">
+                    <h4 className="font-extrabold text-sm text-white group-hover:text-[#087BFF] transition-colors">
                       Services Catalog
                     </h4>
-                    <p className="text-[11px] text-slate-400 leading-tight mt-1">
+                    <p className="text-[11px] text-slate-300 leading-tight mt-1">
                       Add, edit, or configure service descriptions, application fees, and processing times.
                     </p>
                   </div>
@@ -7434,7 +7434,7 @@ export default function AdminDashboard() {
 
                 <div 
                   onClick={() => setActiveTab('customers')}
-                  className="bg-slate-900 text-white p-5 rounded-3xl border border-slate-800 shadow-md hover:border-emerald-500 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-[#061638] text-white p-5 rounded-3xl border border-white/10 shadow-md hover:border-emerald-400 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
@@ -7446,7 +7446,7 @@ export default function AdminDashboard() {
                     <h4 className="font-extrabold text-sm text-white group-hover:text-emerald-400 transition-colors">
                       Users Directory
                     </h4>
-                    <p className="text-[11px] text-slate-400 leading-tight mt-1">
+                    <p className="text-[11px] text-slate-300 leading-tight mt-1">
                       Audit registered user profiles, contact information, and application submission history.
                     </p>
                   </div>
@@ -7454,19 +7454,19 @@ export default function AdminDashboard() {
 
                 <div 
                   onClick={() => setActiveTab('enquiries')}
-                  className="bg-slate-900 text-white p-5 rounded-3xl border border-slate-800 shadow-md hover:border-purple-500 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-[#061638] text-white p-5 rounded-3xl border border-white/10 shadow-md hover:border-[#08C7E8] transition-all cursor-pointer group flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-xl bg-cyan-500/20 text-[#08C7E8] flex items-center justify-center font-bold">
                       <Mail className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-mono text-purple-400">{enquiries.length} Messages</span>
+                    <span className="text-[11px] font-mono text-[#08C7E8]">{enquiries.length} Messages</span>
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-sm text-white group-hover:text-purple-400 transition-colors">
+                    <h4 className="font-extrabold text-sm text-white group-hover:text-[#08C7E8] transition-colors">
                       Contact Enquiries
                     </h4>
-                    <p className="text-[11px] text-slate-400 leading-tight mt-1">
+                    <p className="text-[11px] text-slate-300 leading-tight mt-1">
                       Read and respond to citizen contact form submissions and portal support requests.
                     </p>
                   </div>
@@ -7475,20 +7475,20 @@ export default function AdminDashboard() {
               </div>
 
               {/* Recent Applications Live Queue Table */}
-              <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden space-y-4 p-5">
+              <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden space-y-4 p-5 sm:p-6">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div>
-                    <h4 className="font-extrabold text-slate-900 text-base">
+                    <h4 className="font-extrabold text-[#061638] text-base">
                       Recent Application Submissions Queue
                     </h4>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#64748B]">
                       Live feed of recent digital service applications submitted by citizens.
                     </p>
                   </div>
 
                   <button
                     onClick={() => setActiveTab('applications')}
-                    className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-colors flex items-center space-x-1"
+                    className="px-3.5 py-2 bg-[#F1F6FF] hover:bg-[#155EEF] text-[#155EEF] hover:text-white text-xs font-bold rounded-xl transition-colors flex items-center space-x-1 cursor-pointer"
                   >
                     <span>View All ({applications.length})</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -7496,48 +7496,48 @@ export default function AdminDashboard() {
                 </div>
 
                 {applications.length === 0 ? (
-                  <div className="text-center py-8 text-slate-400 text-xs font-medium">
+                  <div className="text-center py-8 text-[#64748B] text-xs font-medium">
                     No applications submitted yet.
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-extrabold text-[10px]">
-                          <th className="py-3 px-4">Application ID</th>
-                          <th className="py-3 px-4">Citizen Name</th>
-                          <th className="py-3 px-4">Service</th>
-                          <th className="py-3 px-4">Submission Date</th>
-                          <th className="py-3 px-4">Status</th>
-                          <th className="py-3 px-4 text-right">Action</th>
+                        <tr className="bg-[#061638] text-slate-200 uppercase tracking-wider font-extrabold text-[10px]">
+                          <th className="py-3.5 px-4 text-[#08C7E8] rounded-tl-xl">Application ID</th>
+                          <th className="py-3.5 px-4">Citizen Name</th>
+                          <th className="py-3.5 px-4">Service</th>
+                          <th className="py-3.5 px-4">Submission Date</th>
+                          <th className="py-3.5 px-4">Status</th>
+                          <th className="py-3.5 px-4 text-right rounded-tr-xl">Action</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 font-medium text-slate-800">
+                      <tbody className="divide-y divide-slate-100 font-medium text-[#101D3A]">
                         {applications.slice(0, 5).map((app) => (
-                          <tr key={app.id} className="hover:bg-slate-50/80 transition-colors">
-                            <td className="py-3 px-4 font-mono font-bold text-slate-900">
+                          <tr key={app.id} className="hover:bg-[#F1F6FF]/60 transition-colors">
+                            <td className="py-3.5 px-4 font-mono font-bold text-[#061638]">
                               {app.application_number || `APP-${app.id}`}
                             </td>
-                            <td className="py-3 px-4 font-semibold">
+                            <td className="py-3.5 px-4 font-semibold">
                               {app.user_name || app.applicant_name || 'Citizen User'}
                             </td>
-                            <td className="py-3 px-4">
-                              <span className="font-bold text-slate-900 block">{app.service_name || 'Digital Service'}</span>
-                              <span className="text-[10px] text-slate-500">{app.category_name || 'Service Queue'}</span>
+                            <td className="py-3.5 px-4">
+                              <span className="font-bold text-[#061638] block">{app.service_name || 'Digital Service'}</span>
+                              <span className="text-[10px] text-[#64748B]">{app.category_name || 'Service Queue'}</span>
                             </td>
-                            <td className="py-3 px-4 text-slate-500">
+                            <td className="py-3.5 px-4 text-[#64748B]">
                               {app.created_at ? new Date(app.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}
                             </td>
-                            <td className="py-3 px-4">
+                            <td className="py-3.5 px-4">
                               <StatusBadge status={app.status} />
                             </td>
-                            <td className="py-3 px-4 text-right">
+                            <td className="py-3.5 px-4 text-right">
                               <button
                                 onClick={() => {
                                   setActiveTab('applications');
                                   openAppInspector(app.id);
                                 }}
-                                className="px-3 py-1 bg-[#0b192c] hover:bg-orange-600 text-white text-[11px] font-extrabold rounded-lg transition-colors inline-flex items-center space-x-1"
+                                className="px-3.5 py-1.5 bg-[#061638] hover:bg-[#155EEF] text-white text-[11px] font-extrabold rounded-xl transition-colors inline-flex items-center space-x-1 cursor-pointer"
                               >
                                 <Eye className="w-3.5 h-3.5" />
                                 <span>Inspect</span>

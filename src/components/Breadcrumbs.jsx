@@ -22,16 +22,16 @@ export default function Breadcrumbs({ items = [], showBackButton = true, fallbac
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 font-extrabold text-xs rounded-xl border border-slate-200/90 shadow-2xs hover:border-orange-300 transition-all duration-200 group cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#F1F6FF] text-[#101D3A] hover:text-[#155EEF] font-extrabold text-xs rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#155EEF]/40 transition-all duration-200 group cursor-pointer shrink-0"
             title={lang === 'ta' ? 'முந்தைய பக்கத்திற்குச் செல்ல' : 'Go back to previous page'}
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-slate-500 group-hover:text-orange-600 group-hover:-translate-x-0.5 transition-transform" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#64748B] group-hover:text-[#155EEF] group-hover:-translate-x-0.5 transition-transform" />
             <span>{lang === 'ta' ? 'பின்செல்ல' : 'Back'}</span>
           </button>
         )}
 
-        <nav className="flex items-center text-xs text-slate-500 flex-wrap gap-1.5 font-medium">
-          <Link to="/" className="flex items-center gap-1 text-slate-600 hover:text-orange-600 transition-colors font-medium">
+        <nav className="flex items-center text-xs text-[#64748B] flex-wrap gap-1.5 font-medium">
+          <Link to="/" className="flex items-center gap-1 text-[#64748B] hover:text-[#155EEF] transition-colors font-medium">
             <Home className="w-3.5 h-3.5" />
             <span>{t.home || (lang === 'ta' ? 'முகப்பு' : 'Home')}</span>
           </Link>
@@ -44,13 +44,13 @@ export default function Breadcrumbs({ items = [], showBackButton = true, fallbac
                 {target ? (
                   <Link 
                     to={target} 
-                    className="text-slate-600 hover:text-orange-600 hover:underline transition-colors font-medium truncate max-w-[200px]"
+                    className="text-[#64748B] hover:text-[#155EEF] hover:underline transition-colors font-medium truncate max-w-[200px]"
                     title={item.label}
                   >
                     {item.label}
                   </Link>
                 ) : (
-                  <span className="text-slate-900 font-bold truncate max-w-[250px]" title={item.label}>
+                  <span className="text-[#061638] font-bold truncate max-w-[250px]" title={item.label}>
                     {item.label}
                   </span>
                 )}

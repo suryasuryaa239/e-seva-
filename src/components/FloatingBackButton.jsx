@@ -29,10 +29,10 @@ export default function FloatingBackButton() {
       <button
         type="button"
         onClick={handleBack}
-        className="flex items-center gap-1.5 bg-[#0b192c]/95 hover:bg-orange-600 text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-lg hover:shadow-xl border border-slate-700/60 hover:border-orange-400 backdrop-blur-md transition-all duration-300 transform hover:scale-105 active:scale-95 group cursor-pointer"
+        className="flex items-center gap-1.5 bg-[#061638]/95 hover:bg-[#155EEF] text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-lg hover:shadow-xl border border-white/15 hover:border-[#08C7E8] backdrop-blur-md transition-all duration-300 transform hover:scale-105 active:scale-95 group cursor-pointer"
         title={lang === 'ta' ? 'முந்தைய பக்கத்திற்குத் திரும்பவும்' : 'Go back to previous page'}
       >
-        <ArrowLeft className="w-4 h-4 text-orange-400 group-hover:text-white group-hover:-translate-x-1 transition-transform" />
+        <ArrowLeft className="w-4 h-4 text-[#08C7E8] group-hover:text-white group-hover:-translate-x-1 transition-transform" />
         <span className="font-heading font-bold text-xs sm:text-sm tracking-wide">
           {lang === 'ta' ? 'பின்செல்ல' : 'Back'}
         </span>

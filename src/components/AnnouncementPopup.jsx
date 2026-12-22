@@ -101,7 +101,7 @@ export default function AnnouncementPopup({
         aria-modal="true"
       >
         {/* Top Header Background Glow */}
-        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-orange-500 via-amber-400 to-[#0b192c]" />
+        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#08C7E8] via-[#155EEF] to-[#061638]" />
 
         {/* Close Button */}
         <button
@@ -137,8 +137,8 @@ export default function AnnouncementPopup({
 
             {/* Badge on top of image */}
             <div className="absolute top-3.5 left-4 z-20">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black tracking-wide uppercase bg-orange-600/90 text-white shadow-lg backdrop-blur-md border border-orange-400/40">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black tracking-wide uppercase bg-[#155EEF]/90 text-white shadow-lg backdrop-blur-md border border-[#08C7E8]/40">
+                <Sparkles className="w-3.5 h-3.5 text-[#08C7E8] animate-pulse" />
                 {popup.badge_text || 'NEW UPDATE'}
               </span>
             </div>
@@ -146,8 +146,8 @@ export default function AnnouncementPopup({
         ) : (
           /* Header Banner when no image or image failed to load */
           <div className="pt-6 px-6 pb-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black tracking-wide uppercase bg-orange-50 text-orange-600 border border-orange-200">
-              <Sparkles className="w-3.5 h-3.5 text-orange-500" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black tracking-wide uppercase bg-[#F1F6FF] text-[#155EEF] border border-[#155EEF]/20">
+              <Sparkles className="w-3.5 h-3.5 text-[#155EEF]" />
               {popup.badge_text || 'NEW UPDATE'}
             </div>
           </div>

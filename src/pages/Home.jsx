@@ -10,6 +10,7 @@ import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
 import { getLocalizedService } from '../data/servicesCatalogData';
 import { resolveMediaUrl } from '../utils/mediaUrl';
+import { getCategoryStyle } from '../utils/categoryStyles';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -19,6 +20,7 @@ export default function Home() {
 
   const [categories, setCategories] = useState([]);
   const [popularServices, setPopularServices] = useState([]);
+  const [allServicesCount, setAllServicesCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [trackingIdInput, setTrackingIdInput] = useState('');
   const [trackValidationError, setTrackValidationError] = useState('');
@@ -107,6 +109,7 @@ export default function Home() {
         setCategories(Array.isArray(catData) ? catData : []);
         
         if (srvData && Array.isArray(srvData)) {
+          setAllServicesCount(srvData.length);
           setPopularServices(srvData.slice(0, 8));
         }
 
@@ -181,17 +184,121 @@ export default function Home() {
   };
 
   return (
-    <div className="space-y-0 bg-slate-50 selection:bg-[#0b192c] selection:text-white">
+    <div className="space-y-0 bg-[#F1F6FF] selection:bg-[#155EEF] selection:text-white">
       
-      {/* 1. HERO / TIMED SLIDE CAROUSEL SECTION */}
-      <section className="bg-gradient-to-b from-slate-100/90 via-slate-50 to-white text-slate-900 py-12 sm:py-16 border-b border-slate-200/80 relative overflow-hidden">
+      {/* 1. HERO SECTION (DEEP NAVY + GEOMETRIC GRADIENTS + SUBTLE CYAN LIGHT) */}
+      <section className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#0B2B6B] text-white py-12 sm:py-16 lg:py-20 border-b border-[#155EEF]/30 relative overflow-hidden">
         
-        {/* Soft Background Pattern Graphic */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        {/* Abstract Geometric Gradients & Subtle Cyan Light */}
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#155EEF]/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute inset-0 opacity-[0.07] pointer-events-none bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] [background-size:36px_36px]"></div>
+        <div className="hidden lg:block absolute top-10 right-16 w-72 h-72 rounded-full border border-[#08C7E8]/15 pointer-events-none"></div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
           
-          {heroBanners.length > 0 ? (() => {
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* LEFT: BADGE, HEADLINE, DESCRIPTION & ACTION BUTTONS */}
+            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#08C7E8] uppercase tracking-widest bg-white/10 backdrop-blur-md border border-[#08C7E8]/30 px-4 py-1.5 rounded-full shadow-sm">
+                  <ShieldCheck className="w-4 h-4 text-[#08C7E8] shrink-0" />
+                  <span>{lang === 'ta' ? 'தமிழ்நாட்டின் நம்பகமான டிஜிட்டல் சேவை மையம்' : "Tamil Nadu's Trusted Digital Service Hub"}</span>
+                </span>
+              </div>
+
+              <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.12] text-white">
+                {lang === 'ta'
+                  ? 'அனைத்து டிஜிட்டல் சேவைகளும் ஒரே ரீடெய்லர் போர்ட்டலில்'
+                  : 'ALL-IN-ONE DIGITAL SERVICES RETAILER PORTAL'}
+              </h1>
+
+              <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                {t.heroDesc || t.heroSubtitle || (lang === 'ta'
+                  ? 'ஆதார், பான் கார்டு, சான்றிதழ்கள், பட்டா சிட்டா, பாஸ்போர்ட் மற்றும் அரசு டிஜிட்டல் சேவைகளை ஒரே தளத்தில் விரைவாகவும் பாதுகாப்பாகவும் பெறுங்கள்.'
+                  : 'Deliver Aadhaar, PAN, Revenue Certificates, Land/Patta, Passport and citizen e-services from one unified, real-time digital portal.')}
+              </p>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                <Link
+                  to="/dashboard"
+                  className="w-full sm:w-auto bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#087BFF] hover:to-[#08C7E8] text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-xl shadow-lg shadow-[#155EEF]/30 transition-all text-center flex items-center justify-center gap-2 group"
+                >
+                  <span>{lang === 'ta' ? 'டேஷ்போர்டை திறக்கவும்' : 'Open Dashboard'}</span>
+                  <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  to="/register"
+                  className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl border border-white/25 backdrop-blur-md shadow-sm transition-all text-center"
+                >
+                  {lang === 'ta' ? 'புதிய பதிவு (New Register)' : 'New Register'}
+                </Link>
+              </div>
+            </div>
+
+            {/* RIGHT: FLOATING SERVICE DASHBOARD PREVIEW (REAL DATA ONLY OR SERVICE SHORTCUTS) */}
+            <div className="lg:col-span-5">
+              <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#08C7E8]"></span>
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-white">
+                      {lang === 'ta' ? 'நேரலை சேவை மையம்' : 'Portal Service Desk'}
+                    </span>
+                  </div>
+                  <Link
+                    to="/services"
+                    className="text-[11px] font-bold text-[#08C7E8] hover:underline flex items-center gap-1"
+                  >
+                    <span>{lang === 'ta' ? 'அனைத்தும்' : 'Directory'}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+
+                {(allServicesCount > 0 || categories.length > 0) ? (
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-[#061638]/70 border border-white/10 rounded-2xl p-4 space-y-1">
+                      <span className="text-[11px] font-semibold text-slate-300 block">
+                        {lang === 'ta' ? 'செயலில் உள்ள சேவைகள்' : 'Live Services'}
+                      </span>
+                      <div className="text-2xl font-black text-white">{allServicesCount}</div>
+                    </div>
+                    <div className="bg-[#061638]/70 border border-white/10 rounded-2xl p-4 space-y-1">
+                      <span className="text-[11px] font-semibold text-slate-300 block">
+                        {lang === 'ta' ? 'சேவை பிரிவுகள்' : 'Categories'}
+                      </span>
+                      <div className="text-2xl font-black text-[#08C7E8]">{categories.length}</div>
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  {[
+                    { label: lang === 'ta' ? 'ஆதார் சேவைகள்' : 'Aadhaar', to: '/services/aadhaar', icon: Fingerprint },
+                    { label: lang === 'ta' ? 'PAN கார்டு' : 'PAN Card', to: '/services/pan-services', icon: CreditCard },
+                    { label: lang === 'ta' ? 'சான்றிதழ்கள்' : 'Certificates', to: '/services/certificates', icon: FileText },
+                    { label: lang === 'ta' ? 'பட்டா / சிட்டா' : 'Land & Patta', to: '/services/land', icon: MapPin }
+                  ].map((shortcut, sIdx) => {
+                    const SIcon = shortcut.icon;
+                    return (
+                      <Link
+                        key={sIdx}
+                        to={shortcut.to}
+                        className="bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl p-3 flex items-center gap-2.5 transition-all group"
+                      >
+                        <div className="w-8 h-8 rounded-lg bg-[#155EEF]/30 border border-[#08C7E8]/30 flex items-center justify-center text-[#08C7E8] shrink-0">
+                          <SIcon className="w-4 h-4" />
+                        </div>
+                        <span className="text-xs font-bold text-white truncate">{shortcut.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {heroBanners.length > 0 && (() => {
             const activeBanner = heroBanners[currentSlide] || heroBanners[0] || {};
             const isValidImgStr = (u) => Boolean(u && typeof u === 'string' && u.trim().length > 60);
             const activeBannerImage = resolveMediaUrl(
@@ -316,46 +423,7 @@ export default function Home() {
 
               </div>
             );
-          })() : (
-            /* Default Static Hero Fallback if Banners Empty */
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-                <div>
-                  <span className="inline-block text-xs font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3.5 py-1 rounded-full">
-                    {t.portalName}
-                  </span>
-                </div>
-                <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight text-slate-900">
-                  {t.trustedPartner || t.heroTitle}
-                </h1>
-                <p className="text-slate-600 text-base sm:text-lg max-w-xl font-normal leading-relaxed">
-                  {t.heroDesc || t.heroSubtitle}
-                </p>
-                <div className="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                  <Link
-                    to="/services"
-                    className="w-full sm:w-auto bg-[#0b192c] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all text-center flex items-center justify-center gap-2 group"
-                  >
-                    <span>{t.exploreServices || (lang === 'ta' ? 'சேவைகளைப் பார்க்கவும்' : 'Explore Services')}</span>
-                    <ArrowRight className="w-4 h-4 text-orange-400 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                  <Link
-                    to="/track"
-                    className="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm px-8 py-3.5 rounded-xl border border-slate-300 shadow-xs transition-all text-center"
-                  >
-                    {t.trackAppHero || t.trackApp || (lang === 'ta' ? 'விண்ணப்பத்தைக் கண்காணிக்கவும்' : 'Track Application')}
-                  </Link>
-                </div>
-              </div>
-              <div className="lg:col-span-6 flex justify-center lg:justify-end">
-                <img
-                  src="/hero_devices.png"
-                  alt="E-Seva Digital Portal Devices Mockup"
-                  className="w-full h-auto max-w-xl object-contain rounded-2xl shadow-xl"
-                />
-              </div>
-            </div>
-          )}
+          })()}
 
         </div>
       </section>
@@ -414,17 +482,16 @@ export default function Home() {
                 return chosen ? resolveMediaUrl(chosen) : cat.image;
               })()
             };
-          }).map((cat, idx) => (
+          }).map((cat, idx) => {
+            const catStyle = getCategoryStyle(cat.slug || cat.name);
+            return (
             <Link
               key={idx}
               to={`/services/${cat.slug}`}
-              className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-orange-500/50 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group overflow-hidden relative"
+              className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl ${catStyle.accentBorder} transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group overflow-hidden relative`}
             >
-              {/* Subtle top accent background glow */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 rounded-full blur-xl pointer-events-none group-hover:bg-orange-500/10 transition-all"></div>
-
               {/* FLUSH 100% EDGE-TO-EDGE TOP IMAGE BANNER */}
-              <div className="relative w-full aspect-square md:aspect-[4/3] lg:aspect-video max-h-56 bg-gradient-to-br from-slate-50 via-orange-50/20 to-white border-b border-slate-100 p-4 flex items-center justify-center overflow-hidden">
+              <div className={`relative w-full aspect-square md:aspect-[4/3] lg:aspect-video max-h-56 bg-gradient-to-br ${catStyle.gradientBg} border-b border-slate-100 p-4 flex items-center justify-center overflow-hidden`}>
                 <img
                   src={cat.image}
                   alt={lang === 'ta' ? cat.name_ta : cat.name}
@@ -437,7 +504,7 @@ export default function Home() {
                 <div className="hidden w-full h-full items-center justify-center">
                   {cat.icon}
                 </div>
-                <span className="absolute top-3 right-3 text-[10px] font-extrabold text-orange-700 bg-white/95 backdrop-blur-xs border border-orange-200 px-2.5 py-1 rounded-full uppercase tracking-wider shadow-xs">
+                <span className={`absolute top-3 right-3 text-[10px] font-extrabold ${catStyle.badgeText} ${catStyle.badgeBg} border ${catStyle.badgeBorder} px-2.5 py-1 rounded-full uppercase tracking-wider shadow-xs`}>
                   {lang === 'ta' ? 'ஈ-சேவை' : 'E-SERVICE'}
                 </span>
               </div>
@@ -445,29 +512,30 @@ export default function Home() {
               {/* CARD CONTENT BODY WITH PADDING */}
               <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-heading font-extrabold text-base sm:text-lg text-slate-900 group-hover:text-orange-600 transition-colors">
+                  <h3 className={`font-heading font-extrabold text-base sm:text-lg text-[#101D3A] ${catStyle.hoverText} transition-colors`}>
                     {lang === 'ta' ? cat.name_ta : cat.name}
                   </h3>
                 </div>
 
                 {/* VIEW SERVICES ACTION & ARROW */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-slate-800 group-hover:text-orange-600 transition-colors">
+                <div className={`pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-[#101D3A] ${catStyle.hoverText} transition-colors`}>
                   <span>{lang === 'ta' ? 'சேவைகளைப் பார்க்க' : 'View Services'}</span>
-                  <ArrowRight className="w-4 h-4 text-orange-500 group-hover:translate-x-1.5 transition-transform" />
+                  <ArrowRight className={`w-4 h-4 ${catStyle.iconText} group-hover:translate-x-1.5 transition-transform`} />
                 </div>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
 
         {/* CENTERED "VIEW ALL SERVICES" BUTTON */}
         <div className="pt-4 flex justify-center">
           <Link
             to="/services"
-            className="bg-[#0b192c] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 group"
+            className="bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 group"
           >
             <span>{t.viewAllServices ? t.viewAllServices.replace(' →', '') : (lang === 'ta' ? 'அனைத்து சேவைகளையும் பார்க்க' : 'View All Services')}</span>
-            <ArrowRight className="w-4 h-4 text-orange-400 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 text-[#08C7E8] group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
@@ -494,10 +562,12 @@ export default function Home() {
         {/* POPULAR SERVICE CARDS GRID */}
         {/* Desktop: 4 per row, Tablet: 2 per row, Mobile: 1 per row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-          {popularServices.map(srv => getLocalizedService(srv, lang)).map((srv) => (
+          {popularServices.map(srv => getLocalizedService(srv, lang)).map((srv) => {
+            const catStyle = getCategoryStyle(srv.category_slug || srv.category_name);
+            return (
             <div
               key={srv.id}
-              className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full group overflow-hidden"
+              className={`bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs hover:shadow-xl ${catStyle.accentBorder} transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full group overflow-hidden`}
             >
               {/* TOP BODY (Fills remaining space evenly so footer is always anchored at bottom) */}
               <div className="flex-1 flex flex-col justify-between space-y-3">
@@ -505,7 +575,7 @@ export default function Home() {
                   {/* ICON & PRICE TAG */}
                   <div className="flex items-center justify-between">
                     <div 
-                      className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden shrink-0 p-1"
+                      className={`w-12 h-12 rounded-xl ${catStyle.iconBg} border ${catStyle.iconBorder} flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden shrink-0 p-1`}
                       style={{ width: '48px', height: '48px', minWidth: '48px', minHeight: '48px', maxWidth: '48px', maxHeight: '48px' }}
                     >
                       {srv.image_url ? (
@@ -525,17 +595,17 @@ export default function Home() {
                         {getCategoryIcon(srv.category_slug)}
                       </span>
                     </div>
-                    <span className="text-xs font-bold text-orange-700 bg-orange-50 border border-orange-200/80 px-2.5 py-0.5 rounded-full shrink-0">
+                    <span className={`text-xs font-bold ${catStyle.badgeText} ${catStyle.badgeBg} border ${catStyle.badgeBorder} px-2.5 py-0.5 rounded-full shrink-0`}>
                       {srv.fee > 0 ? `₹${srv.fee}` : (lang === 'ta' ? 'இலவசம்' : 'FREE')}
                     </span>
                   </div>
 
                   {/* SERVICE NAME & ONE-LINE DESCRIPTION WITH MATCHING HEIGHTS */}
                   <div>
-                    <h3 className="font-heading font-extrabold text-base sm:text-lg text-slate-900 group-hover:text-orange-600 transition-colors line-clamp-2 h-[2.75rem] leading-snug flex items-start">
+                    <h3 className={`font-heading font-extrabold text-base sm:text-lg text-[#101D3A] ${catStyle.hoverText} transition-colors line-clamp-2 h-[2.75rem] leading-snug flex items-start`}>
                       {srv.name}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1 font-normal line-clamp-2 h-[2.5rem] leading-relaxed overflow-hidden">
+                    <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-normal line-clamp-2 h-[2.5rem] leading-relaxed overflow-hidden">
                       {typeof srv.description === 'string'
                         ? srv.description
                         : Array.isArray(srv.description)
@@ -550,21 +620,22 @@ export default function Home() {
               <div className="pt-3 mt-4 flex items-center justify-between gap-1.5 border-t border-slate-100 shrink-0">
                 <Link
                   to={`/enquiry/${srv.slug || srv.id}`}
-                  className="text-xs font-bold text-slate-700 hover:text-orange-600 transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1 py-1"
+                  className={`text-xs font-bold text-[#64748B] ${catStyle.hoverText} transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1 py-1`}
                 >
                   <span>{lang === 'ta' ? 'விவரங்கள்' : 'Details'}</span>
                   <span>→</span>
                 </Link>
                 <Link
                   to={`/apply/${srv.slug || srv.id}`}
-                  className="bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-xs transition-colors inline-flex items-center justify-center gap-1 group/btn shrink-0 whitespace-nowrap active:scale-95"
+                  className="bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-xs transition-colors inline-flex items-center justify-center gap-1 group/btn shrink-0 whitespace-nowrap active:scale-95"
                 >
-                  <span>{lang === 'ta' ? 'விண்ணப்பிக்க' : (t.applyNow || 'Apply Now')}</span>
+                  <span>{lang === 'ta' ? 'சேவையைத் திறக்க' : 'Open Service'}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform shrink-0" />
                 </Link>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* CENTERED "VIEW ALL SERVICES" BUTTON */}

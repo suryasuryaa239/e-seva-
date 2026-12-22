@@ -64,10 +64,10 @@ export default function Categories() {
       <Breadcrumbs items={[{ label: 'Service Categories' }]} />
 
       <div className="border-b border-slate-200 pb-6">
-        <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+        <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#061638] tracking-tight">
           Service Categories Architecture
         </h1>
-        <p className="text-slate-600 text-sm mt-2 max-w-3xl">
+        <p className="text-[#64748B] text-sm mt-2 max-w-3xl">
           Browse official government e-services categorized by department. Each category hosts specialized sub-services with tailored application workflows.
         </p>
       </div>
@@ -91,18 +91,18 @@ export default function Categories() {
             return (
               <div
                 key={cat.id}
-                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl hover:border-[#155EEF]/40 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div className="space-y-4">
-                  <div className="relative w-full aspect-square md:aspect-[4/3] lg:aspect-video max-h-52 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-slate-100 rounded-2xl p-3 flex items-center justify-center border border-slate-200/90 overflow-hidden shadow-inner group-hover:border-orange-400/80 transition-all">
+                  <div className="relative w-full aspect-square md:aspect-[4/3] lg:aspect-video max-h-52 bg-gradient-to-br from-[#F1F6FF] via-cyan-50/40 to-slate-100 rounded-2xl p-3 flex items-center justify-center border border-slate-200/90 overflow-hidden shadow-inner group-hover:border-[#155EEF]/40 transition-all">
                     <img src={imgPath} alt={cat.name} className="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300" />
-                    <span className="absolute top-3 right-3 text-xs font-bold bg-white/90 backdrop-blur-xs text-orange-700 px-3 py-1 rounded-full border border-orange-100 shadow-xs">
+                    <span className="absolute top-3 right-3 text-xs font-bold bg-white/95 backdrop-blur-xs text-[#155EEF] px-3 py-1 rounded-full border border-[#155EEF]/20 shadow-xs">
                       {cat.services_count || 0} Sub-Services
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-heading font-bold text-xl text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    <h3 className="font-heading font-bold text-xl text-[#061638] group-hover:text-[#155EEF] transition-colors">
                       {cat.name}
                     </h3>
                   </div>

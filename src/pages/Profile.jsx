@@ -123,24 +123,24 @@ export default function Profile() {
   const userInitial = profile.name ? profile.name.charAt(0).toUpperCase() : 'U';
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#F1F6FF] py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-4xl mx-auto space-y-6">
         
         {/* 1. BREADCRUMB */}
         <Breadcrumbs items={[{ label: lang === 'ta' ? 'எனது கணக்கு' : 'My Account' }, { label: t.profileTitle || 'Profile' }]} />
 
         {/* 2. PROFILE HEADER CARD */}
-        <div className="bg-[#0b192c] rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-slate-800 relative overflow-hidden flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-white/10 relative overflow-hidden flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-5 text-center sm:text-left relative z-10">
-            <div className="w-20 h-20 rounded-2xl bg-orange-500 text-white font-black text-3xl flex items-center justify-center shadow-lg border-2 border-orange-400 shrink-0">
+            <div className="w-20 h-20 rounded-2xl bg-[#08C7E8] text-[#061638] font-black text-3xl flex items-center justify-center shadow-lg border-2 border-white/30 shrink-0">
               {userInitial}
             </div>
 
             <div className="space-y-1">
-              <div className="inline-flex items-center space-x-2 px-3 py-0.5 bg-slate-800 text-orange-400 text-[10px] font-black rounded-full border border-slate-700 uppercase tracking-widest">
-                <ShieldCheck className="w-3.5 h-3.5 text-orange-400" />
+              <div className="inline-flex items-center space-x-2 px-3 py-0.5 bg-white/10 text-[#08C7E8] text-[10px] font-black rounded-full border border-white/15 uppercase tracking-widest">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#08C7E8]" />
                 <span>{lang === 'ta' ? 'சரிபார்க்கப்பட்ட கணக்கு' : 'Verified Citizen Account'}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
@@ -158,9 +158,9 @@ export default function Profile() {
           <div className="relative z-10 w-full sm:w-auto flex justify-center">
             <Link
               to="/profile/notifications"
-              className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs rounded-xl border border-slate-700 shadow-sm transition-all flex items-center space-x-2"
+              className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs rounded-xl border border-white/15 shadow-sm transition-all flex items-center space-x-2"
             >
-              <Bell className="w-4 h-4 text-orange-400" />
+              <Bell className="w-4 h-4 text-[#08C7E8]" />
               <span>{t.notificationsTitle || 'Notification Settings'}</span>
             </Link>
           </div>

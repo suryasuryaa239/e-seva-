@@ -61,18 +61,18 @@ export default function AdminNotifications() {
   const unreadCount = notifications.filter(n => !n.isRead && !n.is_read).length;
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 p-4 sm:p-8 font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#F1F6FF] text-[#101D3A] p-4 sm:p-8 font-sans selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-5xl mx-auto space-y-6">
 
         {/* Top Header Card */}
-        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-[#0b192c] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-800">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-white/10">
           <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 bg-orange-500/20 text-orange-400 border border-orange-500/30 rounded-2xl flex items-center justify-center font-bold shadow-sm">
+            <div className="w-12 h-12 bg-white/10 text-[#08C7E8] border border-white/15 rounded-2xl flex items-center justify-center font-bold shadow-sm">
               <Bell className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-black uppercase text-orange-400 tracking-wider bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/30">
+                <span className="text-[10px] font-black uppercase text-[#08C7E8] tracking-wider bg-white/10 px-2 py-0.5 rounded border border-white/15">
                   COCKPIT ALERTS STREAM
                 </span>
                 <span className="text-xs font-mono text-slate-400">• Operational Feed</span>

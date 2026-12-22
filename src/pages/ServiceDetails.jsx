@@ -144,7 +144,7 @@ export default function ServiceDetails() {
   ];
 
   return (
-    <div className="bg-slate-50 min-h-screen py-10 selection:bg-[#0b192c] selection:text-white">
+    <div className="bg-[#F1F6FF] min-h-screen py-10 selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* BREADCRUMBS */}
@@ -172,7 +172,7 @@ export default function ServiceDetails() {
           <div className="lg:col-span-2 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm space-y-6 relative overflow-hidden">
             
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 border-b border-slate-100">
-              <div className="w-16 h-16 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+              <div className="w-16 h-16 rounded-2xl bg-[#F1F6FF] border border-[#155EEF]/20 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
                 {service.image_url ? (
                   <img src={resolveMediaUrl(service.image_url)} alt={service.name} className="w-full h-full object-cover object-center" />
                 ) : (service.category_slug?.includes('pan') || service.slug?.includes('pan')) ? (
@@ -183,10 +183,10 @@ export default function ServiceDetails() {
               </div>
 
               <div className="space-y-1.5 flex-1">
-                <span className="inline-block text-[11px] font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3 py-0.5 rounded-full">
+                <span className="inline-block text-[11px] font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-[#155EEF]/20 px-3 py-0.5 rounded-full">
                   {service.category_name || (lang === 'ta' ? 'டிஜிட்டல் சேவை' : 'DIGITAL SERVICE')}
                 </span>
-                <h1 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
+                <h1 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#061638] tracking-tight">
                   {service.name}
                 </h1>
               </div>
@@ -194,17 +194,17 @@ export default function ServiceDetails() {
 
             {/* DESCRIPTION */}
             <div className="space-y-2">
-              <h3 className="text-xs sm:text-sm font-extrabold text-slate-500 uppercase tracking-wider">{t.aboutThisService || (lang === 'ta' ? 'இந்த சேவையைப் பற்றி' : 'About this service')}</h3>
-              <p className="text-sm text-slate-700 leading-relaxed font-normal">
+              <h3 className="text-xs sm:text-sm font-extrabold text-[#64748B] uppercase tracking-wider">{t.aboutThisService || (lang === 'ta' ? 'இந்த சேவையைப் பற்றி' : 'About this service')}</h3>
+              <p className="text-sm text-[#101D3A] leading-relaxed font-normal">
                 {service.description || (lang === 'ta' ? 'அதிகாரப்பூர்வ டிஜிட்டல் சேவை உதவிக்கு ஆன்லைனில் விண்ணப்பிக்கவும்.' : 'Apply for official digital service facilitation online with verified document review and status tracking.')}
               </p>
             </div>
 
             {/* PRICE & SLA BADGES */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <div className="bg-slate-50 border border-slate-200/80 rounded-2xl px-4 sm:px-5 py-3 flex items-center space-x-3">
-                <div className="text-xs text-slate-600 font-semibold">{t.serviceFeeLabel || (lang === 'ta' ? 'சேவை கட்டணம்' : 'Service Fee')}:</div>
-                <div className="text-xl sm:text-2xl font-black text-orange-600">
+              <div className="bg-[#F1F6FF] border border-[#155EEF]/20 rounded-2xl px-4 sm:px-5 py-3 flex items-center space-x-3">
+                <div className="text-xs text-[#64748B] font-semibold">{t.serviceFeeLabel || (lang === 'ta' ? 'சேவை கட்டணம்' : 'Service Fee')}:</div>
+                <div className="text-xl sm:text-2xl font-black text-[#155EEF]">
                   {service.fee === 0 ? (lang === 'ta' ? 'இலவசம்' : 'FREE') : `₹${service.fee}`}
                 </div>
               </div>
