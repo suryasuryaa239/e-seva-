@@ -134,10 +134,10 @@ export default function ApplicationTracker() {
       <Breadcrumbs items={[{ label: t.trackTitle }]} />
 
       {/* 1. HERO / SEARCH SECTION HEADER */}
-      <div className="bg-[#0b192c] rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-slate-800 relative overflow-hidden text-center space-y-3">
+      <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-white/10 relative overflow-hidden text-center space-y-3">
         <div className="absolute top-0 right-0 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <span className="inline-block text-[10px] sm:text-xs font-black text-orange-400 uppercase tracking-widest bg-slate-800/80 border border-slate-700 px-3.5 py-1 rounded-full">
+        <span className="inline-block text-[10px] sm:text-xs font-black text-[#08C7E8] uppercase tracking-widest bg-white/10 border border-white/15 px-3.5 py-1 rounded-full">
           {lang === 'ta' ? 'விண்ணப்ப நிலை' : 'APPLICATION STATUS'}
         </span>
 
@@ -197,7 +197,7 @@ export default function ApplicationTracker() {
             <button
               type="submit"
               disabled={loading || !appId.trim()}
-              className="w-full bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 group disabled:opacity-50 cursor-pointer"
+              className="w-full bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 group disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <>

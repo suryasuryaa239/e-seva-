@@ -109,7 +109,7 @@ export default function ApplicationDetailView() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#F1F6FF] py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-6xl mx-auto space-y-6">
 
         {/* Breadcrumb with Back Button */}
@@ -131,19 +131,19 @@ export default function ApplicationDetailView() {
         </div>
 
         {/* Top Summary Banner */}
-        <div className="bg-[#0b192c] rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-slate-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-white/10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="space-y-3 relative z-10">
             <div className="flex items-center space-x-3">
               <StatusBadge status={details.status} />
-              <span className="text-xs text-slate-400 font-medium">
+              <span className="text-xs text-slate-300 font-medium">
                 {lang === 'ta' ? 'பதிவு செய்யப்பட்டது:' : 'Logged:'} {new Date(details.created_at || details.submitted_at).toLocaleDateString(lang === 'ta' ? 'ta-IN' : 'en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
               </span>
             </div>
 
             <div className="flex items-center space-x-3 flex-wrap gap-y-2">
-              <h1 className="text-2xl sm:text-3xl font-black font-mono tracking-wide text-orange-400 select-all">
+              <h1 className="text-2xl sm:text-3xl font-black font-mono tracking-wide text-[#08C7E8] select-all">
                 {details.application_number}
               </h1>
 

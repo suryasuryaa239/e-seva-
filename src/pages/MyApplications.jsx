@@ -117,27 +117,27 @@ export default function MyApplications() {
   const completedCount = applications.filter(a => a.status === 'Approved' || a.status === 'APPROVED' || a.status === 'Completed' || a.status === 'COMPLETED').length;
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#F1F6FF] py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-7xl mx-auto space-y-6">
 
         {/* Breadcrumb */}
         <Breadcrumbs items={[{ label: lang === 'ta' ? 'எனது விண்ணப்பங்கள்' : 'My Applications Portfolio' }]} />
 
         {/* Executive Top Header Banner */}
-        <div className="bg-[#0b192c] rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-slate-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-white/10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-2 relative z-10">
-            <span className="inline-block text-xs sm:text-xs font-black text-orange-400 uppercase tracking-widest bg-slate-800/80 border border-slate-700 px-3 py-1 rounded-full">
+            <span className="inline-block text-xs sm:text-xs font-black text-[#08C7E8] uppercase tracking-widest bg-white/10 border border-white/15 px-3 py-1 rounded-full">
               {lang === 'ta' ? 'எனது விண்ணப்பத் தொகுப்பு' : 'MY APPLICATION PORTFOLIO'}
             </span>
 
             <h1 className="text-2xl sm:text-3xl font-black flex items-center space-x-3 tracking-tight text-white">
-              <FolderOpen className="w-7 h-7 text-orange-400" />
+              <FolderOpen className="w-7 h-7 text-[#08C7E8]" />
               <span>{t.myApplications}</span>
             </h1>
 
-            <p className="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+            <p className="text-slate-200 text-xs sm:text-sm max-w-xl leading-relaxed">
               {lang === 'ta' ? 'உங்கள் மின்னணு சேவை விண்ணப்பங்கள், நிகழ்நேர நிலைகள் மற்றும் அதிகாரப்பூர்வ ரசீதுகளை நிர்வகிக்கவும்.' : 'Manage all your E-Seva service requests, draft submissions, real-time officer audit statuses, and verified receipt records.'}
             </p>
           </div>
@@ -145,17 +145,17 @@ export default function MyApplications() {
           <div className="flex items-center space-x-3 relative z-10 w-full sm:w-auto">
             <button
               onClick={() => fetchMyApplications(false)}
-              className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-bold text-xs rounded-xl border border-slate-700 flex items-center justify-center space-x-2 transition-all shadow-sm flex-1 sm:flex-none cursor-pointer"
+              className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl border border-white/15 flex items-center justify-center space-x-2 transition-all shadow-sm flex-1 sm:flex-none cursor-pointer"
             >
-              <RefreshCw className={`w-4 h-4 text-orange-400 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-4 h-4 text-[#08C7E8] ${loading ? 'animate-spin' : ''}`} />
               <span>{lang === 'ta' ? 'புதுப்பி' : 'Refresh'}</span>
             </button>
 
             <Link
               to="/services"
-              className="px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-black text-xs rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center space-x-1.5 flex-1 sm:flex-none"
+              className="px-5 py-2.5 bg-[#08C7E8] hover:bg-white text-[#061638] font-black text-xs rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center space-x-1.5 flex-1 sm:flex-none"
             >
-              <Plus className="w-4 h-4 text-white" />
+              <Plus className="w-4 h-4" />
               <span>{t.applyNewService}</span>
             </Link>
           </div>

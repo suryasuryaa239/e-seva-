@@ -71,13 +71,13 @@ export default function UserPayments() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 font-sans selection:bg-orange-500 selection:text-white">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 font-sans selection:bg-[#155EEF] selection:text-white">
       <Breadcrumbs items={[{ label: t.paymentLedgerTitle || (lang === 'ta' ? 'கட்டணப் பதிவேடு' : 'User Payment Ledger') }]} />
 
       {/* Header Banner */}
-      <div className="bg-[#0b192c] text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden">
+      <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden">
         <div className="relative z-10 space-y-2">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-orange-950/80 text-orange-400 text-xs font-bold rounded-full border border-orange-800/80">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/10 text-[#08C7E8] text-xs font-bold rounded-full border border-white/15">
             <CreditCard className="w-3.5 h-3.5" />
             <span>{t.digitalPaymentBadge || (lang === 'ta' ? 'டிஜிட்டல் கட்டண பதிவேடு & ரசீதுகள்' : 'Digital Payment Ledger & Receipts')}</span>
           </div>
