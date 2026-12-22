@@ -7,6 +7,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import { useLanguage } from '../context/LanguageContext';
 import { getLocalizedService } from '../data/servicesCatalogData';
 import { resolveMediaUrl } from '../utils/mediaUrl';
+import { getCategoryStyle } from '../utils/categoryStyles';
 
 const CATEGORY_TA_NAMES = {
   'aadhaar-services': 'ஆதார் சேவைகள்',
@@ -157,31 +158,31 @@ export default function ServicesDirectory() {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen py-10 selection:bg-[#0b192c] selection:text-white">
+    <div className="bg-[#F1F6FF] min-h-screen py-10 selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* BREADCRUMBS */}
         <Breadcrumbs items={[{ label: t.allServices || (lang === 'ta' ? 'அனைத்து சேவைகள்' : 'All Services') }]} />
 
         {/* HEADER SECTION */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-sm text-center space-y-6 relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#0B2B6B] rounded-3xl p-8 sm:p-12 border border-[#155EEF]/30 shadow-xl text-center space-y-6 relative overflow-hidden">
           
           {/* Accent Background Orbs */}
-          <div className="absolute top-0 right-0 -mt-12 -mr-12 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute bottom-0 left-0 -mb-12 -ml-12 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute top-0 right-0 -mt-12 -mr-12 w-64 h-64 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute bottom-0 left-0 -mb-12 -ml-12 w-64 h-64 bg-[#155EEF]/20 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="max-w-2xl mx-auto space-y-3 relative z-10">
             <div>
-              <span className="inline-block text-xs font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3.5 py-1 rounded-full">
+              <span className="inline-block text-xs font-extrabold text-[#08C7E8] uppercase tracking-widest bg-white/10 border border-[#08C7E8]/30 px-3.5 py-1 rounded-full">
                 {t.portalName}
               </span>
             </div>
 
-            <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight">
+            <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
               {t.allServices || (lang === 'ta' ? 'அனைத்து சேவைகள்' : 'All Services')}
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-500 font-normal leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-300 font-normal leading-relaxed">
               {t.findServiceSubtitle || (lang === 'ta' ? 'உங்களுக்குத் தேவையான சேவையைத் தேடுங்கள்' : 'Find the service you need')}
             </p>
           </div>
@@ -280,10 +281,12 @@ export default function ServicesDirectory() {
           </div>
         ) : sortedServices.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-            {sortedServices.map((srv) => (
+            {sortedServices.map((srv) => {
+              const catStyle = getCategoryStyle(srv.category_slug || srv.category_name);
+              return (
               <div
                 key={srv.id}
-                className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full group overflow-hidden"
+                className={`bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs hover:shadow-xl ${catStyle.accentBorder} transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full group overflow-hidden`}
               >
                 {/* TOP BODY (Fills remaining space evenly so footer is always anchored at bottom) */}
                 <div className="flex-1 flex flex-col justify-between space-y-3">
@@ -291,7 +294,7 @@ export default function ServicesDirectory() {
                     {/* CATEGORY ICON & FEE BADGE */}
                     <div className="flex items-center justify-between">
                       <div 
-                        className="w-12 h-12 rounded-xl bg-orange-50/80 border border-orange-100 p-1 flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:border-orange-300 transition-all duration-300 overflow-hidden shrink-0"
+                        className={`w-12 h-12 rounded-xl ${catStyle.iconBg} border ${catStyle.iconBorder} p-1 flex items-center justify-center shadow-xs group-hover:scale-105 transition-all duration-300 overflow-hidden shrink-0`}
                         style={{ width: '48px', height: '48px', minWidth: '48px', minHeight: '48px', maxWidth: '48px', maxHeight: '48px' }}
                       >
                         {srv.image_url ? (
@@ -311,20 +314,20 @@ export default function ServicesDirectory() {
                           {getCategoryIcon(srv.category_slug)}
                         </span>
                       </div>
-                      <span className="text-xs font-bold text-orange-700 bg-orange-50 border border-orange-200/80 px-2.5 py-0.5 rounded-full shrink-0">
+                      <span className={`text-xs font-bold ${catStyle.badgeText} ${catStyle.badgeBg} border ${catStyle.badgeBorder} px-2.5 py-0.5 rounded-full shrink-0`}>
                         {srv.fee > 0 ? `₹${srv.fee}` : (lang === 'ta' ? 'இலவசம்' : 'FREE')}
                       </span>
                     </div>
 
                     {/* SERVICE NAME & DESCRIPTION WITH MATCHING HEIGHTS */}
                     <div>
-                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1 truncate">
+                      <span className={`text-[11px] font-bold ${catStyle.badgeText} uppercase tracking-wider block mb-1 truncate`}>
                         {lang === 'ta' ? (CATEGORY_TA_NAMES[srv.category_name] || srv.category_name) : srv.category_name}
                       </span>
-                      <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-orange-600 transition-colors line-clamp-2 h-[2.75rem] leading-snug flex items-start">
+                      <h3 className={`font-heading font-extrabold text-base text-[#101D3A] ${catStyle.hoverText} transition-colors line-clamp-2 h-[2.75rem] leading-snug flex items-start`}>
                         {srv.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 mt-1 font-normal line-clamp-2 h-[2.5rem] leading-relaxed overflow-hidden">
+                      <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-normal line-clamp-2 h-[2.5rem] leading-relaxed overflow-hidden">
                         {typeof srv.description === 'string'
                           ? srv.description
                           : Array.isArray(srv.description)
@@ -336,10 +339,10 @@ export default function ServicesDirectory() {
 
                   {/* SLA & PROOF DETAILS */}
                   <div className="pt-1 flex flex-wrap gap-1.5 text-xs text-slate-600 font-medium min-h-[1.85rem] items-center">
-                    <span className="flex items-center gap-1.5 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-100 shrink-0">
-                      <Clock className="w-3.5 h-3.5 text-amber-500 shrink-0" /> {lang === 'ta' ? 'செயலாக்கம்:' : 'SLA:'} {srv.processing_time || (lang === 'ta' ? '3-5 நாட்கள்' : '3-5 Days')}
+                    <span className="flex items-center gap-1.5 bg-[#F1F6FF] px-2 py-0.5 rounded-lg border border-blue-100 shrink-0">
+                      <Clock className="w-3.5 h-3.5 text-[#155EEF] shrink-0" /> {lang === 'ta' ? 'செயலாக்கம்:' : 'SLA:'} {srv.processing_time || (lang === 'ta' ? '3-5 நாட்கள்' : '3-5 Days')}
                     </span>
-                    <span className="flex items-center gap-1.5 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-100 shrink-0">
+                    <span className="flex items-center gap-1.5 bg-[#F1F6FF] px-2 py-0.5 rounded-lg border border-blue-100 shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> {lang === 'ta' ? 'மின்னணு முறை' : 'Online'}
                     </span>
                   </div>
@@ -349,7 +352,7 @@ export default function ServicesDirectory() {
                 <div className="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between gap-1.5 shrink-0">
                   <Link
                     to={`/enquiry/${srv.slug}`}
-                    className="text-xs font-bold text-slate-700 hover:text-orange-600 transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1 py-1"
+                    className={`text-xs font-bold text-[#64748B] ${catStyle.hoverText} transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1 py-1`}
                   >
                     <span>{lang === 'ta' ? 'விவரங்கள்' : 'Details'}</span>
                     <span>→</span>
@@ -357,14 +360,15 @@ export default function ServicesDirectory() {
 
                   <Link
                     to={`/apply/${srv.slug || srv.id}`}
-                    className="bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-xs transition-colors inline-flex items-center justify-center gap-1 group/btn shrink-0 whitespace-nowrap active:scale-95"
+                    className="bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-xs transition-colors inline-flex items-center justify-center gap-1 group/btn shrink-0 whitespace-nowrap active:scale-95"
                   >
-                    <span>{lang === 'ta' ? 'விண்ணப்பிக்க' : (t.applyNow || 'Apply Now')}</span>
+                    <span>{lang === 'ta' ? 'சேவையைத் திறக்க' : 'Open Service'}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform shrink-0" />
                   </Link>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         ) : (
           /* EMPTY SEARCH RESULT STATE */

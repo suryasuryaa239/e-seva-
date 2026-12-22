@@ -1058,7 +1058,7 @@ export default function ApplyService() {
   ];
 
   return (
-    <div className="bg-slate-50 min-h-screen py-10 selection:bg-[#0b192c] selection:text-white font-sans">
+    <div className="bg-[#F1F6FF] min-h-screen py-10 selection:bg-[#155EEF] selection:text-white font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
         {/* BREADCRUMB */}
@@ -1074,10 +1074,10 @@ export default function ApplyService() {
         {/* PAGE HEADING & HEADER BANNER */}
         <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <span className="text-[11px] font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3 py-0.5 rounded-full inline-block">
+            <span className="text-[11px] font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-[#155EEF]/20 px-3 py-0.5 rounded-full inline-block">
               {currentStep === 2 ? (lang === 'ta' ? 'ஆவணங்கள்' : 'DOCUMENTS') : currentStep === 3 ? (lang === 'ta' ? 'சரிபார்ப்பு' : 'REVIEW') : currentStep === 4 ? (lang === 'ta' ? 'கட்டணம்' : 'PAYMENT') : currentStep === 5 ? (lang === 'ta' ? 'உறுதிப்படுத்தல்' : 'CONFIRMATION') : (lang === 'ta' ? 'விண்ணப்பம்' : 'APPLICATION')}
             </span>
-            <h1 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
+            <h1 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#061638] tracking-tight">
               {currentStep === 2 
                 ? (lang === 'ta' ? 'தேவையான ஆவணங்களைப் பதிவேற்றவும்' : 'Upload Required Documents')
                 : currentStep === 3 
