@@ -13,7 +13,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-orange-200',
     accentBorder: 'hover:border-orange-400/60',
     hoverText: 'group-hover:text-orange-600',
-    accentBar: 'bg-orange-500'
+    accentBar: 'bg-orange-500',
+    solidGradient: 'from-orange-500 to-amber-500'
   },
   pan: {
     key: 'pan',
@@ -26,7 +27,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-violet-200',
     accentBorder: 'hover:border-violet-400/60',
     hoverText: 'group-hover:text-violet-600',
-    accentBar: 'bg-violet-600'
+    accentBar: 'bg-violet-600',
+    solidGradient: 'from-violet-600 to-purple-600'
   },
   vehicle: {
     key: 'vehicle',
@@ -39,7 +41,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-blue-200',
     accentBorder: 'hover:border-blue-500/60',
     hoverText: 'group-hover:text-blue-700',
-    accentBar: 'bg-blue-700'
+    accentBar: 'bg-blue-700',
+    solidGradient: 'from-blue-600 to-indigo-700'
   },
   voter: {
     key: 'voter',
@@ -52,7 +55,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-emerald-200',
     accentBorder: 'hover:border-emerald-400/60',
     hoverText: 'group-hover:text-emerald-600',
-    accentBar: 'bg-emerald-600'
+    accentBar: 'bg-emerald-600',
+    solidGradient: 'from-emerald-500 to-teal-600'
   },
   ration: {
     key: 'ration',
@@ -65,7 +69,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-amber-200',
     accentBorder: 'hover:border-amber-400/60',
     hoverText: 'group-hover:text-amber-700',
-    accentBar: 'bg-amber-500'
+    accentBar: 'bg-amber-500',
+    solidGradient: 'from-amber-500 to-orange-500'
   },
   farmer: {
     key: 'farmer',
@@ -78,7 +83,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-green-200',
     accentBorder: 'hover:border-green-400/60',
     hoverText: 'group-hover:text-green-700',
-    accentBar: 'bg-green-600'
+    accentBar: 'bg-green-600',
+    solidGradient: 'from-green-500 to-emerald-600'
   },
   certificates: {
     key: 'certificates',
@@ -91,7 +97,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-teal-200',
     accentBorder: 'hover:border-teal-400/60',
     hoverText: 'group-hover:text-teal-700',
-    accentBar: 'bg-teal-600'
+    accentBar: 'bg-teal-600',
+    solidGradient: 'from-teal-500 to-cyan-600'
   },
   land: {
     key: 'land',
@@ -104,7 +111,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-indigo-200',
     accentBorder: 'hover:border-indigo-400/60',
     hoverText: 'group-hover:text-indigo-600',
-    accentBar: 'bg-indigo-600'
+    accentBar: 'bg-indigo-600',
+    solidGradient: 'from-indigo-600 to-blue-700'
   },
   passport: {
     key: 'passport',
@@ -117,7 +125,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-rose-200',
     accentBorder: 'hover:border-rose-400/60',
     hoverText: 'group-hover:text-rose-700',
-    accentBar: 'bg-rose-600'
+    accentBar: 'bg-rose-600',
+    solidGradient: 'from-rose-600 to-pink-600'
   },
   astrology: {
     key: 'astrology',
@@ -130,7 +139,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-purple-200',
     accentBorder: 'hover:border-purple-400/60',
     hoverText: 'group-hover:text-purple-700',
-    accentBar: 'bg-purple-700'
+    accentBar: 'bg-purple-700',
+    solidGradient: 'from-purple-700 to-indigo-700'
   },
   business: {
     key: 'business',
@@ -143,7 +153,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-slate-300',
     accentBorder: 'hover:border-slate-400/70',
     hoverText: 'group-hover:text-slate-800',
-    accentBar: 'bg-slate-700'
+    accentBar: 'bg-slate-700',
+    solidGradient: 'from-slate-600 to-slate-800'
   },
   utility: {
     key: 'utility',
@@ -156,7 +167,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-sky-200',
     accentBorder: 'hover:border-sky-400/60',
     hoverText: 'group-hover:text-sky-700',
-    accentBar: 'bg-sky-500'
+    accentBar: 'bg-sky-500',
+    solidGradient: 'from-sky-500 to-blue-600'
   },
   default: {
     key: 'default',
@@ -169,7 +181,8 @@ const CATEGORY_STYLE_MAP = {
     badgeBorder: 'border-blue-200/80',
     accentBorder: 'hover:border-[#155EEF]/50',
     hoverText: 'group-hover:text-[#155EEF]',
-    accentBar: 'bg-[#155EEF]'
+    accentBar: 'bg-[#155EEF]',
+    solidGradient: 'from-[#071D49] to-[#155EEF]'
   }
 };
 

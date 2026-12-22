@@ -274,10 +274,10 @@ export default function Home() {
 
                 <div className="grid grid-cols-2 gap-2.5">
                   {[
-                    { label: lang === 'ta' ? 'ஆதார் சேவைகள்' : 'Aadhaar', to: '/services/aadhaar', icon: Fingerprint },
+                    { label: lang === 'ta' ? 'ஆதார் சேவைகள்' : 'Aadhaar', to: '/services/aadhaar-services', icon: Fingerprint },
                     { label: lang === 'ta' ? 'PAN கார்டு' : 'PAN Card', to: '/services/pan-services', icon: CreditCard },
                     { label: lang === 'ta' ? 'சான்றிதழ்கள்' : 'Certificates', to: '/services/certificates', icon: FileText },
-                    { label: lang === 'ta' ? 'பட்டா / சிட்டா' : 'Land & Patta', to: '/services/land', icon: MapPin }
+                    { label: lang === 'ta' ? 'பட்டா / சிட்டா' : 'Land & Patta', to: '/services/land-patta-services', icon: MapPin }
                   ].map((shortcut, sIdx) => {
                     const SIcon = shortcut.icon;
                     return (
@@ -433,33 +433,36 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* CENTERED SECTION HEADER */}
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-block text-xs font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3.5 py-1 rounded-full">
+        <div className="text-center max-w-2xl mx-auto space-y-2.5">
+          <span className="inline-block text-xs font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-[#155EEF]/20 px-3.5 py-1 rounded-full">
             {t.servicesCategories || (lang === 'ta' ? 'சேவை வகைகள்' : 'Services Categories')}
           </span>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            {t.exploreDigitalServices || (lang === 'ta' ? 'எங்கள் டிஜிட்டல் சேவைகளைப் பாருங்கள்' : 'Explore Our Digital Services')}
+          <h2 className="font-heading font-black text-3xl sm:text-4xl text-[#061638] tracking-tight">
+            {lang === 'ta' ? (
+              <>எங்கள் <span className="text-[#155EEF]">டிஜிட்டல்</span> சேவைகள்</>
+            ) : (
+              <>Explore Our <span className="text-[#155EEF]">Digital</span> Services</>
+            )}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-normal leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#64748B] font-normal leading-relaxed">
             {lang === 'ta' ? 'ஒரே இணையதளத்தில் அனைத்து அரசு டிஜிட்டல் சேவைகளையும் எளிதாகப் பெறுங்கள்.' : 'Access a wide range of digital services from one convenient portal.'}
           </p>
         </div>
 
-        {/* 11 SERVICE CATEGORIES GRID */}
-        {/* Desktop: 4 per row, Tablet: 2 or 3 per row, Mobile: 1 per row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        {/* 11 SERVICE CATEGORIES GRID (6 on desktop, 3 on tablet, 2 on mobile) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {[
-            { name: 'Aadhaar Services', name_ta: 'ஆதார் சேவைகள்', slug: 'aadhaar', desc: 'Aadhaar enrollment, name, address & mobile updates', desc_ta: 'ஆதார் பதிவு, பெயர், முகவரி மற்றும் மொபைல் எண் புதுப்பித்தல்', icon: <Fingerprint className="w-6 h-6 text-orange-500" />, image: '/cat_aadhaar.png' },
-            { name: 'PAN Services', name_ta: 'PAN சேவைகள்', slug: 'pan-services', desc: 'New PAN card application, correction & reprint', desc_ta: 'புதிய PAN கார்டு விண்ணப்பம், திருத்தம் மற்றும் மறுபதிப்பு', icon: <CreditCard className="w-6 h-6 text-orange-500" />, image: '/cat_pan.png' },
-            { name: 'Voter ID Services', name_ta: 'வாக்காளர் அட்டை சேவைகள்', slug: 'voter', desc: 'New voter registration & address correction', desc_ta: 'புதிய வாக்காளர் பதிவு மற்றும் முகவரி திருத்தம்', icon: <Vote className="w-6 h-6 text-orange-500" />, image: '/cat_voter.png' },
-            { name: 'Certificates', name_ta: 'அரசு சான்றிதழ்கள்', slug: 'certificates', desc: 'Income, community, native, birth & death certificates', desc_ta: 'வருமானம், சாதி, இருப்பிடம், பிறப்பு மற்றும் இறப்பு சான்றிதழ்கள்', icon: <FileText className="w-6 h-6 text-orange-500" />, image: '/cat_certificates.png' },
-            { name: 'Land & Patta', name_ta: 'நிலம் & பட்டா சேவைகள்', slug: 'land', desc: 'Patta transfer, Chitta, FMB sketch & encumbrance', desc_ta: 'பட்டா மாற்றம், சிட்டா, FMB வரைபடம் மற்றும் வில்லங்கச் சான்றிதழ்', icon: <MapPin className="w-6 h-6 text-orange-500" />, image: '/cat_land.png' },
-            { name: 'Passport Services', name_ta: 'பாஸ்போர்ட் சேவைகள்', slug: 'passport', desc: 'Fresh passport application, re-issue & Tatkaal', desc_ta: 'புதிய பாஸ்போர்ட் விண்ணப்பம், புதுப்பித்தல் மற்றும் தட்கல்', icon: <Globe className="w-6 h-6 text-orange-500" />, image: '/cat_passport.png' },
-            { name: 'Driving Licence', name_ta: 'ஓட்டுநர் உரிமம்', slug: 'driving-licence', desc: 'Learner license, DL renewal & address change', desc_ta: 'பழகுநர் உரிமம், DL புதுப்பித்தல் மற்றும் முகவரி மாற்றம்', icon: <Car className="w-6 h-6 text-orange-500" />, image: '/cat_driving.png' },
-            { name: 'Vehicle Services', name_ta: 'வாகன சேவைகள்', slug: 'vehicle', desc: 'RC transfer, NOC & fitness certificate', desc_ta: 'RC பெயர் மாற்றம், NOC மற்றும் தகுதிச் சான்றிதழ்', icon: <Car className="w-6 h-6 text-orange-500" />, image: '/cat_driving.png' },
-            { name: 'Business Services', name_ta: 'வணிக சேவைகள்', slug: 'business', desc: 'MSME/Udyam registration, GST & FSSAI license', desc_ta: 'MSME/உத்யம் பதிவு, GST மற்றும் FSSAI உரிமம்', icon: <Briefcase className="w-6 h-6 text-orange-500" />, image: '/cat_business.png' },
-            { name: 'Utility Services', name_ta: 'பயன்பாட்டுச் சேவைகள்', slug: 'utility', desc: 'Electricity connection, water tax & property tax', desc_ta: 'மின்சார இணைப்பு, குடிநீர் வரி மற்றும் சொத்து வரி', icon: <Zap className="w-6 h-6 text-orange-500" />, image: '/cat_utility.png' },
-            { name: 'Other Digital Services', name_ta: 'பிற டிஜிட்டல் சேவைகள்', slug: 'other', desc: 'Ration card, pension schemes & digital services', desc_ta: 'ரேஷன் கார்டு, ஓய்வூதியத் திட்டங்கள் மற்றும் டிஜிட்டல் சேவைகள்', icon: <Grid className="w-6 h-6 text-orange-500" />, image: '/cat_ration.png' }
+            { name: 'Aadhaar Services', name_ta: 'ஆதார் சேவைகள்', slug: 'aadhaar', desc: 'Aadhaar enrollment, name, address & mobile updates', desc_ta: 'ஆதார் பதிவு, பெயர், முகவரி மற்றும் மொபைல் எண் புதுப்பித்தல்', Icon: Fingerprint },
+            { name: 'PAN Services', name_ta: 'PAN சேவைகள்', slug: 'pan-services', desc: 'New PAN card application, correction & reprint', desc_ta: 'புதிய PAN கார்டு விண்ணப்பம், திருத்தம் மற்றும் மறுபதிப்பு', Icon: CreditCard },
+            { name: 'Voter ID Services', name_ta: 'வாக்காளர் அட்டை சேவைகள்', slug: 'voter', desc: 'New voter registration & address correction', desc_ta: 'புதிய வாக்காளர் பதிவு மற்றும் முகவரி திருத்தம்', Icon: Vote },
+            { name: 'Certificates', name_ta: 'அரசு சான்றிதழ்கள்', slug: 'certificates', desc: 'Income, community, native, birth & death certificates', desc_ta: 'வருமானம், சாதி, இருப்பிடம், பிறப்பு மற்றும் இறப்பு சான்றிதழ்கள்', Icon: FileText },
+            { name: 'Land & Patta', name_ta: 'நிலம் & பட்டா சேவைகள்', slug: 'land', desc: 'Patta transfer, Chitta, FMB sketch & encumbrance', desc_ta: 'பட்டா மாற்றம், சிட்டா, FMB வரைபடம் மற்றும் வில்லங்கச் சான்றிதழ்', Icon: MapPin },
+            { name: 'Passport Services', name_ta: 'பாஸ்போர்ட் சேவைகள்', slug: 'passport', desc: 'Fresh passport application, re-issue & Tatkaal', desc_ta: 'புதிய பாஸ்போர்ட் விண்ணப்பம், புதுப்பித்தல் மற்றும் தட்கல்', Icon: Globe },
+            { name: 'Driving Licence', name_ta: 'ஓட்டுநர் உரிமம்', slug: 'driving-licence', desc: 'Learner license, DL renewal & address change', desc_ta: 'பழகுநர் உரிமம், DL புதுப்பித்தல் மற்றும் முகவரி மாற்றம்', Icon: Car },
+            { name: 'Vehicle Services', name_ta: 'வாகன சேவைகள்', slug: 'vehicle', desc: 'RC transfer, NOC & fitness certificate', desc_ta: 'RC பெயர் மாற்றம், NOC மற்றும் தகுதிச் சான்றிதழ்', Icon: Car },
+            { name: 'Business Services', name_ta: 'வணிக சேவைகள்', slug: 'business', desc: 'MSME/Udyam registration, GST & FSSAI license', desc_ta: 'MSME/உத்யம் பதிவு, GST மற்றும் FSSAI உரிமம்', Icon: Briefcase },
+            { name: 'Utility Services', name_ta: 'பயன்பாட்டுச் சேவைகள்', slug: 'utility', desc: 'Electricity connection, water tax & property tax', desc_ta: 'மின்சார இணைப்பு, குடிநீர் வரி மற்றும் சொத்து வரி', Icon: Zap },
+            { name: 'Other Digital Services', name_ta: 'பிற டிஜிட்டல் சேவைகள்', slug: 'other', desc: 'Ration card, pension schemes & digital services', desc_ta: 'ரேஷன் கார்டு, ஓய்வூதியத் திட்டங்கள் மற்றும் டிஜிட்டல் சேவைகள்', Icon: Grid }
           ].map((cat) => {
             const liveCat = categories.find(lc =>
               lc.slug === cat.slug ||
@@ -469,61 +472,49 @@ export default function Home() {
             );
             return {
               ...cat,
-              image: (() => {
-                if (!liveCat) return cat.image;
-                let chosen = '';
-                if (bannerViewport === 'mobile') {
-                  chosen = liveCat.mobile_image_url || liveCat.tablet_image_url || liveCat.desktop_image_url || liveCat.image_url;
-                } else if (bannerViewport === 'tablet') {
-                  chosen = liveCat.tablet_image_url || liveCat.desktop_image_url || liveCat.mobile_image_url || liveCat.image_url;
-                } else {
-                  chosen = liveCat.desktop_image_url || liveCat.image_url || liveCat.tablet_image_url || liveCat.mobile_image_url;
-                }
-                return chosen ? resolveMediaUrl(chosen) : cat.image;
-              })()
+              resolvedSlug: liveCat?.slug || cat.slug,
+              resolvedName: lang === 'ta' ? (liveCat?.name_ta || cat.name_ta) : (liveCat?.name || cat.name),
+              resolvedDesc: lang === 'ta' ? (liveCat?.description_ta || cat.desc_ta) : (liveCat?.description || cat.desc)
             };
           }).map((cat, idx) => {
-            const catStyle = getCategoryStyle(cat.slug || cat.name);
+            const catStyle = getCategoryStyle(cat.resolvedSlug || cat.resolvedName);
+            const IconComp = cat.Icon;
             return (
-            <Link
-              key={idx}
-              to={`/services/${cat.slug}`}
-              className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl ${catStyle.accentBorder} transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group overflow-hidden relative`}
-            >
-              {/* FLUSH 100% EDGE-TO-EDGE TOP IMAGE BANNER */}
-              <div className={`relative w-full aspect-square md:aspect-[4/3] lg:aspect-video max-h-56 bg-gradient-to-br ${catStyle.gradientBg} border-b border-slate-100 p-4 flex items-center justify-center overflow-hidden`}>
-                <img
-                  src={cat.image}
-                  alt={lang === 'ta' ? cat.name_ta : cat.name}
-                  className="w-full h-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-300"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="hidden w-full h-full items-center justify-center">
-                  {cat.icon}
-                </div>
-                <span className={`absolute top-3 right-3 text-[10px] font-extrabold ${catStyle.badgeText} ${catStyle.badgeBg} border ${catStyle.badgeBorder} px-2.5 py-1 rounded-full uppercase tracking-wider shadow-xs`}>
-                  {lang === 'ta' ? 'ஈ-சேவை' : 'E-SERVICE'}
-                </span>
-              </div>
-
-              {/* CARD CONTENT BODY WITH PADDING */}
-              <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className={`font-heading font-extrabold text-base sm:text-lg text-[#101D3A] ${catStyle.hoverText} transition-colors`}>
-                    {lang === 'ta' ? cat.name_ta : cat.name}
-                  </h3>
+              <Link
+                key={idx}
+                to={`/services/${cat.resolvedSlug}`}
+                className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl ${catStyle.accentBorder} transition-all duration-300 hover:-translate-y-1 flex flex-col group overflow-hidden`}
+              >
+                {/* Solid Gradient Header with White Lucide Icon in Glass Box */}
+                <div className={`bg-gradient-to-br ${catStyle.solidGradient} px-4 pt-5 pb-8 flex items-center justify-center relative overflow-hidden`}>
+                  <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-transform duration-300">
+                    <IconComp className="w-5 h-5" />
+                  </div>
                 </div>
 
-                {/* VIEW SERVICES ACTION & ARROW */}
-                <div className={`pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-[#101D3A] ${catStyle.hoverText} transition-colors`}>
-                  <span>{lang === 'ta' ? 'சேவைகளைப் பார்க்க' : 'View Services'}</span>
-                  <ArrowRight className={`w-4 h-4 ${catStyle.iconText} group-hover:translate-x-1.5 transition-transform`} />
+                {/* Overlapping White Body with Rounded Top Corners */}
+                <div className="-mt-4 bg-white rounded-t-2xl p-3.5 sm:p-4 flex-1 flex flex-col justify-between relative z-10 space-y-2.5">
+                  <div className="space-y-1">
+                    <h3 className={`font-heading font-extrabold text-xs sm:text-sm text-[#101D3A] ${catStyle.hoverText} transition-colors line-clamp-1`}>
+                      {cat.resolvedName}
+                    </h3>
+                    {cat.resolvedDesc ? (
+                      <p className="text-[11px] text-[#64748B] line-clamp-1 leading-snug">
+                        {cat.resolvedDesc}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1">
+                    <span className={`text-[11px] font-bold text-[#101D3A] ${catStyle.hoverText} transition-colors`}>
+                      {lang === 'ta' ? 'பார்க்க' : 'Explore'}
+                    </span>
+                    <span className={`w-7 h-7 rounded-full ${catStyle.iconBg} ${catStyle.iconText} border ${catStyle.iconBorder} flex items-center justify-center group-hover:translate-x-0.5 transition-transform`}>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
             );
           })}
         </div>
