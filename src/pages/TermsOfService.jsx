@@ -26,15 +26,15 @@ export default function TermsOfService() {
     : (customTerms.en?.trim() || customTerms.ta?.trim());
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8 font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#F1F6FF] py-10 px-4 sm:px-6 lg:px-8 font-sans selection:bg-[#155EEF] selection:text-white">
       <div className="max-w-4xl mx-auto space-y-8">
 
         {/* Header Banner */}
-        <div className="bg-[#0b192c] rounded-3xl p-8 sm:p-10 text-white shadow-xl space-y-4 border border-slate-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-8 sm:p-10 text-white shadow-xl space-y-4 border border-white/10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-72 h-72 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
 
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 bg-slate-800/90 text-orange-400 text-xs font-black rounded-full border border-slate-700 uppercase tracking-widest relative z-10">
-            <FileCheck className="w-4 h-4 text-orange-400" />
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1 bg-white/10 text-[#08C7E8] text-xs font-black rounded-full border border-white/15 uppercase tracking-widest relative z-10">
+            <FileCheck className="w-4 h-4 text-[#08C7E8]" />
             <span>{lang === 'ta' ? 'தள சேவை ஒப்பந்தம் & விதிமுறைகள்' : 'Platform Terms & Service Agreement'}</span>
           </div>
 
