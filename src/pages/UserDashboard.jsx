@@ -1,22 +1,35 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   LayoutDashboard, FileText, Clock, CheckCircle2, AlertCircle, ArrowRight, 
   Sparkles, UserCheck, PlusCircle, Search, User, ShieldCheck, FileClock, ChevronRight,
-  FolderOpen, XCircle, CreditCard, ExternalLink, HelpCircle, Trash2, Edit3
+  FolderOpen, XCircle, CreditCard, ExternalLink, HelpCircle, Trash2, Edit3,
+  Wallet, Bell, Menu, X, RotateCcw, RefreshCw, Grid, IndianRupee
 } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
+import NotificationBell from '../components/NotificationBell';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
+import { getCategoryStyle } from '../utils/categoryStyles';
+import { getLocalizedService } from '../data/servicesCatalogData';
+import { resolveMediaUrl } from '../utils/mediaUrl';
 
 export default function UserDashboard() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { lang, t } = useLanguage();
   const [user, setUser] = useState(null);
   const [applications, setApplications] = useState([]);
+  const [services, setServices] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [siteSettings, setSiteSettings] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [selectedStatusFilter, setSelectedStatusFilter] = useState('ALL');
+  const [serviceSearch, setServiceSearch] = useState('');
+  const [selectedCatSlug, setSelectedCatSlug] = useState('all');
 
   useEffect(() => {
     fetchDashboardData();
@@ -129,152 +142,413 @@ export default function UserDashboard() {
     );
   }
 
-  // Calculate Metrics
+  useEffect(() => {
+    const fetchCatalogData = async () => {
+      try {
+        const [srvRes, catRes, setRes] = await Promise.all([
+          fetch('/api/services'),
+          fetch('/api/categories'),
+          fetch('/api/settings')
+        ]);
+        if (srvRes.ok) {
+          const srvData = await srvRes.json();
+          setServices(Array.isArray(srvData) ? srvData.filter(s => s.is_active !== 0) : []);
+        }
+        if (catRes.ok) {
+          const catData = await catRes.json();
+          setCategories(Array.isArray(catData) ? catData : []);
+        }
+        if (setRes.ok) {
+          const setData = await setRes.json();
+          setSiteSettings(setData || {});
+        }
+      } catch (err) {
+        console.error('Failed to load catalog data:', err);
+      }
+    };
+    fetchCatalogData();
+  }, []);
+
+  // Calculate Real Metrics from applications
   const totalCount = applications.length;
   const draftCount = applications.filter(a => a.status === 'DRAFT').length;
-  const activeCount = applications.filter(a => ['SUBMITTED', 'Pending', 'UNDER_REVIEW', 'Processing', 'PROCESSING'].includes(a.status)).length;
+  const pendingCount = applications.filter(a => ['SUBMITTED', 'Pending', 'PENDING'].includes(a.status)).length;
+  const processingCount = applications.filter(a => ['UNDER_REVIEW', 'Processing', 'PROCESSING'].includes(a.status)).length;
+  const resubmitCount = applications.filter(a => ['RESUBMIT', 'Resubmit', 'RESUBMIT_REQUIRED'].includes(a.status)).length;
   const completedCount = applications.filter(a => ['Approved', 'APPROVED', 'Completed', 'COMPLETED'].includes(a.status)).length;
+  const rejectedCount = applications.filter(a => ['Rejected', 'REJECTED'].includes(a.status)).length;
 
-  const recentApps = applications.slice(0, 5);
+  const walletBalance = Number(user?.wallet_balance || 0);
+
+  const filteredApplications = useMemo(() => {
+    if (selectedStatusFilter === 'ALL') return applications;
+    if (selectedStatusFilter === 'DRAFT') return applications.filter(a => a.status === 'DRAFT');
+    if (selectedStatusFilter === 'PENDING') return applications.filter(a => ['SUBMITTED', 'Pending', 'PENDING'].includes(a.status));
+    if (selectedStatusFilter === 'PROCESSING') return applications.filter(a => ['UNDER_REVIEW', 'Processing', 'PROCESSING'].includes(a.status));
+    if (selectedStatusFilter === 'RESUBMIT') return applications.filter(a => ['RESUBMIT', 'Resubmit', 'RESUBMIT_REQUIRED'].includes(a.status));
+    if (selectedStatusFilter === 'APPROVED') return applications.filter(a => ['Approved', 'APPROVED', 'Completed', 'COMPLETED'].includes(a.status));
+    if (selectedStatusFilter === 'REJECTED') return applications.filter(a => ['Rejected', 'REJECTED'].includes(a.status));
+    return applications;
+  }, [applications, selectedStatusFilter]);
+
+  const recentApps = filteredApplications.slice(0, 6);
+
+  const filteredServices = useMemo(() => {
+    return services.filter(srv => {
+      const catMatch = selectedCatSlug === 'all' || srv.category_slug === selectedCatSlug || srv.category_name === selectedCatSlug;
+      if (!catMatch) return false;
+      if (!serviceSearch.trim()) return true;
+      const q = serviceSearch.toLowerCase();
+      const loc = getLocalizedService(srv, lang);
+      return (
+        (srv.name || '').toLowerCase().includes(q) ||
+        (loc.title || '').toLowerCase().includes(q) ||
+        (loc.description || '').toLowerCase().includes(q) ||
+        (srv.category_name || '').toLowerCase().includes(q)
+      );
+    });
+  }, [services, selectedCatSlug, serviceSearch, lang]);
+
+  const sidebarLinks = [
+    { to: '/dashboard', label: lang === 'ta' ? 'டாஷ்போர்டு' : 'Dashboard', icon: LayoutDashboard },
+    { to: '/profile', label: lang === 'ta' ? 'என் சுயவிவரம்' : 'My Profile', icon: User },
+    { to: '/my-applications', label: lang === 'ta' ? 'சேவை வரலாறு' : 'Service History', icon: FileText },
+    { to: '/payments', label: lang === 'ta' ? 'வாலட் பதிவேடு' : 'Wallet Ledger', icon: CreditCard },
+    { to: '/payments', label: lang === 'ta' ? 'பணம் சேர் / கட்டணம்' : 'Add Money', icon: Wallet },
+    { to: '/track', label: lang === 'ta' ? 'அனைத்து சேவை நிலை' : 'All Service Status', icon: Search },
+    { to: '/notifications', label: lang === 'ta' ? 'அறிவிப்புகள்' : 'Notifications', icon: Bell },
+    { to: '/services', label: lang === 'ta' ? 'சேவைப் பட்டியல்' : 'Service Directory', icon: Grid },
+  ];
+
+  const statusCards = [
+    {
+      key: 'ALL',
+      label: t.totalSubmitted || (lang === 'ta' ? 'மொத்த விண்ணப்பங்கள்' : 'Total Applications'),
+      count: totalCount,
+      sub: lang === 'ta' ? 'பதிவு செய்யப்பட்டவை' : 'Logged applications',
+      icon: FileText,
+      bg: 'bg-slate-50',
+      text: 'text-[#061638]',
+      border: 'border-slate-200',
+      activeRing: 'ring-2 ring-[#155EEF]',
+    },
+    {
+      key: 'PENDING',
+      label: lang === 'ta' ? 'நிலுவையில்' : 'Pending',
+      count: pendingCount,
+      sub: lang === 'ta' ? 'சமர்ப்பிக்கப்பட்டது' : 'Submitted & queued',
+      icon: Clock,
+      bg: 'bg-sky-50',
+      text: 'text-[#155EEF]',
+      border: 'border-sky-200',
+      activeRing: 'ring-2 ring-[#155EEF]',
+    },
+    {
+      key: 'PROCESSING',
+      label: t.inProcessing || (lang === 'ta' ? 'செயலாக்கத்தில்' : 'Processing'),
+      count: processingCount,
+      sub: lang === 'ta' ? 'அதிகாரி ஆய்வில் உள்ளது' : 'Under verification',
+      icon: RefreshCw,
+      bg: 'bg-indigo-50',
+      text: 'text-indigo-700',
+      border: 'border-indigo-200',
+      activeRing: 'ring-2 ring-indigo-600',
+    },
+    {
+      key: 'RESUBMIT',
+      label: lang === 'ta' ? 'மீண்டும் சமர்ப்பிக்க' : 'Resubmit',
+      count: resubmitCount,
+      sub: lang === 'ta' ? 'திருத்தம் தேவை' : 'Action required',
+      icon: RotateCcw,
+      bg: 'bg-amber-50',
+      text: 'text-amber-700',
+      border: 'border-amber-200',
+      activeRing: 'ring-2 ring-amber-500',
+    },
+    {
+      key: 'APPROVED',
+      label: t.approvedApps || (lang === 'ta' ? 'அங்கீகரிக்கப்பட்டது' : 'Approved'),
+      count: completedCount,
+      sub: lang === 'ta' ? 'சான்றிதழ்கள் தயார்' : 'Completed & ready',
+      icon: CheckCircle2,
+      bg: 'bg-emerald-50',
+      text: 'text-emerald-700',
+      border: 'border-emerald-200',
+      activeRing: 'ring-2 ring-emerald-600',
+    },
+    {
+      key: 'REJECTED',
+      label: lang === 'ta' ? 'நிராகரிக்கப்பட்டது' : 'Rejected',
+      count: rejectedCount,
+      sub: lang === 'ta' ? 'நிராகரிக்கப்பட்டவை' : 'Declined requests',
+      icon: XCircle,
+      bg: 'bg-rose-50',
+      text: 'text-rose-700',
+      border: 'border-rose-200',
+      activeRing: 'ring-2 ring-rose-600',
+    },
+    {
+      key: 'DRAFT',
+      label: lang === 'ta' ? 'வரைவுகள்' : 'Drafts',
+      count: draftCount,
+      sub: lang === 'ta' ? 'சேமிக்கப்பட்டவை' : 'Saved progress',
+      icon: FileClock,
+      bg: 'bg-cyan-50',
+      text: 'text-cyan-700',
+      border: 'border-cyan-200',
+      activeRing: 'ring-2 ring-[#08C7E8]',
+    },
+  ];
+
+  const logoSrc = siteSettings?.site_logo_url ? resolveMediaUrl(siteSettings.site_logo_url) : '/logo.png';
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-orange-500 selection:text-white">
-      <div className="max-w-6xl mx-auto space-y-8">
+    <div className="min-h-screen bg-[#F1F6FF] flex font-sans text-[#101D3A] selection:bg-[#155EEF] selection:text-white">
+      {/* MOBILE SIDEBAR BACKDROP */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-[#061638]/60 backdrop-blur-xs lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
-        {/* 1. DASHBOARD WELCOME SECTION */}
-        <div className="bg-[#0b192c] rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-slate-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div className="space-y-2 relative z-10">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1 bg-slate-800/90 text-orange-400 text-xs font-black rounded-full border border-slate-700 uppercase tracking-widest">
-              <ShieldCheck className="w-3.5 h-3.5 text-orange-400" />
-              <span>{t.govTag || (lang === 'ta' ? 'தமிழ்நாடு அரசு மின்னணு இ-சேவை மையம்' : 'VERIFIED CITIZEN ACCOUNT')}</span>
+      {/* 1. DARK NAVY SIDEBAR */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#061638] text-white flex flex-col border-r border-[#0f295c] shadow-2xl transform transition-transform duration-300 lg:static lg:translate-x-0 ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="p-6 border-b border-white/10 flex items-center justify-between">
+          <Link to="/" className="flex items-center space-x-3">
+            <img
+              src={logoSrc}
+              alt="E-Seva Logo"
+              className="w-10 h-10 rounded-xl object-contain bg-white p-1 shadow-md"
+            />
+            <div>
+              <span className="font-black text-base tracking-tight text-white block leading-tight">
+                {siteSettings?.site_name || 'E-Connect Seva'}
+              </span>
+              <span className="text-[11px] font-bold text-[#08C7E8] uppercase tracking-wider">
+                {lang === 'ta' ? 'பயனர் தளம்' : 'Citizen Portal'}
+              </span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-              {t.welcomeUser} <span className="text-orange-400">{user?.name || (lang === 'ta' ? 'குடிமகன்' : 'Citizen')}</span>
-            </h1>
-            <p className="text-slate-300 text-xs sm:text-sm max-w-xl font-normal leading-relaxed">
-              {t.userDashboardDesc}
+          </Link>
+          <button
+            onClick={() => setSidebarOpen(false)}
+            className="lg:hidden p-1.5 rounded-lg text-slate-300 hover:bg-white/10"
+            aria-label="Close sidebar"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
+          {sidebarLinks.map((item, idx) => {
+            const Icon = item.icon;
+            const isActive = location.pathname === item.to && idx === sidebarLinks.findIndex(l => l.to === item.to);
+            return (
+              <Link
+                key={`${item.to}-${item.label}`}
+                to={item.to}
+                onClick={() => setSidebarOpen(false)}
+                className={`flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-bold transition-all ${
+                  isActive
+                    ? 'bg-gradient-to-r from-[#155EEF] to-[#087BFF] text-white shadow-lg shadow-[#155EEF]/30'
+                    : 'text-slate-300 hover:bg-[#071D49] hover:text-white'
+                }`}
+              >
+                <Icon className={`w-4.5 h-4.5 ${isActive ? 'text-[#08C7E8]' : 'text-slate-400'}`} />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="p-4 border-t border-white/10">
+          <div className="bg-[#071D49] rounded-2xl p-4 border border-white/10 space-y-2">
+            <div className="flex items-center space-x-2 text-xs font-bold text-[#08C7E8]">
+              <ShieldCheck className="w-4 h-4" />
+              <span>{lang === 'ta' ? 'பாதுகாப்பான சேவை' : 'Verified Portal'}</span>
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {lang === 'ta'
+                ? 'உங்கள் விண்ணப்பங்கள் மற்றும் ஆவணங்கள் பாதுகாக்கப்பட்டுள்ளன.'
+                : 'Your applications and documents are securely synced.'}
             </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3 relative z-10">
-            <Link
-              to="/services"
-              className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center space-x-2 group"
-            >
-              <PlusCircle className="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
-              <span>{t.applyNewService}</span>
-            </Link>
-
-            <Link
-              to="/my-applications"
-              className="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm rounded-xl transition-colors border border-slate-700 flex items-center space-x-2"
-            >
-              <FileText className="w-4 h-4 text-orange-400" />
-              <span>{t.myApplications}</span>
-            </Link>
-          </div>
         </div>
+      </aside>
 
-        {/* 2. APPLICATION OVERVIEW CARDS */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs sm:text-xs font-extrabold text-slate-500 uppercase tracking-wider">{t.totalSubmitted}</span>
-              <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#0b192c] flex items-center justify-center border border-slate-200">
-                <FileText className="w-4.5 h-4.5" />
+      {/* MAIN CONTENT AREA */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* 2. TOP HEADER */}
+        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-4">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div className="flex items-center space-x-3 min-w-0">
+              <button
+                onClick={() => setSidebarOpen(true)}
+                className="lg:hidden p-2 rounded-xl bg-[#061638] text-white hover:bg-[#155EEF] transition-colors"
+                aria-label="Open menu"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <div className="min-w-0">
+                <h1 className="text-lg sm:text-2xl font-black text-[#061638] truncate">
+                  {lang === 'ta' ? 'வணக்கம், ' : 'Welcome, '}{user?.name || (lang === 'ta' ? 'குடிமகன்' : 'Citizen')}
+                </h1>
+                <p className="text-xs sm:text-sm text-[#64748B] truncate">
+                  {user?.email || user?.mobile || (lang === 'ta' ? 'உங்கள் சேவை விவரங்கள்' : 'Manage your digital services & status')}
+                </p>
               </div>
             </div>
-            <div className="text-3xl font-black text-slate-900">{totalCount}</div>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">{lang === 'ta' ? 'பதிவு செய்யப்பட்டவை' : 'Logged applications'}</p>
-          </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs sm:text-xs font-extrabold text-amber-700 uppercase tracking-wider">{lang === 'ta' ? 'சேமிக்கப்பட்டவை' : 'Saved Drafts'}</span>
-              <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200">
-                <FileClock className="w-4.5 h-4.5" />
+            <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
+              <Link
+                to="/payments"
+                className="hidden sm:inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#F1F6FF] border border-[#155EEF]/20 text-[#061638] hover:border-[#155EEF] transition-all"
+              >
+                <Wallet className="w-4 h-4 text-[#155EEF]" />
+                <span className="text-xs font-bold text-[#64748B]">{lang === 'ta' ? 'வாலட்:' : 'Wallet:'}</span>
+                <span className="text-sm font-black text-[#155EEF]">₹{walletBalance.toFixed(2)}</span>
+              </Link>
+
+              <NotificationBell />
+
+              <Link
+                to="/profile"
+                className="inline-flex items-center space-x-2 px-3 py-2 rounded-xl bg-[#061638] hover:bg-[#155EEF] text-white text-xs font-bold transition-colors shadow-xs"
+              >
+                <User className="w-4 h-4 text-[#08C7E8]" />
+                <span className="hidden md:inline">{lang === 'ta' ? 'சுயவிவரம்' : 'Profile'}</span>
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-8">
+          {/* 3. HERO & WALLET PANEL */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Welcome Card */}
+            <div className="lg:col-span-2 bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col justify-between">
+              <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#08C7E8]/15 blur-2xl pointer-events-none" />
+              <div className="relative z-10 space-y-3">
+                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#08C7E8] text-xs font-bold">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{t.govTag || (lang === 'ta' ? 'தமிழ்நாடு அரசு மின்னணு இ-சேவை மையம்' : 'VERIFIED CITIZEN ACCOUNT')}</span>
+                </div>
+                <h2 className="text-xl sm:text-3xl font-black tracking-tight">
+                  {lang === 'ta' ? 'உங்கள் அனைத்து அரசு சேவைகளும் ஒரே இடத்தில்' : 'All Your Government & E-Seva Services'}
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
+                  {t.userDashboardDesc || (lang === 'ta'
+                    ? 'புதிய சேவைகளுக்கு விண்ணப்பிக்கவும், விண்ணப்ப நிலையைக் கண்காணிக்கவும், சான்றிதழ்களைப் பதிவிறக்கவும்.'
+                    : 'Apply for new certificates, track live verification status, and manage your payment ledger.')}
+                </p>
+              </div>
+              <div className="relative z-10 flex flex-wrap gap-3 mt-6">
+                <Link
+                  to="/services"
+                  className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#08C7E8] hover:bg-white text-[#061638] font-black text-xs sm:text-sm rounded-xl shadow-md transition-all"
+                >
+                  <PlusCircle className="w-4 h-4" />
+                  <span>{t.applyNewService || (lang === 'ta' ? 'புதிய சேவை' : 'Apply New Service')}</span>
+                </Link>
+                <Link
+                  to="/track"
+                  className="inline-flex items-center space-x-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm rounded-xl transition-all"
+                >
+                  <Search className="w-4 h-4" />
+                  <span>{t.trackAppStatus || (lang === 'ta' ? 'நிலை அறிக' : 'Track Status')}</span>
+                </Link>
               </div>
             </div>
-            <div className="text-3xl font-black text-amber-700">{draftCount}</div>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">{lang === 'ta' ? 'வரைவு வடிவில் உள்ளன' : 'Form progress saved'}</p>
-          </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs sm:text-xs font-extrabold text-indigo-900 uppercase tracking-wider">{t.inProcessing}</span>
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-900 flex items-center justify-center border border-indigo-200">
-                <Clock className="w-4.5 h-4.5" />
+            {/* Wallet Panel */}
+            <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-5">
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#64748B]">
+                    {lang === 'ta' ? 'வாலட் இருப்பு' : 'Wallet Balance'}
+                  </span>
+                  <div className="text-3xl font-black text-[#061638] mt-1 flex items-center">
+                    <span>₹{walletBalance.toFixed(2)}</span>
+                  </div>
+                </div>
+                <div className="w-11 h-11 rounded-2xl bg-[#F1F6FF] text-[#155EEF] flex items-center justify-center border border-[#155EEF]/15">
+                  <Wallet className="w-5 h-5" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
+                <Link
+                  to="/payments"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-[#155EEF] hover:bg-[#087BFF] text-white text-xs font-bold transition-colors text-center"
+                >
+                  <IndianRupee className="w-4 h-4 mb-1" />
+                  <span>{lang === 'ta' ? 'பணம் சேர்' : 'Add Money'}</span>
+                </Link>
+                <Link
+                  to="/payments"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-[#F1F6FF] hover:bg-slate-200 text-[#061638] text-xs font-bold transition-colors text-center"
+                >
+                  <CreditCard className="w-4 h-4 mb-1 text-[#155EEF]" />
+                  <span>{lang === 'ta' ? 'பதிவேடு' : 'Ledger'}</span>
+                </Link>
+                <Link
+                  to="/my-applications"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-[#F1F6FF] hover:bg-slate-200 text-[#061638] text-xs font-bold transition-colors text-center"
+                >
+                  <FileText className="w-4 h-4 mb-1 text-[#087BFF]" />
+                  <span>{lang === 'ta' ? 'வரலாறு' : 'History'}</span>
+                </Link>
               </div>
             </div>
-            <div className="text-3xl font-black text-indigo-900">{activeCount}</div>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">{lang === 'ta' ? 'அதிகாரி ஆய்வில் உள்ளது' : 'Under verification'}</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-2">
+          {/* 4. APPLICATION STATUS CARDS (ALL STATUSES WITH REAL COUNTS) */}
+          <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs sm:text-xs font-extrabold text-emerald-800 uppercase tracking-wider">{t.approvedApps}</span>
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center border border-emerald-200">
-                <CheckCircle2 className="w-4.5 h-4.5" />
-              </div>
+              <h3 className="text-sm font-black text-[#061638] uppercase tracking-wider">
+                {lang === 'ta' ? 'விண்ணப்ப நிலைகள்' : 'Application Status Overview'}
+              </h3>
+              {selectedStatusFilter !== 'ALL' && (
+                <button
+                  onClick={() => setSelectedStatusFilter('ALL')}
+                  className="text-xs font-bold text-[#155EEF] hover:underline cursor-pointer"
+                >
+                  {lang === 'ta' ? 'அனைத்தையும் காட்டு' : 'Show All'}
+                </button>
+              )}
             </div>
-            <div className="text-3xl font-black text-emerald-800">{completedCount}</div>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">{lang === 'ta' ? 'சான்றிதழ்கள் தயார்' : 'Digital certificates ready'}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3.5">
+              {statusCards.map((card) => {
+                const Icon = card.icon;
+                const isSelected = selectedStatusFilter === card.key;
+                return (
+                  <button
+                    key={card.key}
+                    type="button"
+                    onClick={() => setSelectedStatusFilter(card.key)}
+                    className={`text-left bg-white p-4 rounded-2xl border ${card.border} shadow-xs hover:shadow-md transition-all cursor-pointer space-y-2 ${
+                      isSelected ? card.activeRing : ''
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className={`text-[11px] font-extrabold uppercase tracking-wider ${card.text}`}>
+                        {card.label}
+                      </span>
+                      <div className={`w-8 h-8 rounded-xl ${card.bg} ${card.text} flex items-center justify-center border ${card.border}`}>
+                        <Icon className="w-4 h-4" />
+                      </div>
+                    </div>
+                    <div className={`text-2xl font-black ${card.text}`}>{card.count}</div>
+                    <p className="text-[11px] text-[#64748B] font-medium truncate">{card.sub}</p>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-
-        {/* 3. QUICK ACTIONS GRID */}
-        <div className="space-y-3">
-          <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">{t.quickActions}</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            
-            <Link
-              to="/services"
-              className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#0b192c] transition-all group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#0b192c] flex items-center justify-center mb-3 group-hover:bg-[#0b192c] group-hover:text-white transition-colors border border-slate-200">
-                <PlusCircle className="w-5 h-5 text-orange-500 group-hover:text-orange-400" />
-              </div>
-              <h4 className="font-extrabold text-slate-900 text-sm">{t.applyNewService}</h4>
-              <p className="text-xs text-slate-500 mt-1 font-normal">{lang === 'ta' ? 'ஆதார், வருமானம், சாதி & பட்டா சான்றிதழ்கள்' : 'Browse Aadhaar, Income, Community & Certificate services'}</p>
-            </Link>
-
-            <Link
-              to="/track"
-              className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#0b192c] transition-all group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3 group-hover:bg-amber-600 group-hover:text-white transition-colors border border-amber-200">
-                <Search className="w-5 h-5" />
-              </div>
-              <h4 className="font-extrabold text-slate-900 text-sm">{t.trackAppStatus}</h4>
-              <p className="text-xs text-slate-500 mt-1 font-normal">{lang === 'ta' ? 'விண்ணப்ப எண்ணைப் பயன்படுத்தி நிலை அறியலாம்' : 'Check live desk status using Application Reference ID'}</p>
-            </Link>
-
-            <Link
-              to="/my-applications"
-              className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#0b192c] transition-all group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center mb-3 group-hover:bg-emerald-700 group-hover:text-white transition-colors border border-emerald-200">
-                <FileText className="w-5 h-5" />
-              </div>
-              <h4 className="font-extrabold text-slate-900 text-sm">{t.myApplications}</h4>
-              <p className="text-xs text-slate-500 mt-1 font-normal">{lang === 'ta' ? 'விண்ணப்பங்களை பார்வையிட்டு ரசீது பெறலாம்' : 'View full application portfolio & download digital receipts'}</p>
-            </Link>
-
-            <Link
-              to="/profile"
-              className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#0b192c] transition-all group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-3 group-hover:bg-slate-900 group-hover:text-white transition-colors border border-slate-200">
-                <User className="w-5 h-5" />
-              </div>
-              <h4 className="font-extrabold text-slate-900 text-sm">{t.profileSettings}</h4>
-              <p className="text-xs text-slate-500 mt-1 font-normal">{lang === 'ta' ? 'தொலைபேசி எண் & கணக்கு அமைப்புகள்' : 'Manage contact info, notification alerts & account security'}</p>
-            </Link>
-
-          </div>
-        </div>
 
         {/* 4. RECENT APPLICATIONS SECTION */}
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 space-y-5">
@@ -434,6 +708,111 @@ export default function UserDashboard() {
           )}
         </div>
 
+        {/* 6. SERVICE DIRECTORY SECTION */}
+        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            <div>
+              <h3 className="text-lg font-black text-[#061638]">
+                {lang === 'ta' ? 'சேவைப் பட்டியல்' : 'Service Directory'}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#64748B]">
+                {lang === 'ta'
+                  ? 'தேவையான சேவையைத் தேர்ந்தெடுத்து உடனடியாக விண்ணப்பிக்கவும்'
+                  : 'Search services, filter by category, and open any service directly'}
+              </p>
+            </div>
+            <div className="relative w-full md:w-80">
+              <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={serviceSearch}
+                onChange={(e) => setServiceSearch(e.target.value)}
+                placeholder={lang === 'ta' ? 'சேவையைத் தேடுங்கள்...' : 'Search services...'}
+                className="w-full pl-10 pr-4 py-2.5 bg-[#F1F6FF] border border-slate-200 rounded-xl text-sm text-[#101D3A] placeholder-[#64748B] focus:outline-none focus:border-[#155EEF]"
+              />
+            </div>
+          </div>
+
+          {/* Category Filters */}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedCatSlug('all')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                selectedCatSlug === 'all'
+                  ? 'bg-[#061638] text-white shadow-xs'
+                  : 'bg-[#F1F6FF] text-[#64748B] hover:text-[#061638]'
+              }`}
+            >
+              {lang === 'ta' ? 'அனைத்தும்' : 'All Categories'} ({services.length})
+            </button>
+            {categories.map((cat) => {
+              const catSlug = cat.slug || cat.name;
+              const style = getCategoryStyle(catSlug);
+              const isSelected = selectedCatSlug === catSlug || selectedCatSlug === cat.name;
+              return (
+                <button
+                  key={cat.id || catSlug}
+                  type="button"
+                  onClick={() => setSelectedCatSlug(catSlug)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#155EEF] text-white border-[#155EEF] shadow-xs'
+                      : `${style.badgeBg} ${style.badgeText} ${style.badgeBorder} hover:opacity-90`
+                  }`}
+                >
+                  {lang === 'ta' && cat.name_ta ? cat.name_ta : cat.name}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Services Grid */}
+          {filteredServices.length === 0 ? (
+            <div className="p-8 text-center bg-[#F1F6FF] rounded-2xl border border-slate-200 text-sm text-[#64748B]">
+              {lang === 'ta' ? 'தேடிய சேவை கிடைக்கவில்லை.' : 'No matching services found.'}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredServices.map((srv) => {
+                const catStyle = getCategoryStyle(srv.category_slug || srv.category_name);
+                const loc = getLocalizedService(srv, lang);
+                const feeNum = Number(srv.fee_amount || 0);
+                return (
+                  <div
+                    key={srv.id}
+                    className={`bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-all ${catStyle.accentBorder}`}
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${catStyle.badgeBg} ${catStyle.badgeText} ${catStyle.badgeBorder} truncate`}>
+                          {srv.category_name || (lang === 'ta' ? 'பொது சேவை' : 'Service')}
+                        </span>
+                        <span className="text-xs font-black text-[#061638] bg-[#F1F6FF] px-2.5 py-1 rounded-lg border border-slate-200 shrink-0">
+                          {feeNum > 0 ? `₹${feeNum.toFixed(0)}` : (lang === 'ta' ? 'இலவசம்' : 'Free')}
+                        </span>
+                      </div>
+                      <h4 className="font-extrabold text-sm sm:text-base text-[#101D3A] line-clamp-2">
+                        {loc.title || srv.name}
+                      </h4>
+                      <p className="text-xs text-[#64748B] line-clamp-2">
+                        {loc.description || srv.description}
+                      </p>
+                    </div>
+                    <Link
+                      to={`/apply/${srv.slug || srv.id}`}
+                      className="inline-flex items-center justify-center space-x-2 w-full py-2.5 px-4 rounded-xl bg-[#061638] hover:bg-[#155EEF] text-white text-xs font-extrabold transition-colors"
+                    >
+                      <span>{lang === 'ta' ? 'சேவையைத் திற' : 'Open Service'}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+        </main>
       </div>
 
       {/* CUSTOM CENTERED CONFIRM DELETE DRAFT MODAL */}
