@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import {
   User, Lock, Mail, Phone, ShieldCheck, ArrowRight, Eye, EyeOff,
-  RefreshCw, Shield, Zap, Clock, Info
+  RefreshCw, Shield, Zap, Clock
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -31,21 +31,10 @@ export default function Login() {
 
   useEffect(() => {
     setIsRegister(location.pathname === '/register');
+    try {
+      localStorage.removeItem('eseva_registered_users');
+    } catch (_) {}
   }, [location.pathname]);
-
-  const handleAutoFillDemo = () => {
-    setFormData(prev => ({
-      ...prev,
-      email: 'user@eseva.gov.in',
-      password: 'Password123'
-    }));
-    addToast(
-      lang === 'ta'
-        ? 'டெமோ பயனர் விவரங்கள் நிரப்பப்பட்டன!'
-        : 'Demo citizen credentials auto-filled!',
-      'info'
-    );
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -75,24 +64,9 @@ export default function Login() {
       const data = await res.json();
 
       if (res.ok) {
-        if (isRegister) {
-          try {
-            const existingLocals = JSON.parse(localStorage.getItem('eseva_registered_users') || '[]');
-            const filtered = existingLocals.filter(u => u.email !== payload.email);
-            filtered.push({
-              id: data.user?.id || Date.now(),
-              name: payload.name,
-              email: payload.email,
-              phone: payload.phone,
-              aadhaar_no: payload.aadhaar_no,
-              password: payload.password,
-              token: data.token
-            });
-            localStorage.setItem('eseva_registered_users', JSON.stringify(filtered));
-          } catch (e) {
-            console.warn('LocalStorage backup error:', e);
-          }
-        }
+        try {
+          localStorage.removeItem('eseva_registered_users');
+        } catch (_) {}
 
         addToast(
           isRegister
@@ -105,47 +79,6 @@ export default function Login() {
         const redirect = isRegister ? '/dashboard' : (searchParams.get('redirect') || '/dashboard');
         navigate(redirect);
       } else {
-        // Fallback for local registered users if server restart
-        if (!isRegister) {
-          try {
-            const existingLocals = JSON.parse(localStorage.getItem('eseva_registered_users') || '[]');
-            const loginId = payload.email.trim().toLowerCase();
-            const loginDigits = loginId.replace(/\D/g, '');
-
-            const matchedLocal = existingLocals.find(u =>
-              (u.email && u.email.toLowerCase() === loginId) ||
-              (u.phone && (u.phone.trim() === loginId || (loginDigits.length >= 10 && u.phone.replace(/\D/g, '') === loginDigits))) ||
-              (u.aadhaar_no && (u.aadhaar_no.trim() === loginId || (loginDigits.length >= 10 && u.aadhaar_no.replace(/\D/g, '') === loginDigits)))
-            );
-
-            if (matchedLocal && matchedLocal.password === payload.password) {
-              fetch('/api/auth/register', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  name: matchedLocal.name,
-                  email: matchedLocal.email,
-                  phone: matchedLocal.phone,
-                  aadhaar_no: matchedLocal.aadhaar_no,
-                  password: matchedLocal.password
-                })
-              }).then(r => r.json()).then(syncData => {
-                const userToUse = syncData.user || { id: matchedLocal.id, name: matchedLocal.name, email: matchedLocal.email, phone: matchedLocal.phone, aadhaar_no: matchedLocal.aadhaar_no };
-                const tokenToUse = syncData.token || matchedLocal.token || ('token_' + Date.now());
-                loginUser(userToUse, tokenToUse);
-              }).catch(() => {
-                loginUser({ id: matchedLocal.id, name: matchedLocal.name, email: matchedLocal.email, phone: matchedLocal.phone, aadhaar_no: matchedLocal.aadhaar_no }, matchedLocal.token || ('token_' + Date.now()));
-              });
-
-              addToast(lang === 'ta' ? 'வெற்றிகரமாக உள்நுழைந்தீர்கள்!' : 'Logged in successfully!', 'success');
-              navigate('/dashboard');
-              return;
-            }
-          } catch (localErr) {
-            console.warn('Fallback login error:', localErr);
-          }
-        }
-
         addToast(data.error || (lang === 'ta' ? 'அனுமதி தோல்வி' : 'Authentication failed'), 'error');
       }
     } catch (err) {
@@ -381,27 +314,6 @@ export default function Login() {
                 </button>
               </div>
             </div>
-
-            {/* DEMO CITIZEN CREDENTIALS QUICK FILL BAR */}
-            {!isRegister && (
-              <div className="bg-[#F1F6FF] border border-[#155EEF]/15 rounded-xl p-2.5 flex items-center justify-between text-xs">
-                <div className="flex items-center space-x-2 text-[#64748B]">
-                  <Info className="w-3.5 h-3.5 text-[#155EEF] shrink-0" />
-                  <div>
-                    <span className="font-bold text-[#061638] block text-[10px]">{lang === 'ta' ? 'டெமோ பயனர்:' : 'Demo Citizen:'}</span>
-                    <span className="font-mono text-[10px] text-[#64748B]">user@eseva.gov.in</span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleAutoFillDemo}
-                  className="px-2.5 py-1 bg-white hover:bg-[#155EEF] text-[#155EEF] hover:text-white border border-[#155EEF]/25 rounded-lg font-bold text-[10px] transition-colors cursor-pointer shrink-0"
-                >
-                  {lang === 'ta' ? 'விவரங்களை நிரப்பு' : 'Fill Demo Details'}
-                </button>
-              </div>
-            )}
 
             {/* TERMS AND CONDITIONS CHECKBOX FOR REGISTRATION */}
             {isRegister && (

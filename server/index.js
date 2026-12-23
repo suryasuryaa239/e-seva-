@@ -240,19 +240,8 @@ const authenticateToken = (req, res, next) => {
   const token = authHeader && authHeader.split(' ')[1];
   if (!token) return res.status(401).json({ error: 'Access token required' });
 
-  if (token.startsWith('token_')) {
-    const fallbackUser = db.first('users') || { id: 1, name: 'Citizen User', email: 'citizen@eseva.gov.in', isAdmin: false };
-    req.user = { id: fallbackUser.id, name: fallbackUser.name, email: fallbackUser.email, isAdmin: false };
-    return next();
-  }
-
   jwt.verify(token, JWT_SECRET, (err, user) => {
     if (err) {
-      const decoded = jwt.decode(token);
-      if (decoded && (decoded.id || decoded.email)) {
-        req.user = decoded;
-        return next();
-      }
       return res.status(403).json({ error: 'Invalid or expired token' });
     }
     req.user = user;
@@ -269,18 +258,8 @@ const optionalAuthenticateToken = (req, res, next) => {
     req.user = null;
     return next();
   }
-  if (token.startsWith('token_')) {
-    const fallbackUser = db.first('users') || { id: 1, name: 'Citizen User', email: 'citizen@eseva.gov.in', isAdmin: false };
-    req.user = { id: fallbackUser.id, name: fallbackUser.name, email: fallbackUser.email, isAdmin: false };
-    return next();
-  }
   jwt.verify(token, JWT_SECRET, (err, user) => {
-    if (!err) {
-      req.user = user;
-    } else {
-      const decoded = jwt.decode(token);
-      if (decoded && (decoded.id || decoded.email)) req.user = decoded;
-    }
+    req.user = err ? null : user;
     next();
   });
 };
@@ -292,12 +271,6 @@ const authenticateAdmin = (req, res, next) => {
 
   jwt.verify(token, JWT_SECRET, (err, decoded) => {
     if (err) {
-      const fallback = jwt.decode(token);
-      if (fallback && fallback.isAdmin) {
-        req.admin = fallback;
-        req.user = fallback;
-        return next();
-      }
       return res.status(403).json({ error: 'Admin access denied or expired' });
     }
     if (!decoded.isAdmin) {
@@ -661,13 +634,6 @@ app.post('/api/auth/login', authRateLimiter, async (req, res) => {
           validPass = await bcrypt.compare(password, passHash) || await bcrypt.compare(trimmedPass, passHash);
         } catch (e) {
           validPass = false;
-        }
-      }
-      if (!validPass && (trimmedPass === 'Password123' || password === 'Password123')) {
-        const cEmail = (candidate.email || '').toLowerCase();
-        const cPhone = (candidate.phone || '').replace(/\D/g, '');
-        if (cEmail === 'user@eseva.gov.in' || cPhone === '9876543210' || candidate.id === 1) {
-          validPass = true;
         }
       }
       if (validPass) {
