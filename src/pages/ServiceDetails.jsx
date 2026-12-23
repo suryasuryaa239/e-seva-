@@ -283,7 +283,7 @@ export default function ServiceDetails() {
             {/* ABOUT THIS SERVICE */}
             <div className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm space-y-4">
               <h2 className="font-heading font-extrabold text-xl text-slate-900 flex items-center gap-2 border-b pb-4 border-slate-100">
-                <Info className="w-5 h-5 text-orange-500" />
+                <Info className="w-5 h-5 text-[#155EEF]" />
                 <span>{t.aboutThisService || (lang === 'ta' ? 'இந்த சேவையைப் பற்றி' : 'About this service')}</span>
               </h2>
               <div className="space-y-3 text-sm text-slate-700 leading-relaxed font-normal">
