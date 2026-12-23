@@ -186,7 +186,7 @@ export default function ClearDatabaseModal({
         <div className="bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 space-y-3">
           <div className="flex items-center justify-between text-xs">
             <span className="font-extrabold text-slate-300 flex items-center space-x-1.5">
-              <Database className="w-4 h-4 text-orange-400" />
+              <Database className="w-4 h-4 text-[#08C7E8]" />
               <span>Current Database Records Status</span>
             </span>
             <button
@@ -195,7 +195,7 @@ export default function ClearDatabaseModal({
               disabled={statsLoading}
               className="text-slate-400 hover:text-white flex items-center space-x-1 text-[11px] font-mono cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${statsLoading ? 'animate-spin text-orange-400' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${statsLoading ? 'animate-spin text-[#08C7E8]' : ''}`} />
               <span>Refresh</span>
             </button>
           </div>
@@ -203,7 +203,7 @@ export default function ClearDatabaseModal({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
             <div className="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/60">
               <p className="text-[10px] font-bold text-slate-400 uppercase">Applications</p>
-              <p className="text-base font-black text-orange-400 font-mono mt-0.5">
+              <p className="text-base font-black text-[#08C7E8] font-mono mt-0.5">
                 {stats ? stats.applications : '...'}
               </p>
             </div>

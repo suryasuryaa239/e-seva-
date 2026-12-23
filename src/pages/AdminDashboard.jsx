@@ -2239,7 +2239,7 @@ export default function AdminDashboard() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                     <div>
                       <div className="flex items-center gap-2">
-                        <Palette className="w-5 h-5 text-orange-500" />
+                        <Palette className="w-5 h-5 text-[#155EEF]" />
                         <h4 className="font-extrabold text-base sm:text-lg text-slate-900">
                           Service Form Theme & Colors (படிவ நிறங்கள் & வடிவமைப்பு)
                         </h4>
@@ -2277,10 +2277,10 @@ export default function AdminDashboard() {
                     <div className="lg:col-span-7 space-y-6">
                       
                       {/* 1. Dynamic Fields Container Background Color */}
-                      <div className="p-5 rounded-2xl border border-orange-200 bg-orange-50/30 space-y-3">
+                      <div className="p-5 rounded-2xl border border-blue-200 bg-blue-50/30 space-y-3">
                         <div className="flex items-center justify-between">
                           <label className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-2">
-                            <span className="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#155EEF] inline-block"></span>
                             <span>Service Fields Container Background (சேவை விவரங்கள் பெட்டி பின்னணி)</span>
                           </label>
                           <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">
@@ -2311,7 +2311,7 @@ export default function AdminDashboard() {
                                 type="button"
                                 onClick={() => setSiteSettingsForm(prev => ({ ...prev, service_form_bg: pill.color }))}
                                 className={`px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer border ${
-                                  isSelected ? 'ring-2 ring-orange-500 shadow-xs font-extrabold border-orange-500' : 'border-slate-200 hover:border-slate-300'
+                                  isSelected ? 'ring-2 ring-[#155EEF] shadow-xs font-extrabold border-[#155EEF]' : 'border-slate-200 hover:border-slate-300'
                                 }`}
                                 style={{ backgroundColor: pill.color === '#ffffff' ? '#f8fafc' : '#ffffff' }}
                               >
@@ -2379,7 +2379,7 @@ export default function AdminDashboard() {
                               onClick={() => setSiteSettingsForm(prev => ({ ...prev, service_card_bg: pill.color }))}
                               className={`px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer border ${
                                 siteSettingsForm.service_card_bg?.toLowerCase() === pill.color.toLowerCase()
-                                  ? 'ring-2 ring-orange-500 border-orange-500'
+                                  ? 'ring-2 ring-[#155EEF] border-[#155EEF]'
                                   : 'border-slate-200 hover:border-slate-300'
                               } bg-white`}
                             >
@@ -2447,7 +2447,7 @@ export default function AdminDashboard() {
                               onClick={() => setSiteSettingsForm(prev => ({ ...prev, service_form_border: pill.color }))}
                               className={`px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer border ${
                                 siteSettingsForm.service_form_border?.toLowerCase() === pill.color.toLowerCase()
-                                  ? 'ring-2 ring-orange-500 border-orange-500'
+                                  ? 'ring-2 ring-[#155EEF] border-[#155EEF]'
                                   : 'border-slate-200 hover:border-slate-300'
                               } bg-white`}
                             >
@@ -2515,7 +2515,7 @@ export default function AdminDashboard() {
                               onClick={() => setSiteSettingsForm(prev => ({ ...prev, service_form_title_color: pill.color }))}
                               className={`px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer border ${
                                 siteSettingsForm.service_form_title_color?.toLowerCase() === pill.color.toLowerCase()
-                                  ? 'ring-2 ring-orange-500 border-orange-500'
+                                  ? 'ring-2 ring-[#155EEF] border-[#155EEF]'
                                   : 'border-slate-200 hover:border-slate-300'
                               } bg-white`}
                             >
@@ -2561,7 +2561,7 @@ export default function AdminDashboard() {
                           disabled={savingSiteSettings}
                           className="px-6 py-3 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center space-x-2 cursor-pointer disabled:opacity-50"
                         >
-                          <Save className="w-4 h-4 text-orange-400" />
+                          <Save className="w-4 h-4 text-[#08C7E8]" />
                           <span>{savingSiteSettings ? 'Saving Theme...' : 'Save Theme & Colors (அமைப்புகளைச் சேமிக்கவும்)'}</span>
                         </button>
                       </div>
@@ -2572,7 +2572,7 @@ export default function AdminDashboard() {
                     <div className="lg:col-span-5 sticky top-8 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-extrabold uppercase text-slate-500 tracking-wider flex items-center gap-1.5">
-                          <Eye className="w-3.5 h-3.5 text-orange-500" />
+                          <Eye className="w-3.5 h-3.5 text-[#155EEF]" />
                           <span>Live Portal Preview (நேரலை மாதிரிக் காட்சி)</span>
                         </span>
                         <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
@@ -2587,7 +2587,7 @@ export default function AdminDashboard() {
                       >
                         <div className="border-b pb-3 border-slate-100 flex items-center justify-between">
                           <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-                            <UserCheck className="w-4 h-4 text-orange-500" />
+                            <UserCheck className="w-4 h-4 text-[#155EEF]" />
                             <span>விண்ணப்பதாரர் தகவல் (Sample Card)</span>
                           </span>
                           <span className="text-[10px] font-bold text-slate-400">* கட்டாய புலங்கள்</span>
@@ -3005,7 +3005,7 @@ export default function AdminDashboard() {
                     }}
                     className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
                   >
-                    <RefreshCw className="w-3.5 h-3.5 text-orange-500" />
+                    <RefreshCw className="w-3.5 h-3.5 text-[#155EEF]" />
                     <span>Reset Search</span>
                   </button>
                 </div>
@@ -3033,12 +3033,12 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="flex items-center space-x-2 w-full sm:w-auto">
-                  <Filter className="w-4 h-4 text-orange-500 shrink-0" />
+                  <Filter className="w-4 h-4 text-[#155EEF] shrink-0" />
                   <label className="text-xs font-black text-slate-700 uppercase tracking-wider whitespace-nowrap">Status:</label>
                   <select
                     value={docStatusFilter}
                     onChange={(e) => setDocStatusFilter(e.target.value)}
-                    className="bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold rounded-xl p-2.5 focus:ring-2 focus:ring-[#0b192c] focus:outline-none flex-1 sm:flex-none cursor-pointer"
+                    className="bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold rounded-xl p-2.5 focus:ring-2 focus:ring-[#061638] focus:outline-none flex-1 sm:flex-none cursor-pointer"
                   >
                     <option value="All">All Verification Statuses</option>
                     <option value="Verified">✓ Verified Only</option>
@@ -3087,7 +3087,7 @@ export default function AdminDashboard() {
                                 <div className="space-y-0.5">
                                   <span className="font-black text-slate-900 block text-xs">{doc.user_name}</span>
                                   <div className="flex items-center gap-2 text-[11px] text-slate-500">
-                                    <span className="font-mono text-orange-600 font-bold">{doc.user_phone}</span>
+                                    <span className="font-mono text-[#155EEF] font-bold">{doc.user_phone}</span>
                                     <span>•</span>
                                     <span className="truncate max-w-[140px]">{doc.user_email}</span>
                                   </div>
@@ -3170,7 +3170,7 @@ export default function AdminDashboard() {
                                     className="p-2 bg-slate-100 hover:bg-[#155EEF] text-slate-700 hover:text-white rounded-xl border border-slate-200 transition-colors inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer"
                                     title="View Uploaded File Preview"
                                   >
-                                    <Eye className="w-3.5 h-3.5 text-orange-500" />
+                                    <Eye className="w-3.5 h-3.5 text-[#155EEF]" />
                                     <span>View</span>
                                   </button>
 
@@ -3180,7 +3180,7 @@ export default function AdminDashboard() {
                                       setSelectedDocForNotes(doc);
                                       setDocNotesInput(doc.admin_notes || '');
                                     }}
-                                    className="p-2 bg-orange-50 hover:bg-orange-500 text-orange-700 hover:text-white rounded-xl border border-orange-200 transition-colors inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer"
+                                    className="p-2 bg-blue-50 hover:bg-[#155EEF] text-[#071D49] hover:text-white rounded-xl border border-blue-200 transition-colors inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer"
                                     title="Add / Edit Archival Verification Notes"
                                   >
                                     <FileText className="w-3.5 h-3.5" />
@@ -3236,7 +3236,7 @@ export default function AdminDashboard() {
               {/* Banners Grid */}
               {banners.length === 0 ? (
                 <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-sm space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 border border-orange-200 flex items-center justify-center mx-auto">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center mx-auto">
                     <Sliders className="w-6 h-6" />
                   </div>
                   <h4 className="font-extrabold text-slate-800 text-sm">No Hero Banners Found</h4>
@@ -3245,7 +3245,7 @@ export default function AdminDashboard() {
                   </p>
                   <button
                     onClick={openAddBannerModal}
-                    className="px-4 py-2 bg-orange-500 text-white text-xs font-bold rounded-xl hover:bg-orange-600 transition-colors"
+                    className="px-4 py-2 bg-[#155EEF] text-white text-xs font-bold rounded-xl hover:bg-[#155EEF] transition-colors"
                   >
                     + Create Banner
                   </button>
@@ -3299,7 +3299,7 @@ export default function AdminDashboard() {
 
                             {/* Display Timer & Focus Badge */}
                             <div className="absolute top-3 right-3 flex flex-col items-end gap-1 z-20">
-                              <span className="text-[10px] font-mono font-bold bg-slate-950/80 text-orange-400 border border-orange-500/30 px-2 py-0.5 rounded-full backdrop-blur-sm flex items-center gap-1">
+                              <span className="text-[10px] font-mono font-bold bg-slate-950/80 text-[#08C7E8] border border-[#155EEF]/30 px-2 py-0.5 rounded-full backdrop-blur-sm flex items-center gap-1">
                                 <Clock className="w-3 h-3" />
                                 <span>{b.duration_seconds || 5}s</span>
                               </span>
@@ -3342,7 +3342,7 @@ export default function AdminDashboard() {
 
                         <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
                           <div className="text-[11px] font-mono text-slate-500 truncate max-w-[140px]" title={b.link_url}>
-                            Link: <span className="text-orange-600 font-semibold">{b.link_url || '/services'}</span>
+                            Link: <span className="text-[#155EEF] font-semibold">{b.link_url || '/services'}</span>
                           </div>
 
                           <div className="flex items-center space-x-1.5 shrink-0">
@@ -3362,7 +3362,7 @@ export default function AdminDashboard() {
                             {/* Edit */}
                             <button
                               onClick={() => openEditBannerModal(b)}
-                              className="px-2.5 py-1.5 bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-700 font-bold text-[11px] rounded-xl border border-slate-200 hover:border-orange-300 transition-colors cursor-pointer flex items-center gap-1"
+                              className="px-2.5 py-1.5 bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#071D49] font-bold text-[11px] rounded-xl border border-slate-200 hover:border-blue-300 transition-colors cursor-pointer flex items-center gap-1"
                               title="Edit Banner"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
@@ -3417,7 +3417,7 @@ export default function AdminDashboard() {
                     className="p-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-2xl transition-all cursor-pointer"
                     title="Refresh Announcements"
                   >
-                    <RefreshCw className={`w-4 h-4 ${loadingPopups ? 'animate-spin text-orange-600' : ''}`} />
+                    <RefreshCw className={`w-4 h-4 ${loadingPopups ? 'animate-spin text-[#155EEF]' : ''}`} />
                   </button>
 
                   <button
@@ -3438,7 +3438,7 @@ export default function AdminDashboard() {
                     <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Notices</p>
                     <h4 className="text-2xl font-black text-slate-900 mt-0.5">{popups.length}</h4>
                   </div>
-                  <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-[#155EEF] flex items-center justify-center">
                     <Megaphone className="w-5 h-5" />
                   </div>
                 </div>
@@ -3471,7 +3471,7 @@ export default function AdminDashboard() {
               {/* Popups Grid */}
               {popups.length === 0 ? (
                 <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-sm space-y-3">
-                  <div className="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 border border-orange-200 flex items-center justify-center mx-auto shadow-inner">
+                  <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center mx-auto shadow-inner">
                     <Megaphone className="w-7 h-7" />
                   </div>
                   <h4 className="font-extrabold text-slate-900 text-base">No Announcement Popups Created Yet</h4>
@@ -3480,7 +3480,7 @@ export default function AdminDashboard() {
                   </p>
                   <button
                     onClick={openAddPopupModal}
-                    className="px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-black rounded-xl shadow-md transition-all cursor-pointer"
+                    className="px-5 py-2.5 bg-[#155EEF] hover:bg-[#155EEF] text-white text-xs font-black rounded-xl shadow-md transition-all cursor-pointer"
                   >
                     + Create First Announcement
                   </button>
@@ -3491,7 +3491,7 @@ export default function AdminDashboard() {
                     <div
                       key={p.id}
                       className={`bg-white rounded-3xl border ${
-                        p.status === 'Active' ? 'border-orange-200/80 shadow-md ring-1 ring-orange-500/10' : 'border-slate-200/80 opacity-75'
+                        p.status === 'Active' ? 'border-blue-200/80 shadow-md ring-1 ring-[#155EEF]/10' : 'border-slate-200/80 opacity-75'
                       } overflow-hidden flex flex-col justify-between group hover:shadow-lg transition-all`}
                     >
                       <div>
@@ -3507,8 +3507,8 @@ export default function AdminDashboard() {
                               }}
                             />
                           ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-[#0b192c] via-slate-800 to-orange-950 flex items-center justify-center p-6 text-center">
-                              <Sparkles className="w-10 h-10 text-orange-400 opacity-60" />
+                            <div className="w-full h-full bg-gradient-to-br from-[#061638] via-slate-800 to-orange-950 flex items-center justify-center p-6 text-center">
+                              <Sparkles className="w-10 h-10 text-[#08C7E8] opacity-60" />
                             </div>
                           )}
                           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
@@ -3529,7 +3529,7 @@ export default function AdminDashboard() {
 
                           {/* Custom Badge Tag */}
                           <div className="absolute top-3 right-3">
-                            <span className="text-[10px] font-bold bg-orange-600/90 text-white border border-orange-400/40 px-2.5 py-1 rounded-full backdrop-blur-sm">
+                            <span className="text-[10px] font-bold bg-[#155EEF]/90 text-white border border-[#155EEF]/40 px-2.5 py-1 rounded-full backdrop-blur-sm">
                               {p.badge_text || 'NEW UPDATE'}
                             </span>
                           </div>
@@ -3552,7 +3552,7 @@ export default function AdminDashboard() {
                           <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
                             <div className="flex items-center justify-between text-[11px]">
                               <span className="font-bold text-slate-500">CTA Button:</span>
-                              <span className="font-black text-orange-600 bg-white px-2 py-0.5 rounded border border-orange-200">
+                              <span className="font-black text-[#155EEF] bg-white px-2 py-0.5 rounded border border-blue-200">
                                 {p.button_text || 'Check Now'}
                               </span>
                             </div>
@@ -3586,10 +3586,10 @@ export default function AdminDashboard() {
                           <button
                             type="button"
                             onClick={() => setPreviewPopup(p)}
-                            className="px-2.5 py-1.5 bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 font-bold text-[11px] rounded-xl border border-slate-200 hover:border-orange-300 transition-colors cursor-pointer flex items-center gap-1"
+                            className="px-2.5 py-1.5 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#155EEF] font-bold text-[11px] rounded-xl border border-slate-200 hover:border-blue-300 transition-colors cursor-pointer flex items-center gap-1"
                             title="Preview Citizen View"
                           >
-                            <Eye className="w-3.5 h-3.5 text-orange-500" />
+                            <Eye className="w-3.5 h-3.5 text-[#155EEF]" />
                             <span>Preview</span>
                           </button>
 
@@ -3737,7 +3737,7 @@ export default function AdminDashboard() {
                         <tr>
                           <td colSpan={6} className="py-12 px-4 text-center">
                             <div className="flex flex-col items-center justify-center space-y-3">
-                              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 border border-orange-200 flex items-center justify-center">
+                              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center">
                                 <Users className="w-6 h-6" />
                               </div>
                               <div>
@@ -3753,7 +3753,7 @@ export default function AdminDashboard() {
                                   onClick={() => setUserSearchQuery('')}
                                   className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors inline-flex items-center space-x-1"
                                 >
-                                  <RotateCcw className="w-3.5 h-3.5 text-orange-500" />
+                                  <RotateCcw className="w-3.5 h-3.5 text-[#155EEF]" />
                                   <span>Reset Search</span>
                                 </button>
                               )}
@@ -3801,7 +3801,7 @@ export default function AdminDashboard() {
                                   onClick={() => setSelectedUser(user)}
                                   className="bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold px-3 py-1.5 rounded-xl text-xs transition-colors shadow flex items-center space-x-1"
                                 >
-                                  <Eye className="w-3.5 h-3.5 text-orange-400" />
+                                  <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                                   <span>Inspect</span>
                                 </button>
                                 <button
@@ -3825,7 +3825,7 @@ export default function AdminDashboard() {
               <div className="space-y-3 md:hidden">
                 {filteredCustomers.length === 0 ? (
                   <div className="bg-white rounded-2xl p-8 text-center border border-slate-200 shadow-sm space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-500 border border-orange-200 flex items-center justify-center mx-auto">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center mx-auto">
                       <Users className="w-5 h-5" />
                     </div>
                     <h4 className="font-extrabold text-slate-800 text-sm">No Citizen Users Found</h4>
@@ -3865,7 +3865,7 @@ export default function AdminDashboard() {
                         onClick={() => setSelectedUser(user)}
                         className="w-full py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
                       >
-                        <Eye className="w-3.5 h-3.5 text-orange-400" />
+                        <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                         <span>Inspect Citizen Details</span>
                       </button>
                     </div>
@@ -4052,7 +4052,7 @@ export default function AdminDashboard() {
                           <span>{emoji}</span>
                           <span>{cat}</span>
                           <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
-                            isSelected ? 'bg-orange-500 text-white' : 'bg-slate-200/80 text-slate-700'
+                            isSelected ? 'bg-[#155EEF] text-white' : 'bg-slate-200/80 text-slate-700'
                           }`}>
                             {count}
                           </span>
@@ -4078,15 +4078,15 @@ export default function AdminDashboard() {
               </div>
 
               {/* Drag & Drop Reordering Instructions & Live Sync Indicator */}
-              <div className="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-transparent p-3.5 rounded-2xl border border-orange-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="bg-gradient-to-r from-[#155EEF]/10 via-[#08C7E8]/10 to-transparent p-3.5 rounded-2xl border border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="w-8 h-8 rounded-xl bg-[#155EEF] text-white flex items-center justify-center shrink-0 shadow-sm">
                     <GripVertical className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="text-xs font-black text-slate-900 flex items-center space-x-1.5">
                       <span>Category Priority & Position Ordering</span>
-                      <span className="text-[10px] bg-orange-600 text-white px-2 py-0.5 rounded-full uppercase tracking-wider font-extrabold">Live User Sync</span>
+                      <span className="text-[10px] bg-[#155EEF] text-white px-2 py-0.5 rounded-full uppercase tracking-wider font-extrabold">Live User Sync</span>
                     </div>
                     <p className="text-[11px] text-slate-600 mt-0.5">
                       Services are strictly grouped under their department category. Drag with <strong>⠿</strong> or click <strong># Position</strong> to reorder <strong>inside that category</strong>.
@@ -4094,7 +4094,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
                 {isReorderingServices && (
-                  <div className="flex items-center space-x-2 text-xs font-bold text-orange-700 bg-orange-100 px-3 py-1.5 rounded-xl animate-pulse">
+                  <div className="flex items-center space-x-2 text-xs font-bold text-[#071D49] bg-blue-100 px-3 py-1.5 rounded-xl animate-pulse">
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                     <span>Saving category order...</span>
                   </div>
@@ -4142,7 +4142,7 @@ export default function AdminDashboard() {
                           <div>
                             <h3 className="font-extrabold text-sm text-slate-900 flex items-center space-x-2">
                               <span>{catName}</span>
-                              <span className="text-[11px] font-black bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full border border-orange-200">
+                              <span className="text-[11px] font-black bg-blue-100 text-[#071D49] px-2.5 py-0.5 rounded-full border border-blue-200">
                                 {catServices.length} {catServices.length === 1 ? 'Service' : 'Services'}
                               </span>
                             </h3>
@@ -4156,7 +4156,7 @@ export default function AdminDashboard() {
                           <button
                             type="button"
                             onClick={() => setSelectedServiceCategory(catName)}
-                            className="text-xs font-extrabold text-slate-700 hover:text-orange-600 bg-white hover:bg-orange-50 px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs transition-all flex items-center space-x-1 cursor-pointer"
+                            className="text-xs font-extrabold text-slate-700 hover:text-[#155EEF] bg-white hover:bg-blue-50 px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs transition-all flex items-center space-x-1 cursor-pointer"
                           >
                             <span>Focus {catName}</span>
                             <ChevronRight className="w-3.5 h-3.5" />
@@ -4165,7 +4165,7 @@ export default function AdminDashboard() {
                           <button
                             type="button"
                             onClick={() => setSelectedServiceCategory('All')}
-                            className="text-xs font-extrabold text-slate-700 hover:text-orange-600 bg-white hover:bg-orange-50 px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs transition-all flex items-center space-x-1 cursor-pointer"
+                            className="text-xs font-extrabold text-slate-700 hover:text-[#155EEF] bg-white hover:bg-blue-50 px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs transition-all flex items-center space-x-1 cursor-pointer"
                           >
                             <span>Show All Categories</span>
                           </button>
@@ -4197,16 +4197,16 @@ export default function AdminDashboard() {
                                 onDragEnd={handleDragEnd}
                                 className={`transition-all select-none ${
                                   draggedServiceInfo && draggedServiceInfo.service?.id === srv.id
-                                    ? 'opacity-30 bg-orange-100/50 border-2 border-dashed border-orange-400'
+                                    ? 'opacity-30 bg-blue-100/50 border-2 border-dashed border-[#155EEF]'
                                     : dragOverServiceInfo && dragOverServiceInfo.catName === catName && dragOverServiceInfo.index === index && (!draggedServiceInfo || draggedServiceInfo.service?.id !== srv.id)
-                                    ? 'border-t-4 border-t-orange-600 bg-orange-50/80 shadow-md'
+                                    ? 'border-t-4 border-t-[#155EEF] bg-blue-50/80 shadow-md'
                                     : 'hover:bg-slate-50/80'
                                 }`}
                               >
                                 <td className="py-3.5 px-3 whitespace-nowrap">
                                   <div className="flex items-center space-x-1.5">
                                     <div
-                                      className="p-1.5 text-slate-400 hover:text-orange-600 hover:bg-orange-50 rounded-lg cursor-grab active:cursor-grabbing transition-colors"
+                                      className="p-1.5 text-slate-400 hover:text-[#155EEF] hover:bg-blue-50 rounded-lg cursor-grab active:cursor-grabbing transition-colors"
                                       title={`Drag to reposition within ${catName}`}
                                     >
                                       <GripVertical className="w-4 h-4" />
@@ -4221,7 +4221,7 @@ export default function AdminDashboard() {
                                           : index === 1
                                           ? 'bg-slate-800 text-white border-slate-900'
                                           : index === 2
-                                          ? 'bg-orange-100 text-orange-900 border-orange-300'
+                                          ? 'bg-blue-100 text-[#061638] border-blue-300'
                                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200'
                                       }`}
                                       title={`Click to set exact rank in ${catName}`}
@@ -4235,7 +4235,7 @@ export default function AdminDashboard() {
                                         type="button"
                                         disabled={index === 0 || isReorderingServices}
                                         onClick={() => handleMoveService(srv, 'up', catServices)}
-                                        className="p-1 text-slate-400 hover:text-orange-600 disabled:opacity-20 hover:bg-orange-50 rounded transition-colors"
+                                        className="p-1 text-slate-400 hover:text-[#155EEF] disabled:opacity-20 hover:bg-blue-50 rounded transition-colors"
                                         title="Move up (higher priority)"
                                       >
                                         <MoveUp className="w-3 h-3" />
@@ -4244,7 +4244,7 @@ export default function AdminDashboard() {
                                         type="button"
                                         disabled={index === catServices.length - 1 || isReorderingServices}
                                         onClick={() => handleMoveService(srv, 'down', catServices)}
-                                        className="p-1 text-slate-400 hover:text-orange-600 disabled:opacity-20 hover:bg-orange-50 rounded transition-colors"
+                                        className="p-1 text-slate-400 hover:text-[#155EEF] disabled:opacity-20 hover:bg-blue-50 rounded transition-colors"
                                         title="Move down (lower priority)"
                                       >
                                         <MoveDown className="w-3 h-3" />
@@ -4256,7 +4256,7 @@ export default function AdminDashboard() {
                                 {/* Service Details */}
                                 <td className="py-3.5 px-4">
                                   <div className="flex items-center space-x-3">
-                                    <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-600 font-black flex items-center justify-center text-sm shadow-sm overflow-hidden shrink-0 border border-slate-200">
+                                    <div className="w-10 h-10 rounded-xl bg-[#155EEF]/10 text-[#155EEF] font-black flex items-center justify-center text-sm shadow-sm overflow-hidden shrink-0 border border-slate-200">
                                       {srv.image_url ? (
                                         <img 
                                           src={srv.image_url} 
@@ -4273,7 +4273,7 @@ export default function AdminDashboard() {
                                       <div className="flex items-center gap-2 flex-wrap">
                                         <span className="font-extrabold text-slate-900 text-sm">{srv.name}</span>
                                         {srv.name_ta && (
-                                          <span className="text-[11px] font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">
+                                          <span className="text-[11px] font-bold text-[#071D49] bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
                                             தமிழ்: {srv.name_ta}
                                           </span>
                                         )}
@@ -4334,7 +4334,7 @@ export default function AdminDashboard() {
                                       className="bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold px-2.5 py-1.5 rounded-xl text-xs transition-colors shadow flex items-center space-x-1 cursor-pointer"
                                       title="Inspect Configuration"
                                     >
-                                      <Eye className="w-3.5 h-3.5 text-orange-400" />
+                                      <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                                       <span className="hidden lg:inline">Inspect</span>
                                     </button>
                                     <button
@@ -4379,7 +4379,7 @@ export default function AdminDashboard() {
                         <div className="flex items-center space-x-2">
                           <span className="text-lg">{catEmoji}</span>
                           <h3 className="font-extrabold text-sm text-slate-900">{catName}</h3>
-                          <span className="text-[10px] font-black bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full border border-orange-200">
+                          <span className="text-[10px] font-black bg-blue-100 text-[#071D49] px-2 py-0.5 rounded-full border border-blue-200">
                             {catServices.length}
                           </span>
                         </div>
@@ -4387,7 +4387,7 @@ export default function AdminDashboard() {
                           <button
                             type="button"
                             onClick={() => setSelectedServiceCategory(catName)}
-                            className="text-[11px] font-extrabold text-orange-600"
+                            className="text-[11px] font-extrabold text-[#155EEF]"
                           >
                             Focus
                           </button>
@@ -4415,9 +4415,9 @@ export default function AdminDashboard() {
                             onDragEnd={handleDragEnd}
                             className={`bg-white border p-4 rounded-2xl shadow-sm space-y-3 transition-all select-none ${
                               draggedServiceInfo && draggedServiceInfo.service?.id === srv.id
-                                ? 'opacity-30 border-dashed border-orange-400 bg-orange-50/50'
+                                ? 'opacity-30 border-dashed border-[#155EEF] bg-blue-50/50'
                                 : dragOverServiceInfo && dragOverServiceInfo.catName === catName && dragOverServiceInfo.index === index && (!draggedServiceInfo || draggedServiceInfo.service?.id !== srv.id)
-                                ? 'border-t-4 border-t-orange-600 bg-orange-50/80 shadow-md'
+                                ? 'border-t-4 border-t-[#155EEF] bg-blue-50/80 shadow-md'
                                 : 'border-slate-200'
                             }`}
                           >
@@ -4449,7 +4449,7 @@ export default function AdminDashboard() {
                                       type="button"
                                       disabled={index === 0 || isReorderingServices}
                                       onClick={() => handleMoveService(srv, 'up', catServices)}
-                                      className="p-1 rounded bg-slate-100 text-slate-600 hover:text-orange-600 disabled:opacity-20 transition-colors"
+                                      className="p-1 rounded bg-slate-100 text-slate-600 hover:text-[#155EEF] disabled:opacity-20 transition-colors"
                                       title="Move Up"
                                     >
                                       <MoveUp className="w-3 h-3" />
@@ -4458,7 +4458,7 @@ export default function AdminDashboard() {
                                       type="button"
                                       disabled={index === catServices.length - 1 || isReorderingServices}
                                       onClick={() => handleMoveService(srv, 'down', catServices)}
-                                      className="p-1 rounded bg-slate-100 text-slate-600 hover:text-orange-600 disabled:opacity-20 transition-colors"
+                                      className="p-1 rounded bg-slate-100 text-slate-600 hover:text-[#155EEF] disabled:opacity-20 transition-colors"
                                       title="Move Down"
                                     >
                                       <MoveDown className="w-3 h-3" />
@@ -4468,7 +4468,7 @@ export default function AdminDashboard() {
                                 <div className="flex items-center gap-2 flex-wrap">
                                   <h4 className="font-extrabold text-sm text-slate-900">{srv.name}</h4>
                                   {srv.name_ta && (
-                                    <span className="text-[10px] font-bold text-orange-700 bg-orange-50 px-1.5 py-0.5 rounded border border-orange-200">
+                                    <span className="text-[10px] font-bold text-[#071D49] bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">
                                       தமிழ்: {srv.name_ta}
                                     </span>
                                   )}
@@ -4504,7 +4504,7 @@ export default function AdminDashboard() {
                                 onClick={() => setSelectedService(srv)}
                                 className="py-2 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-[11px] rounded-xl transition-colors flex items-center justify-center space-x-1 cursor-pointer"
                               >
-                                <Eye className="w-3.5 h-3.5 text-orange-400" />
+                                <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                                 <span>Inspect</span>
                               </button>
                               <button
@@ -4663,7 +4663,7 @@ export default function AdminDashboard() {
                         <tr>
                           <td colSpan={6} className="py-12 px-4 text-center">
                             <div className="flex flex-col items-center justify-center space-y-3">
-                              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 border border-orange-200 flex items-center justify-center">
+                              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center">
                                 <FileText className="w-6 h-6" />
                               </div>
                               <div>
@@ -4679,7 +4679,7 @@ export default function AdminDashboard() {
                                   onClick={() => { setSearchQuery(''); setStatusFilter('All'); }}
                                   className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors inline-flex items-center space-x-1"
                                 >
-                                  <RotateCcw className="w-3.5 h-3.5 text-orange-500" />
+                                  <RotateCcw className="w-3.5 h-3.5 text-[#155EEF]" />
                                   <span>Reset Filters</span>
                                 </button>
                               )}
@@ -4728,7 +4728,7 @@ export default function AdminDashboard() {
               <div className="space-y-3 md:hidden">
                 {applications.length === 0 ? (
                   <div className="bg-white rounded-2xl p-8 text-center border border-slate-200 shadow-sm space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-500 border border-orange-200 flex items-center justify-center mx-auto">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center mx-auto">
                       <FileText className="w-5 h-5" />
                     </div>
                     <h4 className="font-extrabold text-slate-800 text-sm">No Applications Found</h4>
@@ -4742,7 +4742,7 @@ export default function AdminDashboard() {
                         onClick={() => { setSearchQuery(''); setStatusFilter('All'); }}
                         className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors inline-flex items-center space-x-1"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 text-orange-500" />
+                        <RotateCcw className="w-3.5 h-3.5 text-[#155EEF]" />
                         <span>Reset Filters</span>
                       </button>
                     )}
@@ -4943,7 +4943,7 @@ export default function AdminDashboard() {
                         return (
                           <tr key={pmt.id} className="hover:bg-slate-50/80 transition-colors">
                             <td className="py-4 px-4 font-mono">
-                              <span className="font-extrabold text-orange-600 block">{pmt.transaction_id || `TXN-${pmt.id}`}</span>
+                              <span className="font-extrabold text-[#155EEF] block">{pmt.transaction_id || `TXN-${pmt.id}`}</span>
                               <span className="text-[10px] text-slate-400">
                                 {pmt.created_at ? new Date(pmt.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Logged'}
                               </span>
@@ -4979,7 +4979,7 @@ export default function AdminDashboard() {
                                   onClick={() => setSelectedPayment(pmt)}
                                   className="bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold px-3 py-1.5 rounded-xl text-xs transition-colors shadow flex items-center space-x-1"
                                 >
-                                  <Eye className="w-3.5 h-3.5 text-orange-400" />
+                                  <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                                   <span>Inspect</span>
                                 </button>
 
@@ -5018,7 +5018,7 @@ export default function AdminDashboard() {
                   <div key={pmt.id} className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm space-y-3">
                     <div className="flex justify-between items-start">
                       <div>
-                        <span className="font-mono text-xs font-extrabold text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                        <span className="font-mono text-xs font-extrabold text-[#155EEF] bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                           {pmt.transaction_id || `TXN-${pmt.id}`}
                         </span>
                         <h4 className="font-bold text-sm text-slate-900 mt-1">{pmt.service_name}</h4>
@@ -5038,7 +5038,7 @@ export default function AdminDashboard() {
                       onClick={() => setSelectedPayment(pmt)}
                       className="w-full py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
                     >
-                      <Eye className="w-3.5 h-3.5 text-orange-400" />
+                      <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                       <span>Inspect Payment Breakdown</span>
                     </button>
                   </div>
@@ -5211,7 +5211,7 @@ export default function AdminDashboard() {
                         <tr>
                           <td colSpan={6} className="py-12 px-4 text-center">
                             <div className="flex flex-col items-center justify-center space-y-3">
-                              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 border border-orange-200 flex items-center justify-center">
+                              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center">
                                 <Mail className="w-6 h-6" />
                               </div>
                               <div>
@@ -5227,7 +5227,7 @@ export default function AdminDashboard() {
                                   onClick={() => { setEnquirySearchQuery(''); setEnquiryStatusFilter('All'); }}
                                   className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors inline-flex items-center space-x-1"
                                 >
-                                  <RotateCcw className="w-3.5 h-3.5 text-orange-500" />
+                                  <RotateCcw className="w-3.5 h-3.5 text-[#155EEF]" />
                                   <span>Reset Filters</span>
                                 </button>
                               )}
@@ -5282,7 +5282,7 @@ export default function AdminDashboard() {
                                     }}
                                     className="bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold px-3 py-1.5 rounded-xl text-xs transition-colors shadow flex items-center space-x-1"
                                   >
-                                    <Eye className="w-3.5 h-3.5 text-orange-400" />
+                                    <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                                     <span>Inspect Enquiry</span>
                                   </button>
                                   <button
@@ -5307,7 +5307,7 @@ export default function AdminDashboard() {
               <div className="space-y-3 md:hidden">
                 {filteredEnquiries.length === 0 ? (
                   <div className="bg-white rounded-2xl p-8 text-center border border-slate-200 shadow-sm space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-500 border border-orange-200 flex items-center justify-center mx-auto">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center mx-auto">
                       <Mail className="w-5 h-5" />
                     </div>
                     <h4 className="font-extrabold text-slate-800 text-sm">No Contact Enquiries Found</h4>
@@ -5321,7 +5321,7 @@ export default function AdminDashboard() {
                         onClick={() => { setEnquirySearchQuery(''); setEnquiryStatusFilter('All'); }}
                         className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors inline-flex items-center space-x-1"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 text-orange-500" />
+                        <RotateCcw className="w-3.5 h-3.5 text-[#155EEF]" />
                         <span>Reset Filters</span>
                       </button>
                     )}
@@ -5356,7 +5356,7 @@ export default function AdminDashboard() {
                         }}
                         className="w-full py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
                       >
-                        <Eye className="w-3.5 h-3.5 text-orange-400" />
+                        <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                         <span>Inspect & Reply</span>
                       </button>
                     </div>
@@ -5404,7 +5404,7 @@ export default function AdminDashboard() {
               {/* Career Statistics Header Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center font-black">
+                  <div className="w-10 h-10 rounded-xl bg-[#155EEF]/10 text-[#155EEF] flex items-center justify-center font-black">
                     <Briefcase className="w-5 h-5" />
                   </div>
                   <div>
@@ -5541,7 +5541,7 @@ export default function AdminDashboard() {
                                   href={car.resume_file}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center space-x-1 font-bold text-xs text-orange-600 bg-orange-50 hover:bg-orange-100 px-2.5 py-1 rounded-lg border border-orange-200 transition-colors"
+                                  className="inline-flex items-center space-x-1 font-bold text-xs text-[#155EEF] bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg border border-blue-200 transition-colors"
                                 >
                                   <Paperclip className="w-3 h-3" />
                                   <span>View Resume</span>
@@ -5568,7 +5568,7 @@ export default function AdminDashboard() {
                                 onClick={() => setSelectedCareerApp(car)}
                                 className="bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold px-3 py-1.5 rounded-xl text-xs transition-colors shadow flex items-center space-x-1 ml-auto"
                               >
-                                <Eye className="w-3.5 h-3.5 text-orange-400" />
+                                <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                                 <span>Inspect Profile</span>
                               </button>
                             </td>
@@ -5796,13 +5796,13 @@ export default function AdminDashboard() {
                         const isDoc = n.type && n.type.includes('DOCUMENT');
 
                         return (
-                          <tr key={n.id} className={`hover:bg-slate-50/80 transition-colors ${isUnread ? 'bg-orange-50/20 font-semibold' : ''}`}>
+                          <tr key={n.id} className={`hover:bg-slate-50/80 transition-colors ${isUnread ? 'bg-blue-50/20 font-semibold' : ''}`}>
                             <td className="py-4 px-4">
                               <div className="flex items-center space-x-3">
                                 <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-black flex-shrink-0 ${
                                   isPayment ? 'bg-emerald-500/10 text-emerald-600' :
                                   isDoc ? 'bg-rose-500/10 text-rose-600' :
-                                  'bg-orange-500/10 text-orange-600'
+                                  'bg-[#155EEF]/10 text-[#155EEF]'
                                 }`}>
                                   {isPayment ? <CreditCard className="w-4 h-4" /> :
                                    isDoc ? <ShieldAlert className="w-4 h-4" /> :
@@ -5838,7 +5838,7 @@ export default function AdminDashboard() {
                                 onClick={() => setSelectedNotif(n)}
                                 className="bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold px-3 py-1.5 rounded-xl text-xs transition-colors shadow flex items-center space-x-1 ml-auto"
                               >
-                                <Eye className="w-3.5 h-3.5 text-orange-400" />
+                                <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                                 <span>Inspect Alert</span>
                               </button>
                             </td>
@@ -5857,11 +5857,11 @@ export default function AdminDashboard() {
 
                   return (
                     <div key={n.id} className={`p-4 rounded-2xl border shadow-sm space-y-2.5 ${
-                      isUnread ? 'bg-orange-50/30 border-orange-200' : 'bg-white border-slate-200'
+                      isUnread ? 'bg-blue-50/30 border-blue-200' : 'bg-white border-slate-200'
                     }`}>
                       <div className="flex justify-between items-start">
                         <div className="flex items-center space-x-2">
-                          <Bell className="w-4 h-4 text-orange-600" />
+                          <Bell className="w-4 h-4 text-[#155EEF]" />
                           <h4 className="font-extrabold text-sm text-slate-900">{n.title}</h4>
                         </div>
                         {isUnread && (
@@ -5877,7 +5877,7 @@ export default function AdminDashboard() {
                         <span>{new Date(n.createdAt || n.created_at || Date.now()).toLocaleDateString('en-IN')}</span>
                         <button
                           onClick={() => setSelectedNotif(n)}
-                          className="font-bold text-orange-600 hover:text-orange-700 underline text-xs"
+                          className="font-bold text-[#155EEF] hover:text-[#071D49] underline text-xs"
                         >
                           Inspect Details →
                         </button>
@@ -6011,7 +6011,7 @@ export default function AdminDashboard() {
                   <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-4">
                     <div className="flex items-center justify-between">
                       <h5 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
-                        <ImageIcon className="w-4 h-4 text-orange-500" />
+                        <ImageIcon className="w-4 h-4 text-[#155EEF]" />
                         <span>1. Portal Logo Change (தள லோகோ மாற்றம்)</span>
                       </h5>
                       {siteSettingsForm.site_logo_url && (
@@ -6088,7 +6088,7 @@ export default function AdminDashboard() {
                   {/* 2. FONT NAME & FONT SIZE */}
                   <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-4">
                     <h5 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
-                      <Sliders className="w-4 h-4 text-orange-500" />
+                      <Sliders className="w-4 h-4 text-[#155EEF]" />
                       <span>2. Typography: Font Name & Global Size (எழுத்துரு & அளவு)</span>
                     </h5>
 
@@ -6131,7 +6131,7 @@ export default function AdminDashboard() {
                   {/* 3. CONTACT NUMBER & WHATSAPP NUMBER */}
                   <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-4">
                     <h5 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
-                      <Phone className="w-4 h-4 text-orange-500" />
+                      <Phone className="w-4 h-4 text-[#155EEF]" />
                       <span>3. Contact Phone & WhatsApp Support Number (தொடர்பு & வாட்ஸ்அப் எண்)</span>
                     </h5>
 
@@ -6175,7 +6175,7 @@ export default function AdminDashboard() {
                   <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-5">
                     <div>
                       <h5 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-orange-500" />
+                        <FileText className="w-4 h-4 text-[#155EEF]" />
                         <span>4. Terms & Conditions and Privacy Policy (விதிமுறைகள் & தனியுரிமைக் கொள்கை)</span>
                       </h5>
                       <p className="text-[11px] text-slate-500 mt-1">
@@ -6236,7 +6236,7 @@ export default function AdminDashboard() {
                       disabled={savingSiteSettings}
                       className="px-6 py-3 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center space-x-2 cursor-pointer disabled:opacity-50"
                     >
-                      <Save className="w-4 h-4 text-orange-400" />
+                      <Save className="w-4 h-4 text-[#08C7E8]" />
                       <span>{savingSiteSettings ? 'Saving Settings...' : 'Save All Changes (அனைத்தையும் சேமிக்கவும்)'}</span>
                     </button>
                   </div>
@@ -6332,7 +6332,7 @@ export default function AdminDashboard() {
                       <button
                         type="submit"
                         disabled={savingProfile}
-                        className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
+                        className="px-6 py-2.5 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold text-xs rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
                       >
                         {savingProfile ? (
                           <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -6431,7 +6431,7 @@ export default function AdminDashboard() {
                         {savingPassword ? (
                           <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                         ) : (
-                          <Key className="w-4 h-4 text-orange-400" />
+                          <Key className="w-4 h-4 text-[#08C7E8]" />
                         )}
                         <span>{savingPassword ? 'Updating Password...' : 'Update Security Password'}</span>
                       </button>
@@ -6481,7 +6481,7 @@ export default function AdminDashboard() {
                           type="button"
                           onClick={() => setNotifPrefs({ ...notifPrefs, [item.key]: !notifPrefs[item.key] })}
                           className={`w-11 h-6 rounded-full transition-colors relative flex-shrink-0 ${
-                            notifPrefs[item.key] ? 'bg-orange-600' : 'bg-slate-200'
+                            notifPrefs[item.key] ? 'bg-[#155EEF]' : 'bg-slate-200'
                           }`}
                         >
                           <span
@@ -6497,7 +6497,7 @@ export default function AdminDashboard() {
                   <div className="pt-2">
                     <button
                       onClick={() => addToast('Notification preferences saved successfully!', 'success')}
-                      className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs rounded-xl shadow transition-colors flex items-center space-x-2"
+                      className="px-6 py-2.5 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold text-xs rounded-xl shadow transition-colors flex items-center space-x-2"
                     >
                       <Save className="w-4 h-4" />
                       <span>Save Notification Preferences</span>
@@ -6547,7 +6547,7 @@ export default function AdminDashboard() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                     <div>
                       <div className="flex items-center gap-2">
-                        <Share2 className="w-5 h-5 text-orange-500" />
+                        <Share2 className="w-5 h-5 text-[#155EEF]" />
                         <h4 className="font-extrabold text-base sm:text-lg text-slate-900">
                           Social Media Channels & Footer Information
                         </h4>
@@ -6556,7 +6556,7 @@ export default function AdminDashboard() {
                         Configure the official social media URLs, WhatsApp helpline, and contact information displayed across the website footer.
                       </p>
                     </div>
-                    <span className="text-xs font-bold text-orange-600 bg-orange-50 px-3.5 py-1.5 rounded-xl border border-orange-200 shrink-0 self-start sm:self-center">
+                    <span className="text-xs font-bold text-[#155EEF] bg-blue-50 px-3.5 py-1.5 rounded-xl border border-blue-200 shrink-0 self-start sm:self-center">
                       Public Footer Branding
                     </span>
                   </div>
@@ -6565,7 +6565,7 @@ export default function AdminDashboard() {
                   <div className="p-5 bg-gradient-to-br from-slate-900 via-[#071D49] to-slate-950 rounded-2xl border border-slate-800 text-white space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
-                        <Eye className="w-4 h-4 text-orange-400" />
+                        <Eye className="w-4 h-4 text-[#08C7E8]" />
                         <span className="text-xs font-bold text-slate-200">Live Website Footer Preview</span>
                       </div>
                       <span className="text-[10px] text-slate-400 font-mono">Real-time Appearance</span>
@@ -6641,7 +6641,7 @@ export default function AdminDashboard() {
                     {/* SECTION 1: SOCIAL MEDIA CHANNELS */}
                     <div className="space-y-4">
                       <h5 className="font-extrabold text-sm text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-2">
-                        <Share2 className="w-4 h-4 text-orange-600" />
+                        <Share2 className="w-4 h-4 text-[#155EEF]" />
                         <span>Official Social Media Channel URLs</span>
                       </h5>
 
@@ -6800,7 +6800,7 @@ export default function AdminDashboard() {
                     {/* SECTION 2: FOOTER CONTACT INFORMATION */}
                     <div className="space-y-4 pt-4 border-t border-slate-200">
                       <h5 className="font-extrabold text-sm text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-2">
-                        <Phone className="w-4 h-4 text-orange-600" />
+                        <Phone className="w-4 h-4 text-[#155EEF]" />
                         <span>Public Footer Contact Details</span>
                       </h5>
 
@@ -6860,7 +6860,7 @@ export default function AdminDashboard() {
                       <button
                         type="submit"
                         disabled={savingSiteSettings}
-                        className="px-8 py-3 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center space-x-2 disabled:opacity-50 cursor-pointer self-start sm:self-auto"
+                        className="px-8 py-3 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center space-x-2 disabled:opacity-50 cursor-pointer self-start sm:self-auto"
                       >
                         {savingSiteSettings ? (
                           <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -7124,7 +7124,7 @@ export default function AdminDashboard() {
                       <h4 className="font-extrabold text-base text-slate-900">Payment Terms & Official Checkout Notice Settings</h4>
                       <p className="text-xs text-slate-500">Configure the popup notice message and mandatory Terms checkbox displayed to citizens before payment.</p>
                     </div>
-                    <span className="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-xl border border-orange-200">
+                    <span className="text-xs font-bold text-[#155EEF] bg-blue-50 px-3 py-1 rounded-xl border border-blue-200">
                       Checkout Governance
                     </span>
                   </div>
@@ -7133,14 +7133,14 @@ export default function AdminDashboard() {
                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-bold text-slate-900 flex items-center space-x-2">
-                          <ShieldAlert className="w-4 h-4 text-orange-600" />
+                          <ShieldAlert className="w-4 h-4 text-[#155EEF]" />
                           <span>Enable Checkout Notice Modal & Terms Checkbox</span>
                         </label>
                         <button
                           type="button"
                           onClick={() => setSiteSettingsForm(prev => ({ ...prev, payment_terms_enabled: !prev.payment_terms_enabled }))}
                           className={`w-11 h-6 rounded-full transition-colors relative flex-shrink-0 cursor-pointer ${
-                            siteSettingsForm.payment_terms_enabled ? 'bg-orange-600' : 'bg-slate-300'
+                            siteSettingsForm.payment_terms_enabled ? 'bg-[#155EEF]' : 'bg-slate-300'
                           }`}
                         >
                           <span
@@ -7187,7 +7187,7 @@ export default function AdminDashboard() {
                       <button
                         type="submit"
                         disabled={savingSiteSettings}
-                        className="px-7 py-3 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center space-x-2 disabled:opacity-50 cursor-pointer"
+                        className="px-7 py-3 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center space-x-2 disabled:opacity-50 cursor-pointer"
                       >
                         {savingSiteSettings ? (
                           <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -7222,7 +7222,7 @@ export default function AdminDashboard() {
                   </div>
 
                   <div className="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 space-y-4">
-                    <div className="flex items-center space-x-2 text-orange-400 text-sm font-bold">
+                    <div className="flex items-center space-x-2 text-[#08C7E8] text-sm font-bold">
                       <Database className="w-5 h-5" />
                       <span>Administrative Operational Purge Control</span>
                     </div>
@@ -7373,7 +7373,7 @@ export default function AdminDashboard() {
                         {stats?.pending_applications ?? applications.filter(a => a.status === 'Submitted' || a.status === 'Processing').length}
                       </div>
                     </div>
-                    <div className="w-11 h-11 rounded-full bg-white text-orange-600 flex items-center justify-center shadow-sm shrink-0">
+                    <div className="w-11 h-11 rounded-full bg-white text-[#155EEF] flex items-center justify-center shadow-sm shrink-0">
                       <Clock className="w-5 h-5" />
                     </div>
                   </div>
@@ -7704,7 +7704,7 @@ export default function AdminDashboard() {
               {/* Submitted Applications for this User */}
               <div className="space-y-2 pt-2 border-t border-slate-100">
                 <h4 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center space-x-2">
-                  <FileText className="w-4 h-4 text-orange-500" />
+                  <FileText className="w-4 h-4 text-[#155EEF]" />
                   <span>Submitted Applications History</span>
                 </h4>
 
@@ -7713,7 +7713,7 @@ export default function AdminDashboard() {
                     {applications.filter(a => a.user_email === selectedUser.email || a.user_name === selectedUser.name).map(app => (
                       <div key={app.id} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
                         <div>
-                          <span className="font-mono font-bold text-orange-600 text-xs">{app.application_number}</span>
+                          <span className="font-mono font-bold text-[#155EEF] text-xs">{app.application_number}</span>
                           <span className="text-slate-900 font-bold block text-xs">{app.service_name}</span>
                         </div>
                         <StatusBadge status={app.status} />
@@ -7780,7 +7780,7 @@ export default function AdminDashboard() {
                 {/* 1. Applicant Information Card */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-3">
                   <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center space-x-2 border-b border-slate-100 pb-2.5">
-                    <UserCheck className="w-4 h-4 text-orange-500" />
+                    <UserCheck className="w-4 h-4 text-[#155EEF]" />
                     <span>Applicant Primary Contact Information</span>
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -7856,7 +7856,7 @@ export default function AdminDashboard() {
                   return (
                     <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-4">
                       <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center space-x-2 border-b border-slate-100 pb-2.5">
-                        <FileText className="w-4 h-4 text-orange-500" />
+                        <FileText className="w-4 h-4 text-[#155EEF]" />
                         <span>Submitted Service Application Values</span>
                       </h4>
 
@@ -7927,7 +7927,7 @@ export default function AdminDashboard() {
                                 </a>
                                 <a
                                   href={resolveMediaUrl(`/api/documents/${doc.id}/download`)}
-                                  className="px-3 py-1.5 bg-white text-orange-600 text-xs font-bold rounded-lg border border-slate-300"
+                                  className="px-3 py-1.5 bg-white text-[#155EEF] text-xs font-bold rounded-lg border border-slate-300"
                                 >
                                   Download
                                 </a>
@@ -8094,14 +8094,14 @@ export default function AdminDashboard() {
                 {/* 5. Status History Timeline */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-3">
                   <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center space-x-2 border-b border-slate-100 pb-2.5">
-                    <History className="w-4 h-4 text-orange-500" />
+                    <History className="w-4 h-4 text-[#155EEF]" />
                     <span>Application Status Audit Timeline</span>
                   </h4>
                   {appDetails.history && appDetails.history.length > 0 ? (
                     <div className="relative border-l-2 border-slate-200 ml-3 space-y-4 pl-6 py-2">
                       {appDetails.history.map((hist, idx) => (
                         <div key={idx} className="relative">
-                          <div className="w-3 h-3 bg-orange-500 rounded-full absolute -left-[31px] top-1 ring-4 ring-white"></div>
+                          <div className="w-3 h-3 bg-[#155EEF] rounded-full absolute -left-[31px] top-1 ring-4 ring-white"></div>
                           <div className="text-xs space-y-1">
                             <div className="flex items-center space-x-2">
                               <span className="font-bold text-slate-900 uppercase">{hist.status}</span>
@@ -8126,7 +8126,7 @@ export default function AdminDashboard() {
                 {/* Status Update Form */}
                 <form onSubmit={handleUpdateStatusSubmit} className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
                   <h4 className="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center space-x-2 border-b border-slate-100 pb-2.5">
-                    <Edit3 className="w-4 h-4 text-orange-500" />
+                    <Edit3 className="w-4 h-4 text-[#155EEF]" />
                     <span>Admin Status & Remarks Desk</span>
                   </h4>
 
@@ -8287,7 +8287,7 @@ export default function AdminDashboard() {
                 {/* Digital Certificate Generator */}
                 <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
                   <h4 className="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center space-x-2 border-b border-slate-100 pb-2.5">
-                    <Award className="w-4 h-4 text-orange-500" />
+                    <Award className="w-4 h-4 text-[#155EEF]" />
                     <span>Digital Certificate Desk</span>
                   </h4>
                   {appDetails?.certificate_url ? (
@@ -8321,7 +8321,7 @@ export default function AdminDashboard() {
                         <button
                           type="button"
                           onClick={() => handleIssueCertificate(appDetails.id)}
-                          className="bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs py-2.5 rounded-xl shadow transition-colors flex items-center justify-center space-x-1"
+                          className="bg-[#155EEF] hover:bg-[#155EEF] text-white font-extrabold text-xs py-2.5 rounded-xl shadow transition-colors flex items-center justify-center space-x-1"
                         >
                           <Award className="w-4 h-4" />
                           <span>Re-Issue Cert</span>
@@ -8341,7 +8341,7 @@ export default function AdminDashboard() {
                             setAdminRemarks(`Official certificate ${certNumber || 'document'} issued and verified.`);
                           }
                         }}
-                        className="w-full bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs py-3 rounded-xl shadow transition-colors flex items-center justify-center space-x-1.5"
+                        className="w-full bg-[#155EEF] hover:bg-[#155EEF] text-white font-extrabold text-xs py-3 rounded-xl shadow transition-colors flex items-center justify-center space-x-1.5"
                       >
                         <Award className="w-4 h-4" />
                         <span>Issue & Upload Certificate</span>
@@ -8365,12 +8365,12 @@ export default function AdminDashboard() {
             
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-600 font-black flex items-center justify-center text-lg shadow-sm">
+                <div className="w-12 h-12 rounded-2xl bg-[#155EEF]/10 text-[#155EEF] font-black flex items-center justify-center text-lg shadow-sm">
                   <Grid className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[10px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                    <span className="text-[10px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                       {selectedService.category_name || selectedService.category || 'General'}
                     </span>
                     <span className="text-xs font-mono text-emerald-600 font-bold">• Active Catalog</span>
@@ -8418,7 +8418,7 @@ export default function AdminDashboard() {
               {/* Configured Form Fields Desk */}
               <div className="space-y-2 pt-2 border-t border-slate-100">
                 <h4 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center space-x-2">
-                  <FileText className="w-4 h-4 text-orange-500" />
+                  <FileText className="w-4 h-4 text-[#155EEF]" />
                   <span>Configured Dynamic Application Form Fields</span>
                 </h4>
 
@@ -8445,11 +8445,11 @@ export default function AdminDashboard() {
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
                     <div className="flex justify-between items-center text-xs font-bold text-slate-800">
                       <span>1. Citizen Identity & Full Legal Name</span>
-                      <span className="bg-orange-100 text-orange-800 text-[10px] px-2 py-0.5 rounded">Required</span>
+                      <span className="bg-blue-100 text-[#071D49] text-[10px] px-2 py-0.5 rounded">Required</span>
                     </div>
                     <div className="flex justify-between items-center text-xs font-bold text-slate-800 pt-1 border-t border-slate-200/60">
                       <span>2. Mobile Phone Number & Email Address</span>
-                      <span className="bg-orange-100 text-orange-800 text-[10px] px-2 py-0.5 rounded">Required</span>
+                      <span className="bg-blue-100 text-[#071D49] text-[10px] px-2 py-0.5 rounded">Required</span>
                     </div>
                   </div>
                 )}
@@ -8559,7 +8559,7 @@ export default function AdminDashboard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div>
                     <span className="text-slate-400 block font-mono">Application Reference Number</span>
-                    <span className="font-extrabold text-orange-600 font-mono text-sm">{selectedPayment.application_number || `APP-${selectedPayment.id}`}</span>
+                    <span className="font-extrabold text-[#155EEF] font-mono text-sm">{selectedPayment.application_number || `APP-${selectedPayment.id}`}</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block font-mono">Digital Service Requested</span>
@@ -8649,7 +8649,7 @@ export default function AdminDashboard() {
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[10px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                    <span className="text-[10px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                       CITIZEN ACCOUNT PROFILE
                     </span>
                     <span className="text-xs font-mono text-slate-500">• User ID #{selectedUser.id}</span>
@@ -8688,7 +8688,7 @@ export default function AdminDashboard() {
 
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 col-span-2 sm:col-span-1">
                   <span className="text-slate-500 block font-medium">Total Applications</span>
-                  <span className="font-black text-orange-600 text-base">
+                  <span className="font-black text-[#155EEF] text-base">
                     {getUserApplicationCount(selectedUser)}
                   </span>
                 </div>
@@ -8747,7 +8747,7 @@ export default function AdminDashboard() {
                     {getUserApplicationsList(selectedUser).map((app) => (
                       <div key={app.id || app.application_number} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
                         <div>
-                          <span className="font-mono font-extrabold text-orange-600 block">{app.application_number}</span>
+                          <span className="font-mono font-extrabold text-[#155EEF] block">{app.application_number}</span>
                           <span className="font-bold text-slate-900 text-xs">{app.service_name}</span>
                         </div>
                         <div className="text-right">
@@ -8795,12 +8795,12 @@ export default function AdminDashboard() {
             
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-600 font-black flex items-center justify-center text-lg shadow-sm">
+                <div className="w-12 h-12 rounded-2xl bg-[#155EEF]/10 text-[#155EEF] font-black flex items-center justify-center text-lg shadow-sm">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[10px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                    <span className="text-[10px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                       OFFICIAL ENQUIRY AUDIT
                     </span>
                     <span className="text-xs font-mono text-slate-500">• ID #{selectedEnquiry.id}</span>
@@ -8854,7 +8854,7 @@ export default function AdminDashboard() {
               {/* Reply / Official Response Composer */}
               <div className="space-y-2 pt-2 border-t border-slate-100">
                 <span className="text-slate-900 font-black text-xs uppercase tracking-wider flex items-center space-x-2">
-                  <Send className="w-4 h-4 text-orange-500" />
+                  <Send className="w-4 h-4 text-[#155EEF]" />
                   <span>Official Reply Desk & Communication</span>
                 </span>
                 
@@ -8873,7 +8873,7 @@ export default function AdminDashboard() {
                       addToast('Official reply dispatched to citizen!', 'success');
                       setReplyText('');
                     }}
-                    className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs rounded-xl shadow transition-colors flex items-center space-x-1.5"
+                    className="px-4 py-2 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold text-xs rounded-xl shadow transition-colors flex items-center space-x-1.5"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Dispatch Response</span>
@@ -8901,12 +8901,12 @@ export default function AdminDashboard() {
             
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-600 font-black flex items-center justify-center text-lg shadow-sm">
+                <div className="w-12 h-12 rounded-2xl bg-[#155EEF]/10 text-[#155EEF] font-black flex items-center justify-center text-lg shadow-sm">
                   <Briefcase className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[10px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                    <span className="text-[10px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                       CANDIDATE AUDIT
                     </span>
                     <span className="text-xs font-mono text-slate-500">• ID #{selectedCareerApp.id}</span>
@@ -8961,14 +8961,14 @@ export default function AdminDashboard() {
               {/* Uploaded Resume / CV File Document Card */}
               <div className="space-y-2 pt-2 border-t border-slate-100">
                 <h4 className="font-black text-slate-900 text-xs uppercase tracking-wider flex items-center space-x-2">
-                  <Paperclip className="w-4 h-4 text-orange-500" />
+                  <Paperclip className="w-4 h-4 text-[#155EEF]" />
                   <span>Uploaded Candidate Resume / CV</span>
                 </h4>
 
                 {selectedCareerApp.resume_file ? (
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center font-black">
+                      <div className="w-10 h-10 rounded-xl bg-[#155EEF]/10 text-[#155EEF] flex items-center justify-center font-black">
                         <FileText className="w-5 h-5" />
                       </div>
                       <div>
@@ -8981,7 +8981,7 @@ export default function AdminDashboard() {
                       href={selectedCareerApp.resume_file}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs rounded-xl shadow transition-colors flex items-center space-x-1.5"
+                      className="px-4 py-2 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold text-xs rounded-xl shadow transition-colors flex items-center space-x-1.5"
                     >
                       <Paperclip className="w-3.5 h-3.5" />
                       <span>Download File</span>
@@ -9014,12 +9014,12 @@ export default function AdminDashboard() {
             
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-600 font-black flex items-center justify-center text-lg shadow-sm">
+                <div className="w-12 h-12 rounded-2xl bg-[#155EEF]/10 text-[#155EEF] font-black flex items-center justify-center text-lg shadow-sm">
                   <Bell className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[10px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                    <span className="text-[10px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                       OPERATIONS ALERT AUDIT
                     </span>
                     <span className="text-xs font-mono text-slate-500">• ID #{selectedNotif.id}</span>
@@ -9081,7 +9081,7 @@ export default function AdminDashboard() {
             
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
-                <span className="text-[11px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                <span className="text-[11px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
                   NEW SERVICE PUBLISHER
                 </span>
                 <h3 className="font-extrabold text-xl text-slate-900 mt-1">Add New E-Seva Service</h3>
@@ -9118,7 +9118,7 @@ export default function AdminDashboard() {
                   <div className="space-y-1">
                     <label className="font-bold text-slate-700 block flex items-center justify-between">
                       <span>Service Name (Tamil) / சேவை பெயர் (தமிழ்)</span>
-                      <span className="text-[10px] text-orange-600 font-semibold">தமிழ் பயன்முறை</span>
+                      <span className="text-[10px] text-[#155EEF] font-semibold">தமிழ் பயன்முறை</span>
                     </label>
                     <input
                       type="text"
@@ -9202,15 +9202,15 @@ export default function AdminDashboard() {
                     const currentCatCount = services.filter(s => s.category_name === currentCatName || s.category === currentCatName).length;
 
                     return (
-                      <div className="sm:col-span-2 bg-gradient-to-r from-orange-50 to-amber-50 p-4 rounded-2xl border border-orange-200 space-y-3">
+                      <div className="sm:col-span-2 bg-gradient-to-r from-[#F1F6FF] to-blue-50 p-4 rounded-2xl border border-blue-200 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="p-1 rounded-lg bg-orange-600 text-white font-black text-[10px]"># RANK</span>
+                            <span className="p-1 rounded-lg bg-[#155EEF] text-white font-black text-[10px]"># RANK</span>
                             <label className="font-extrabold text-slate-900 text-xs">
                               Priority Position in {currentCatName} *
                             </label>
                           </div>
-                          <span className="text-[11px] text-orange-700 font-bold">{currentCatCount} current services in this category</span>
+                          <span className="text-[11px] text-[#071D49] font-bold">{currentCatCount} current services in this category</span>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -9219,11 +9219,11 @@ export default function AdminDashboard() {
                             onClick={() => setNewServiceForm({ ...newServiceForm, position: 'top', custom_position: 1 })}
                             className={`p-3 rounded-xl border text-left transition-all ${
                               newServiceForm.position === 'top'
-                                ? 'bg-white border-orange-500 shadow-md ring-2 ring-orange-400/50 text-slate-900'
+                                ? 'bg-white border-[#155EEF] shadow-md ring-2 ring-[#155EEF]/40 text-slate-900'
                                 : 'bg-white/70 border-slate-200 text-slate-600 hover:bg-white'
                             }`}
                           >
-                            <div className="flex items-center space-x-1.5 text-xs font-black text-orange-700">
+                            <div className="flex items-center space-x-1.5 text-xs font-black text-[#071D49]">
                               <Sparkles className="w-3.5 h-3.5" />
                               <span>1st in {currentCatName}</span>
                             </div>
@@ -9237,7 +9237,7 @@ export default function AdminDashboard() {
                             onClick={() => setNewServiceForm({ ...newServiceForm, position: 'bottom' })}
                             className={`p-3 rounded-xl border text-left transition-all ${
                               newServiceForm.position === 'bottom'
-                                ? 'bg-white border-orange-500 shadow-md ring-2 ring-orange-400/50 text-slate-900'
+                                ? 'bg-white border-[#155EEF] shadow-md ring-2 ring-[#155EEF]/40 text-slate-900'
                                 : 'bg-white/70 border-slate-200 text-slate-600 hover:bg-white'
                             }`}
                           >
@@ -9254,7 +9254,7 @@ export default function AdminDashboard() {
                             onClick={() => setNewServiceForm({ ...newServiceForm, position: 'custom', custom_position: newServiceForm.custom_position || 1 })}
                             className={`p-3 rounded-xl border text-left transition-all ${
                               newServiceForm.position === 'custom'
-                                ? 'bg-white border-orange-500 shadow-md ring-2 ring-orange-400/50 text-slate-900'
+                                ? 'bg-white border-[#155EEF] shadow-md ring-2 ring-[#155EEF]/40 text-slate-900'
                                 : 'bg-white/70 border-slate-200 text-slate-600 hover:bg-white'
                             }`}
                           >
@@ -9268,7 +9268,7 @@ export default function AdminDashboard() {
                         </div>
 
                         {newServiceForm.position === 'custom' && (
-                          <div className="pt-2 flex items-center space-x-2 bg-white p-2.5 rounded-xl border border-orange-200">
+                          <div className="pt-2 flex items-center space-x-2 bg-white p-2.5 rounded-xl border border-blue-200">
                             <span className="text-xs font-bold text-slate-700">Enter Exact Position in {currentCatName}:</span>
                             <span className="font-mono text-sm text-slate-400">#</span>
                             <input
@@ -9326,7 +9326,7 @@ export default function AdminDashboard() {
                 <div className="space-y-3 pt-1 border-t border-slate-100">
                   <div className="flex items-center justify-between">
                     <label className="font-bold text-slate-900 flex items-center space-x-1.5">
-                      <ImageIcon className="w-4 h-4 text-orange-500" />
+                      <ImageIcon className="w-4 h-4 text-[#155EEF]" />
                       <span>Service Banner Image / Icon (Optional)</span>
                     </label>
                     <span className="text-[10px] text-slate-400 font-mono">Upload File or Provide URL</span>
@@ -9349,7 +9349,7 @@ export default function AdminDashboard() {
                             }));
                           }
                         }}
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2 outline-none file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#061638] file:text-white hover:file:bg-orange-600 cursor-pointer"
+                        className="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2 outline-none file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#061638] file:text-white hover:file:bg-[#155EEF] cursor-pointer"
                       />
                     </div>
 
@@ -9388,8 +9388,8 @@ export default function AdminDashboard() {
                           }))}
                           className={`px-2.5 py-1 text-[11px] font-bold rounded-lg border transition-colors cursor-pointer ${
                             newServiceForm.image_url_input === p.url && !newServiceForm.image_file
-                              ? 'bg-orange-500 text-white border-orange-600 shadow-xs'
-                              : 'bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 border-slate-200'
+                              ? 'bg-[#155EEF] text-white border-[#155EEF] shadow-xs'
+                              : 'bg-slate-100 hover:bg-blue-50 hover:text-[#071D49] text-slate-700 border-slate-200'
                           }`}
                         >
                           {p.name}
@@ -9421,7 +9421,7 @@ export default function AdminDashboard() {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2">
                   <div>
                     <h4 className="font-black text-slate-900 uppercase text-xs tracking-wider flex items-center space-x-1.5">
-                      <FileCheck className="w-4 h-4 text-orange-600" />
+                      <FileCheck className="w-4 h-4 text-[#155EEF]" />
                       <span>2. Required Proof Documents (சான்று ஆவணங்கள்)</span>
                     </h4>
                     <p className="text-[11px] text-slate-500 font-medium mt-0.5">
@@ -9488,7 +9488,7 @@ export default function AdminDashboard() {
                         });
                       }
                     }}
-                    className="px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs shrink-0 shadow-xs transition-colors flex items-center space-x-1 cursor-pointer"
+                    className="px-4 py-2.5 bg-[#155EEF] hover:bg-[#071D49] text-white font-bold rounded-xl text-xs shrink-0 shadow-xs transition-colors flex items-center space-x-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Document</span>
@@ -9603,14 +9603,14 @@ export default function AdminDashboard() {
                         placeholder="Field Label (e.g. Blood Group, Qualification)"
                         value={newServiceForm.newFieldLabel || ''}
                         onChange={(e) => setNewServiceForm({ ...newServiceForm, newFieldLabel: e.target.value })}
-                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 outline-none font-medium text-xs focus:ring-2 focus:ring-orange-500 shadow-xs"
+                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 outline-none font-medium text-xs focus:ring-2 focus:ring-[#155EEF] shadow-xs"
                       />
                     </div>
                     <div className="sm:col-span-3">
                       <select
                         value={newServiceForm.newFieldType || 'text'}
                         onChange={(e) => setNewServiceForm({ ...newServiceForm, newFieldType: e.target.value })}
-                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 outline-none font-medium text-xs focus:ring-2 focus:ring-orange-500 shadow-xs cursor-pointer"
+                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 outline-none font-medium text-xs focus:ring-2 focus:ring-[#155EEF] shadow-xs cursor-pointer"
                       >
                         <option value="text">Short answer (Text Input)</option>
                         <option value="textarea">Paragraph (Textarea / Address)</option>
@@ -9625,7 +9625,7 @@ export default function AdminDashboard() {
                       <select
                         value={newServiceForm.newFieldIsRequired !== false ? '1' : '0'}
                         onChange={(e) => setNewServiceForm({ ...newServiceForm, newFieldIsRequired: e.target.value === '1' })}
-                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-orange-500 shadow-xs cursor-pointer"
+                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-[#155EEF] shadow-xs cursor-pointer"
                       >
                         <option value="1">🔴 கட்டாயம் (Mandatory)</option>
                         <option value="0">🟢 விருப்பத்தேர்வு (Optional)</option>
@@ -9668,7 +9668,7 @@ export default function AdminDashboard() {
                             });
                           }
                         }}
-                        className="w-full py-2 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs shadow-xs transition-colors flex items-center justify-center space-x-1 cursor-pointer"
+                        className="w-full py-2 bg-[#155EEF] hover:bg-[#071D49] text-white font-bold rounded-xl text-xs shadow-xs transition-colors flex items-center justify-center space-x-1 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add Field</span>
@@ -9823,7 +9823,7 @@ export default function AdminDashboard() {
                 <button
                   type="submit"
                   disabled={creatingService}
-                  className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
+                  className="px-6 py-2.5 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
                 >
                   {creatingService ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -10572,7 +10572,7 @@ export default function AdminDashboard() {
               <div className="flex justify-between items-start border-b border-slate-100 pb-3">
                 <div>
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[10px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                    <span className="text-[10px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
                       {catName}
                     </span>
                     <span className="text-[10px] text-slate-400 font-bold">
@@ -10642,7 +10642,7 @@ export default function AdminDashboard() {
                         type="button"
                         disabled={catCount < 3}
                         onClick={() => setPositionModal(prev => ({ ...prev, targetPos: '3' }))}
-                        className="px-3 py-2 rounded-xl text-xs font-black bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 transition-all flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-30"
+                        className="px-3 py-2 rounded-xl text-xs font-black bg-blue-50 hover:bg-blue-100 text-[#071D49] border border-blue-200 transition-all flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-30"
                       >
                         <span>🥉 3rd Place</span>
                       </button>
@@ -10668,7 +10668,7 @@ export default function AdminDashboard() {
                   <button
                     type="submit"
                     disabled={isReorderingServices}
-                    className="px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-1.5 cursor-pointer"
+                    className="px-5 py-2 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-1.5 cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>{isReorderingServices ? 'Saving...' : 'Apply Position'}</span>
@@ -11083,7 +11083,7 @@ export default function AdminDashboard() {
             
             <div className="flex items-start justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 border border-orange-200 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
@@ -11108,7 +11108,7 @@ export default function AdminDashboard() {
             <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-xs space-y-1.5">
               <div className="flex justify-between items-center">
                 <span className="font-black text-slate-900">{selectedDocForNotes.document_name}</span>
-                <span className="font-mono text-[10px] text-orange-600 font-bold bg-white px-2 py-0.5 rounded border border-slate-200">
+                <span className="font-mono text-[10px] text-[#155EEF] font-bold bg-white px-2 py-0.5 rounded border border-slate-200">
                   {selectedDocForNotes.application_number}
                 </span>
               </div>
@@ -11121,7 +11121,7 @@ export default function AdminDashboard() {
             <form onSubmit={handleSaveDocNotesSubmit} className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-extrabold text-slate-800 uppercase tracking-wider block">
-                  Archival Remarks / Storage Location Notes <span className="text-orange-500">*</span>
+                  Archival Remarks / Storage Location Notes <span className="text-[#155EEF]">*</span>
                 </label>
                 <textarea
                   rows={4}
@@ -11147,9 +11147,9 @@ export default function AdminDashboard() {
                   className="px-5 py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                 >
                   {savingDocNotes ? (
-                    <RefreshCw className="w-4 h-4 animate-spin text-orange-400" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-[#08C7E8]" />
                   ) : (
-                    <Save className="w-4 h-4 text-orange-400" />
+                    <Save className="w-4 h-4 text-[#08C7E8]" />
                   )}
                   <span>Save Archival Note</span>
                 </button>
@@ -11168,7 +11168,7 @@ export default function AdminDashboard() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 border border-orange-200 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center shrink-0">
                   <Paperclip className="w-5 h-5" />
                 </div>
                 <div>
@@ -11176,7 +11176,7 @@ export default function AdminDashboard() {
                     {selectedDocForPreview.document_name}
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Applicant: <strong>{selectedDocForPreview.user_name}</strong> ({selectedDocForPreview.user_phone}) • Ref: <span className="font-mono text-orange-600 font-bold">{selectedDocForPreview.application_number}</span>
+                    Applicant: <strong>{selectedDocForPreview.user_name}</strong> ({selectedDocForPreview.user_phone}) • Ref: <span className="font-mono text-[#155EEF] font-bold">{selectedDocForPreview.application_number}</span>
                   </p>
                 </div>
               </div>
@@ -11188,7 +11188,7 @@ export default function AdminDashboard() {
                   rel="noreferrer"
                   className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1 transition-colors"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-orange-500" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[#155EEF]" />
                   <span>Open in New Tab</span>
                 </a>
                 <button
@@ -11267,7 +11267,7 @@ export default function AdminDashboard() {
             
             <div className="flex items-start justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 border border-orange-200 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center shrink-0">
                   <Sliders className="w-5 h-5" />
                 </div>
                 <div>
@@ -11319,13 +11319,13 @@ export default function AdminDashboard() {
               </div>
 
               {/* Slide Display Duration Timer */}
-              <div className="space-y-1.5 bg-orange-50/70 border border-orange-200 p-3.5 rounded-2xl">
+              <div className="space-y-1.5 bg-blue-50/70 border border-blue-200 p-3.5 rounded-2xl">
                 <div className="flex items-center justify-between">
-                  <label className="font-extrabold text-orange-950 flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-orange-600" />
+                  <label className="font-extrabold text-[#061638] flex items-center gap-1.5">
+                    <Clock className="w-4 h-4 text-[#155EEF]" />
                     <span>Slide Timer Duration (Seconds) *</span>
                   </label>
-                  <span className="font-mono text-sm font-black text-orange-600 bg-white px-2.5 py-0.5 rounded border border-orange-200 shadow-sm">
+                  <span className="font-mono text-sm font-black text-[#155EEF] bg-white px-2.5 py-0.5 rounded border border-blue-200 shadow-sm">
                     {bannerForm.duration_seconds} Seconds
                   </span>
                 </div>
@@ -11341,7 +11341,7 @@ export default function AdminDashboard() {
                     step="1"
                     value={bannerForm.duration_seconds}
                     onChange={(e) => setBannerForm({ ...bannerForm, duration_seconds: Number(e.target.value) })}
-                    className="flex-1 accent-orange-600 cursor-pointer"
+                    className="flex-1 accent-[#155EEF] cursor-pointer"
                   />
                 </div>
 
@@ -11355,7 +11355,7 @@ export default function AdminDashboard() {
                       onClick={() => setBannerForm({ ...bannerForm, duration_seconds: sec })}
                       className={`px-2.5 py-1 text-[10px] font-extrabold rounded-lg border transition-colors cursor-pointer ${
                         bannerForm.duration_seconds === sec
-                          ? 'bg-orange-600 text-white border-orange-600 shadow-sm'
+                          ? 'bg-[#155EEF] text-white border-[#155EEF] shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
@@ -11371,7 +11371,7 @@ export default function AdminDashboard() {
                   <label className="font-extrabold text-slate-800 block">
                     Banner Artwork Images (3 Device Sizes) *
                   </label>
-                  <span className="text-[10px] text-orange-600 font-bold">Desktop • Mobile • Tablet</span>
+                  <span className="text-[10px] text-[#155EEF] font-bold">Desktop • Mobile • Tablet</span>
                 </div>
 
                 {[
@@ -11460,7 +11460,7 @@ export default function AdminDashboard() {
                             <span className="text-[10px] font-bold text-white bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm truncate max-w-[70%]">
                               {fileObj ? `File: ${fileObj.name}` : `${slot.key.toUpperCase()} Preview`}
                             </span>
-                            <span className="text-[9px] font-black uppercase tracking-wider text-orange-400 bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm">
+                            <span className="text-[9px] font-black uppercase tracking-wider text-[#08C7E8] bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm">
                               {bannerForm.image_fit === 'contain' ? 'Contain' : `Focus: ${bannerForm.image_position || 'center'}`}
                             </span>
                           </div>
@@ -11511,7 +11511,7 @@ export default function AdminDashboard() {
                         key={idx}
                         type="button"
                         onClick={() => setBannerForm({ ...bannerForm, desktop_image_url_input: p.url, desktop_image_file: null })}
-                        className="px-2 py-1 text-[10px] font-bold bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 rounded-lg border border-slate-200 transition-colors"
+                        className="px-2 py-1 text-[10px] font-bold bg-slate-100 hover:bg-blue-50 hover:text-[#071D49] text-slate-700 rounded-lg border border-slate-200 transition-colors"
                       >
                         {p.name}
                       </button>
@@ -11526,7 +11526,7 @@ export default function AdminDashboard() {
                       <label className="font-extrabold text-slate-800 text-[11px] flex items-center gap-1.5">
                         <span>Image Focus Alignment (Position)</span>
                       </label>
-                      <span className="text-[10px] text-orange-600 font-bold bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                      <span className="text-[10px] text-[#155EEF] font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                         Selected: {bannerForm.image_position === 'bottom' ? 'Bottom Focus' : bannerForm.image_position === 'top' ? 'Top Focus' : 'Center Focus'}
                       </span>
                     </div>
@@ -11580,7 +11580,7 @@ export default function AdminDashboard() {
                         type="button"
                         onClick={() => setBannerForm({ ...bannerForm, image_fit: 'contain' })}
                         className={`px-2.5 py-1 text-[10px] font-bold rounded-lg transition-all cursor-pointer ${
-                          bannerForm.image_fit === 'contain' ? 'bg-orange-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                          bannerForm.image_fit === 'contain' ? 'bg-[#155EEF] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
                         Contain (Full Image)
@@ -11594,7 +11594,7 @@ export default function AdminDashboard() {
                       <div className="flex items-center gap-2">
                         <span className="font-extrabold text-slate-800 text-[11px]">Show Dark Floating Card with Title & Buttons</span>
                         <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${
-                          bannerForm.show_text_overlay ? 'bg-orange-100 text-orange-700' : 'bg-slate-200 text-slate-600'
+                          bannerForm.show_text_overlay ? 'bg-blue-100 text-[#071D49]' : 'bg-slate-200 text-slate-600'
                         }`}>
                           {bannerForm.show_text_overlay ? 'ON' : 'OFF (Pure Artwork Only)'}
                         </span>
@@ -11607,7 +11607,7 @@ export default function AdminDashboard() {
                       type="button"
                       onClick={() => setBannerForm({ ...bannerForm, show_text_overlay: !bannerForm.show_text_overlay })}
                       className={`w-12 h-6 flex items-center rounded-full p-1 cursor-pointer transition-colors duration-200 ease-in-out shrink-0 ${
-                        bannerForm.show_text_overlay ? 'bg-orange-500' : 'bg-slate-300'
+                        bannerForm.show_text_overlay ? 'bg-[#155EEF]' : 'bg-slate-300'
                       }`}
                     >
                       <div
@@ -11677,9 +11677,9 @@ export default function AdminDashboard() {
                   className="px-5 py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold rounded-xl shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                 >
                   {savingBanner ? (
-                    <RefreshCw className="w-4 h-4 animate-spin text-orange-400" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-[#08C7E8]" />
                   ) : (
-                    <Save className="w-4 h-4 text-orange-400" />
+                    <Save className="w-4 h-4 text-[#08C7E8]" />
                   )}
                   <span>{editingBanner ? 'Save Changes' : 'Publish Banner'}</span>
                 </button>
@@ -11699,7 +11699,7 @@ export default function AdminDashboard() {
             {/* Modal Header */}
             <div className="flex items-start justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#155EEF] shrink-0">
                   <Megaphone className="w-5 h-5" />
                 </div>
                 <div>
@@ -11756,7 +11756,7 @@ export default function AdminDashboard() {
                         key={preset}
                         type="button"
                         onClick={() => setPopupForm({ ...popupForm, badge_text: preset })}
-                        className="px-2 py-1.5 bg-slate-100 hover:bg-orange-50 text-[10px] font-bold text-slate-700 hover:text-orange-600 rounded-lg border border-slate-200 transition-colors cursor-pointer shrink-0"
+                        className="px-2 py-1.5 bg-slate-100 hover:bg-blue-50 text-[10px] font-bold text-slate-700 hover:text-[#155EEF] rounded-lg border border-slate-200 transition-colors cursor-pointer shrink-0"
                       >
                         {preset}
                       </button>
@@ -11826,7 +11826,7 @@ export default function AdminDashboard() {
                     onClick={() => setPopupForm({ ...popupForm, button_url: chip.url })}
                     className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border transition-all cursor-pointer ${
                       popupForm.button_url === chip.url
-                        ? 'bg-orange-500 text-white border-orange-500 shadow-sm'
+                        ? 'bg-[#155EEF] text-white border-[#155EEF] shadow-sm'
                         : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
                     }`}
                   >
@@ -11884,8 +11884,8 @@ export default function AdminDashboard() {
 
                 {/* Upload File OR Paste URL */}
                 <div className="flex flex-col sm:flex-row items-center gap-3">
-                  <label className="flex-1 w-full border-2 border-dashed border-orange-300 hover:border-orange-500 rounded-2xl p-3 flex items-center justify-center gap-2 cursor-pointer bg-orange-50/40 hover:bg-orange-50 transition-colors">
-                    <Upload className="w-4 h-4 text-orange-600" />
+                  <label className="flex-1 w-full border-2 border-dashed border-blue-300 hover:border-[#155EEF] rounded-2xl p-3 flex items-center justify-center gap-2 cursor-pointer bg-blue-50/40 hover:bg-blue-50 transition-colors">
+                    <Upload className="w-4 h-4 text-[#155EEF]" />
                     <span className="font-extrabold text-slate-700 text-xs truncate">
                       {popupForm.image_file ? popupForm.image_file.name : 'Choose Image from Device'}
                     </span>
@@ -11938,7 +11938,7 @@ export default function AdminDashboard() {
                         setPopupForm({ ...popupForm, image_url_input: preset.url, image_file: null });
                         setPopupImagePreview(preset.url);
                       }}
-                      className="px-2 py-1 bg-slate-100 hover:bg-orange-50 text-[10px] font-bold text-slate-700 hover:text-orange-600 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+                      className="px-2 py-1 bg-slate-100 hover:bg-blue-50 text-[10px] font-bold text-slate-700 hover:text-[#155EEF] rounded-lg border border-slate-200 transition-colors cursor-pointer"
                     >
                       {preset.label}
                     </button>
@@ -11985,9 +11985,9 @@ export default function AdminDashboard() {
                   className="px-6 py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-black rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {savingPopup ? (
-                    <RefreshCw className="w-4 h-4 animate-spin text-orange-400" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-[#08C7E8]" />
                   ) : (
-                    <Save className="w-4 h-4 text-orange-400" />
+                    <Save className="w-4 h-4 text-[#08C7E8]" />
                   )}
                   <span>{editingPopup ? 'Save Changes' : 'Publish Announcement'}</span>
                 </button>
