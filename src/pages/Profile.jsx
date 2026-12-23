@@ -113,7 +113,7 @@ export default function Profile() {
     return (
       <div className="min-h-[70vh] bg-slate-50 py-12 px-4 flex items-center justify-center font-sans">
         <div className="bg-white rounded-3xl shadow-xl p-8 text-center max-w-sm w-full space-y-4 border border-slate-200">
-          <div className="w-12 h-12 border-4 border-[#0b192c] border-t-orange-500 rounded-full animate-spin mx-auto"></div>
+          <div className="w-12 h-12 border-4 border-[#061638] border-t-[#08C7E8] rounded-full animate-spin mx-auto"></div>
           <p className="text-slate-700 font-extrabold text-xs">{lang === 'ta' ? 'சுயவிவரக் தகவல்கள் ஏற்றப்படுகின்றன...' : 'Loading citizen profile credentials...'}</p>
         </div>
       </div>
@@ -194,7 +194,7 @@ export default function Profile() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                {t.fullNameLabel} <span className="text-orange-500">*</span>
+                {t.fullNameLabel} <span className="text-[#155EEF]">*</span>
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -203,7 +203,7 @@ export default function Profile() {
                   required
                   value={profile.name}
                   onChange={e => setProfile({ ...profile, name: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#0b192c] focus:bg-white outline-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#155EEF] focus:bg-white outline-none transition-all"
                 />
               </div>
             </div>
@@ -225,7 +225,7 @@ export default function Profile() {
 
             <div>
               <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                {t.mobileNumberLabel} <span className="text-orange-500">*</span>
+                {t.mobileNumberLabel} <span className="text-[#155EEF]">*</span>
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -234,7 +234,7 @@ export default function Profile() {
                   required
                   value={profile.phone}
                   onChange={e => setProfile({ ...profile, phone: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#0b192c] focus:bg-white outline-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#155EEF] focus:bg-white outline-none transition-all"
                 />
               </div>
             </div>
@@ -273,7 +273,7 @@ export default function Profile() {
                     value={profile.address}
                     onChange={e => setProfile({ ...profile, address: e.target.value })}
                     placeholder={lang === 'ta' ? 'கதவு எண், தெரு பெயர், பகுதி' : 'Door No, Street name, Area'}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#0b192c] focus:bg-white outline-none transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#155EEF] focus:bg-white outline-none transition-all"
                   />
                 </div>
               </div>
@@ -288,7 +288,7 @@ export default function Profile() {
                     value={profile.district}
                     onChange={e => setProfile({ ...profile, district: e.target.value })}
                     placeholder="e.g. Chennai, Coimbatore"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#0b192c] focus:bg-white outline-none transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#155EEF] focus:bg-white outline-none transition-all"
                   />
                 </div>
 
@@ -300,7 +300,7 @@ export default function Profile() {
                     type="text"
                     value={profile.state}
                     onChange={e => setProfile({ ...profile, state: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#0b192c] focus:bg-white outline-none transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs font-semibold text-slate-900 focus:border-[#155EEF] focus:bg-white outline-none transition-all"
                   />
                 </div>
 
@@ -314,7 +314,7 @@ export default function Profile() {
                     value={profile.pincode}
                     onChange={e => setProfile({ ...profile, pincode: e.target.value })}
                     placeholder="600001"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs font-mono font-semibold text-slate-900 focus:border-[#0b192c] focus:bg-white outline-none transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs font-mono font-semibold text-slate-900 focus:border-[#155EEF] focus:bg-white outline-none transition-all"
                   />
                 </div>
               </div>
@@ -325,7 +325,7 @@ export default function Profile() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center space-x-2 group cursor-pointer"
+              className="px-6 py-3 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center space-x-2 group cursor-pointer"
             >
               <Save className="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
               <span>{saving ? (lang === 'ta' ? 'சேமிக்கப்படுகிறது...' : 'Saving Changes...') : (lang === 'ta' ? 'சுயவிவர மாற்றங்களைச் சேமிக்கவும்' : 'Save Profile Changes')}</span>
@@ -338,10 +338,10 @@ export default function Profile() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Link
             to="/my-applications"
-            className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#0b192c] transition-all group flex items-center space-x-3"
+            className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#155EEF] transition-all group flex items-center space-x-3"
           >
-            <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#0b192c] flex items-center justify-center shrink-0 group-hover:bg-[#0b192c] group-hover:text-white transition-colors">
-              <FileText className="w-5 h-5 text-orange-500" />
+            <div className="w-10 h-10 rounded-xl bg-[#F1F6FF] text-[#155EEF] flex items-center justify-center shrink-0 group-hover:bg-gradient-to-r group-hover:from-[#061638] group-hover:to-[#155EEF] group-hover:text-white transition-colors">
+              <FileText className="w-5 h-5" />
             </div>
             <div>
               <h4 className="font-extrabold text-slate-900 text-xs">{t.myApplications}</h4>
@@ -351,7 +351,7 @@ export default function Profile() {
 
           <Link
             to="/track"
-            className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#0b192c] transition-all group flex items-center space-x-3"
+            className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#155EEF] transition-all group flex items-center space-x-3"
           >
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors border border-amber-200">
               <Search className="w-5 h-5" />
@@ -364,7 +364,7 @@ export default function Profile() {
 
           <Link
             to="/profile/notifications"
-            className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#0b192c] transition-all group flex items-center space-x-3"
+            className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#155EEF] transition-all group flex items-center space-x-3"
           >
             <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-900 flex items-center justify-center shrink-0 group-hover:bg-indigo-900 group-hover:text-white transition-colors border border-indigo-200">
               <Bell className="w-5 h-5" />

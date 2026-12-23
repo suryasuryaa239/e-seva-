@@ -129,13 +129,13 @@ export default function ApplicationTracker() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 font-sans selection:bg-orange-500 selection:text-white">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 font-sans selection:bg-[#155EEF] selection:text-white">
       {/* Breadcrumb */}
       <Breadcrumbs items={[{ label: t.trackTitle }]} />
 
       {/* 1. HERO / SEARCH SECTION HEADER */}
       <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-white/10 relative overflow-hidden text-center space-y-3">
-        <div className="absolute top-0 right-0 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute top-0 right-0 w-72 h-72 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <span className="inline-block text-[10px] sm:text-xs font-black text-[#08C7E8] uppercase tracking-widest bg-white/10 border border-white/15 px-3.5 py-1 rounded-full">
           {lang === 'ta' ? 'விண்ணப்ப நிலை' : 'APPLICATION STATUS'}
@@ -156,7 +156,7 @@ export default function ApplicationTracker() {
           <div className="sm:col-span-7 space-y-1.5">
             <div className="flex justify-between items-center">
               <label className="text-xs sm:text-sm font-bold text-slate-700 block mb-1">
-                Application Reference ID <span className="text-orange-500">*</span>
+                Application Reference ID <span className="text-[#155EEF]">*</span>
               </label>
               <button
                 type="button"
@@ -165,9 +165,9 @@ export default function ApplicationTracker() {
                   setForgotError('');
                   setForgotResults([]);
                 }}
-                className="text-xs sm:text-sm font-bold text-orange-600 hover:text-orange-700 hover:underline flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-xs sm:text-sm font-bold text-[#155EEF] hover:text-[#061638] hover:underline flex items-center gap-1 cursor-pointer transition-colors"
               >
-                <Key className="w-3 h-3 text-orange-500" />
+                <Key className="w-3 h-3 text-[#155EEF]" />
                 <span>{t.forgotRefBtn || 'Forgot Reference ID?'}</span>
               </button>
             </div>
@@ -176,7 +176,7 @@ export default function ApplicationTracker() {
               placeholder="e.g. ESV-2026-000001"
               value={appId}
               onChange={(e) => setAppId(e.target.value)}
-              className="w-full bg-slate-50 text-slate-900 text-sm font-mono font-semibold rounded-xl px-3.5 py-2.5 sm:py-3 border border-slate-300 focus:border-[#0b192c] focus:bg-white outline-none transition-all shadow-inner"
+              className="w-full bg-slate-50 text-slate-900 text-sm font-mono font-semibold rounded-xl px-3.5 py-2.5 sm:py-3 border border-slate-300 focus:border-[#155EEF] focus:bg-white outline-none transition-all shadow-inner"
             />
           </div>
 
@@ -189,7 +189,7 @@ export default function ApplicationTracker() {
               placeholder="10-digit phone number"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full bg-slate-50 text-slate-900 text-sm font-medium rounded-xl px-3.5 py-2.5 sm:py-3 border border-slate-300 focus:border-[#0b192c] focus:bg-white outline-none transition-all"
+              className="w-full bg-slate-50 text-slate-900 text-sm font-medium rounded-xl px-3.5 py-2.5 sm:py-3 border border-slate-300 focus:border-[#155EEF] focus:bg-white outline-none transition-all"
             />
           </div>
 
@@ -201,12 +201,12 @@ export default function ApplicationTracker() {
             >
               {loading ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin text-orange-400" />
+                  <RefreshCw className="w-4 h-4 animate-spin text-[#08C7E8]" />
                   <span>Retrieving Status Record...</span>
                 </>
               ) : (
                 <>
-                  <Search className="w-4 h-4 text-orange-400 group-hover:scale-110 transition-transform" />
+                  <Search className="w-4 h-4 text-[#08C7E8] group-hover:scale-110 transition-transform" />
                   <span>Check Application Status</span>
                 </>
               )}
@@ -235,7 +235,7 @@ export default function ApplicationTracker() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-100 gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-mono text-sm font-black text-orange-400 bg-[#0b192c] px-3 py-1 rounded-xl shadow-xs">
+                  <span className="font-mono text-sm font-black text-[#08C7E8] bg-[#061638] px-3 py-1 rounded-xl shadow-xs">
                     {trackResult.application.application_number}
                   </span>
 
@@ -317,7 +317,7 @@ export default function ApplicationTracker() {
             {/* 4. VERTICAL PROGRESS TIMELINE */}
             <div className="space-y-4 pt-2">
               <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                <Clock className="w-4 h-4 text-orange-500" />
+                <Clock className="w-4 h-4 text-[#155EEF]" />
                 <span>{t.appLifecycleTimeline}</span>
               </h3>
 
@@ -343,13 +343,13 @@ export default function ApplicationTracker() {
                           isDone
                             ? 'bg-emerald-500 border-emerald-600 text-white'
                             : isCurrent
-                            ? 'bg-[#0b192c] border-orange-500 text-orange-400 shadow-md ring-4 ring-orange-500/20'
+                            ? 'bg-[#061638] border-[#155EEF] text-[#08C7E8] shadow-md ring-4 ring-[#08C7E8]/20'
                             : 'bg-white border-slate-300 text-slate-300'
                         }`}>
                           {isDone ? (
                             <Check className="w-3.5 h-3.5 stroke-[3]" />
                           ) : isCurrent ? (
-                            <div className="w-2 h-2 rounded-full bg-orange-400 animate-ping"></div>
+                            <div className="w-2 h-2 rounded-full bg-[#08C7E8] animate-ping"></div>
                           ) : (
                             <div className="w-2 h-2 rounded-full bg-slate-300"></div>
                           )}
@@ -358,11 +358,11 @@ export default function ApplicationTracker() {
                         {/* Step Details */}
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-2">
-                            <span className={`text-xs font-extrabold ${isCurrent ? 'text-orange-600' : isDone ? 'text-slate-900' : 'text-slate-400'}`}>
+                            <span className={`text-xs font-extrabold ${isCurrent ? 'text-[#155EEF]' : isDone ? 'text-slate-900' : 'text-slate-400'}`}>
                               {st.label}
                             </span>
                             {isCurrent && (
-                              <span className="bg-orange-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                              <span className="bg-gradient-to-r from-[#155EEF] to-[#087BFF] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
                                 {t.currentStageBadge}
                               </span>
                             )}
@@ -397,7 +397,7 @@ export default function ApplicationTracker() {
             {/* Left Col: Audit History Timeline */}
             <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
               <h3 className="font-heading font-extrabold text-sm text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">
-                <Clock className="w-4 h-4 text-orange-500" />
+                <Clock className="w-4 h-4 text-[#155EEF]" />
                 <span>{t.auditHistoryLogTitle}</span>
               </h3>
 
@@ -405,7 +405,7 @@ export default function ApplicationTracker() {
                 {trackResult.history && trackResult.history.length > 0 ? (
                   trackResult.history.map((hist, idx) => (
                     <div key={idx} className="relative pl-5 border-l-2 border-slate-200 space-y-1 py-0.5">
-                      <div className="absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#0b192c]"></div>
+                      <div className="absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#155EEF]"></div>
                       <div className="flex justify-between items-center text-xs">
                         <StatusBadge status={hist.status} />
                         <span className="text-[10px] text-slate-400 font-mono">
@@ -427,7 +427,7 @@ export default function ApplicationTracker() {
             {/* Right Col: Submitted Fields & Documents */}
             <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
               <h3 className="font-heading font-extrabold text-sm text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-orange-500" />
+                <FileText className="w-4 h-4 text-[#155EEF]" />
                 <span>{t.submittedInformationTitle}</span>
               </h3>
 
@@ -448,7 +448,7 @@ export default function ApplicationTracker() {
               {trackResult.payment && (
                 <div className="pt-3 border-t border-slate-100 space-y-2">
                   <h4 className="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <CreditCard className="w-3.5 h-3.5 text-orange-500" />
+                    <CreditCard className="w-3.5 h-3.5 text-[#155EEF]" />
                     <span>{t.paymentInformationTitle}</span>
                   </h4>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs flex justify-between items-center">
@@ -510,9 +510,9 @@ export default function ApplicationTracker() {
                             href={doc.file_path}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-[#0b192c] font-bold hover:text-orange-600 flex items-center gap-1 text-[11px]"
+                            className="text-[#061638] font-bold hover:text-[#155EEF] flex items-center gap-1 text-[11px]"
                           >
-                            <span>{t.viewFileBtn}</span> <ExternalLink className="w-3 h-3 text-orange-500" />
+                            <span>{t.viewFileBtn}</span> <ExternalLink className="w-3 h-3 text-[#155EEF]" />
                           </a>
                         </div>
                       </div>
@@ -578,16 +578,16 @@ export default function ApplicationTracker() {
               to="/my-applications"
               className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs rounded-xl border border-slate-300 transition-colors inline-flex items-center gap-2"
             >
-              <FileText className="w-4 h-4 text-orange-500" />
+              <FileText className="w-4 h-4 text-[#155EEF]" />
               <span>{t.goToDashboardBtn}</span>
             </Link>
 
             <Link
               to="/services"
-              className="px-5 py-2.5 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl shadow-md transition-all inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl shadow-md transition-all inline-flex items-center gap-2"
             >
               <span>{t.exploreOtherServicesBtn}</span>
-              <ArrowRight className="w-4 h-4 text-orange-400" />
+              <ArrowRight className="w-4 h-4 text-[#08C7E8]" />
             </Link>
           </div>
 
@@ -597,7 +597,7 @@ export default function ApplicationTracker() {
       {/* 7. HELP & SUPPORT SECTION */}
       <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 max-w-3xl mx-auto">
         <div className="flex items-center space-x-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 border border-orange-200/80 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200/80 flex items-center justify-center shrink-0">
             <HelpCircle className="w-5 h-5" />
           </div>
           <div>
@@ -622,7 +622,7 @@ export default function ApplicationTracker() {
             {/* Header */}
             <div className="flex items-start justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 border border-orange-200 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center shrink-0">
                   <Key className="w-5 h-5" />
                 </div>
                 <div>
@@ -654,18 +654,18 @@ export default function ApplicationTracker() {
                   placeholder="e.g. 9876543210 or name@example.com"
                   value={forgotIdentifier}
                   onChange={(e) => setForgotIdentifier(e.target.value)}
-                  className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 font-medium focus:bg-white focus:border-[#0b192c] outline-none"
+                  className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 font-medium focus:bg-white focus:border-[#155EEF] outline-none"
                   required
                 />
                 <button
                   type="submit"
                   disabled={forgotLoading || !forgotIdentifier.trim()}
-                  className="px-5 py-3 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shrink-0"
+                  className="px-5 py-3 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shrink-0"
                 >
                   {forgotLoading ? (
-                    <RefreshCw className="w-4 h-4 animate-spin text-orange-400" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-[#08C7E8]" />
                   ) : (
-                    <Search className="w-4 h-4 text-orange-400" />
+                    <Search className="w-4 h-4 text-[#08C7E8]" />
                   )}
                   <span>{t.findAppsBtn || (lang === 'ta' ? 'தேடுங்கள்' : 'Find')}</span>
                 </button>
@@ -690,7 +690,7 @@ export default function ApplicationTracker() {
                   <div key={app.id} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3 hover:bg-slate-100/80 transition-colors">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-black text-orange-600 bg-white px-2 py-0.5 rounded border border-slate-200">
+                        <span className="font-mono text-xs font-black text-[#155EEF] bg-white px-2 py-0.5 rounded border border-blue-200">
                           {app.application_number}
                         </span>
                         <StatusBadge status={app.status} />

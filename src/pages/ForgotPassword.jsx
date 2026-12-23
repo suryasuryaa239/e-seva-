@@ -111,7 +111,7 @@ export default function ForgotPassword() {
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 pl-10 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white focus:border-[#0b192c] outline-none"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 pl-10 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white focus:border-[#155EEF] outline-none"
                 />
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
               </div>
@@ -137,7 +137,7 @@ export default function ForgotPassword() {
                 value={resetToken}
                 onChange={e => setResetToken(e.target.value)}
                 placeholder={lang === 'ta' ? 'டோக்கனை ஒட்டவும்' : 'Paste token or check system response'}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-mono text-slate-900 focus:bg-white focus:border-[#0b192c] outline-none"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-mono text-slate-900 focus:bg-white focus:border-[#155EEF] outline-none"
               />
             </div>
 
@@ -150,7 +150,7 @@ export default function ForgotPassword() {
                 value={newPassword}
                 onChange={e => setNewPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white focus:border-[#0b192c] outline-none"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white focus:border-[#155EEF] outline-none"
               />
             </div>
 
@@ -163,7 +163,7 @@ export default function ForgotPassword() {
                 value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white focus:border-[#0b192c] outline-none"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white focus:border-[#155EEF] outline-none"
               />
             </div>
 

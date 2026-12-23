@@ -117,16 +117,16 @@ export default function ReceiptModal({ application, service, applicantInfo, fiel
           <div id="printable-receipt" className="bg-white rounded-2xl border border-slate-300 text-slate-900 font-sans max-w-md mx-auto shadow-sm overflow-hidden">
             
             {/* GOVT OFFICIAL TOP BANNER */}
-            <div className="bg-[#0b192c] text-white px-4 py-3.5 flex items-center justify-between border-b-2 border-orange-500">
+            <div className="bg-[#061638] text-white px-4 py-3.5 flex items-center justify-between border-b-2 border-[#08C7E8]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center font-black text-sm border border-orange-500/40">
+                <div className="w-8 h-8 rounded-lg bg-[#155EEF]/30 text-[#08C7E8] flex items-center justify-center font-black text-sm border border-[#08C7E8]/40">
                   TN
                 </div>
                 <div>
                   <h1 className="font-heading font-black text-xs text-white tracking-wide uppercase leading-tight">
                     TN e-Seva
                   </h1>
-                  <p className="text-[9px] text-orange-400 font-extrabold tracking-wider uppercase">
+                  <p className="text-[9px] text-[#08C7E8] font-extrabold tracking-wider uppercase">
                     Digital Services
                   </p>
                 </div>
@@ -293,9 +293,9 @@ export default function ReceiptModal({ application, service, applicantInfo, fiel
             <button
               type="button"
               onClick={handlePrint}
-              className="px-3.5 py-1 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-[11px] rounded-lg transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-[11px] rounded-lg transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5 text-orange-400" />
+              <Printer className="w-3.5 h-3.5 text-[#08C7E8]" />
               <span>{lang === 'ta' ? 'அச்சிடுக / பதிவிறக்குக' : 'Print / Save Receipt'}</span>
             </button>
           </div>

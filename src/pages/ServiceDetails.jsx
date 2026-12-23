@@ -78,25 +78,25 @@ export default function ServiceDetails() {
   const getCategoryIcon = (categorySlug) => {
     switch (categorySlug) {
       case 'aadhaar':
-      case 'aadhaar-services': return <Fingerprint className="w-8 h-8 text-orange-500" />;
+      case 'aadhaar-services': return <Fingerprint className="w-8 h-8 text-[#155EEF]" />;
       case 'pan':
-      case 'pan-services': return <CreditCard className="w-8 h-8 text-orange-500" />;
+      case 'pan-services': return <CreditCard className="w-8 h-8 text-[#155EEF]" />;
       case 'voter':
-      case 'voter-id-services': return <Vote className="w-8 h-8 text-orange-500" />;
+      case 'voter-id-services': return <Vote className="w-8 h-8 text-[#155EEF]" />;
       case 'certificates':
-      case 'certificate-services': return <FileText className="w-8 h-8 text-orange-500" />;
+      case 'certificate-services': return <FileText className="w-8 h-8 text-[#155EEF]" />;
       case 'land':
-      case 'land-patta-services': return <MapPin className="w-8 h-8 text-orange-500" />;
+      case 'land-patta-services': return <MapPin className="w-8 h-8 text-[#155EEF]" />;
       case 'passport':
-      case 'passport-services': return <Globe className="w-8 h-8 text-orange-500" />;
+      case 'passport-services': return <Globe className="w-8 h-8 text-[#155EEF]" />;
       case 'driving-licence':
       case 'vehicle':
-      case 'driving-licence-vehicle-services': return <Car className="w-8 h-8 text-orange-500" />;
+      case 'driving-licence-vehicle-services': return <Car className="w-8 h-8 text-[#155EEF]" />;
       case 'business':
-      case 'business-services': return <Briefcase className="w-8 h-8 text-orange-500" />;
+      case 'business-services': return <Briefcase className="w-8 h-8 text-[#155EEF]" />;
       case 'utility':
-      case 'utility-services': return <Zap className="w-8 h-8 text-orange-500" />;
-      default: return <Grid className="w-8 h-8 text-orange-500" />;
+      case 'utility-services': return <Zap className="w-8 h-8 text-[#155EEF]" />;
+      default: return <Grid className="w-8 h-8 text-[#155EEF]" />;
     }
   };
 
@@ -104,7 +104,7 @@ export default function ServiceDetails() {
     return (
       <div className="min-h-screen bg-slate-50 py-16 px-4 flex items-center justify-center font-sans">
         <div className="bg-white rounded-3xl shadow-sm p-8 text-center max-w-sm w-full space-y-4 border border-slate-200">
-          <div className="w-12 h-12 border-4 border-[#0b192c] border-t-orange-500 rounded-full animate-spin mx-auto"></div>
+          <div className="w-12 h-12 border-4 border-[#061638] border-t-[#155EEF] rounded-full animate-spin mx-auto"></div>
           <p className="text-slate-600 font-bold text-xs">{t.loadingText || (lang === 'ta' ? 'ஏற்றப்படுகிறது...' : 'Loading...')}</p>
         </div>
       </div>
@@ -115,7 +115,7 @@ export default function ServiceDetails() {
     return (
       <div className="min-h-screen bg-slate-50 py-16 px-4 flex items-center justify-center font-sans">
         <div className="bg-white rounded-3xl shadow-sm p-8 text-center max-w-md w-full space-y-4 border border-slate-200">
-          <div className="w-16 h-16 bg-orange-50 text-orange-500 rounded-2xl flex items-center justify-center mx-auto border border-orange-100">
+          <div className="w-16 h-16 bg-[#F1F6FF] text-[#155EEF] rounded-2xl flex items-center justify-center mx-auto border border-[#155EEF]/20">
             <AlertCircle className="w-8 h-8" />
           </div>
           <h3 className="text-xl font-heading font-extrabold text-slate-900">{t.serviceNotFoundTitle || (lang === 'ta' ? 'சேவை கிடைக்கவில்லை' : 'Service Not Found')}</h3>
@@ -124,7 +124,7 @@ export default function ServiceDetails() {
             <button onClick={() => window.history.back()} className="inline-flex items-center space-x-2 px-5 py-2.5 bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs rounded-xl transition-all">
               <span>{t.goBackBtn || (lang === 'ta' ? 'பின்செல்லவும்' : 'Go Back')}</span>
             </button>
-            <Link to="/services" className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl transition-all shadow-xs">
+            <Link to="/services" className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs rounded-xl transition-all shadow-xs">
               <ArrowLeft className="w-4 h-4" />
               <span>{t.backToServicesBtn || (lang === 'ta' ? 'சேவைகளுக்குத் திரும்பவும்' : 'Back to Services')}</span>
             </Link>
@@ -231,13 +231,13 @@ export default function ServiceDetails() {
           {/* RIGHT SIDE — APPLICATION CARD (1 COL) */}
           <div className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm space-y-6 sticky top-8">
             <div className="space-y-2">
-              <span className="text-xs font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200 px-3 py-1 rounded-full inline-block">
+              <span className="text-xs font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-[#155EEF]/20 px-3 py-1 rounded-full inline-block">
                 {lang === 'ta' ? 'தொடங்கவும்' : 'GET STARTED'}
               </span>
-              <h2 className="font-heading font-extrabold text-2xl text-slate-900">
+              <h2 className="font-heading font-extrabold text-2xl text-[#061638]">
                 {lang === 'ta' ? 'விண்ணப்பிக்கத் தயாரா?' : 'Ready to Apply?'}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed font-normal">
                 {lang === 'ta' ? 'உங்கள் விண்ணப்பத்தைத் தொடங்கி தேவையான விவரங்களை சமர்ப்பிக்கவும்.' : 'Start your application and submit the required details securely online.'}
               </p>
             </div>
@@ -245,7 +245,7 @@ export default function ServiceDetails() {
             <div className="space-y-3 pt-2">
               <Link
                 to={`/apply/${service.slug || service.id}`}
-                className="w-full py-3.5 px-6 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-sm rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2 group/btn"
+                className="w-full py-3.5 px-6 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#071D49] hover:to-[#087BFF] text-white font-extrabold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 group/btn"
               >
                 <span>{t.applyNowBtn || (lang === 'ta' ? 'இப்போது விண்ணப்பிக்கவும்' : 'Apply Now')}</span>
                 <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
@@ -384,45 +384,45 @@ export default function ServiceDetails() {
                 
                 {/* STEP 01 */}
                 <div className="flex items-start space-x-4 relative">
-                  <div className="w-8 h-8 rounded-full bg-[#0b192c] text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10">
+                  <div className="w-8 h-8 rounded-full bg-[#061638] text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10">
                     01
                   </div>
                   <div className="space-y-1 pt-1">
-                    <h4 className="text-xs font-extrabold text-slate-900">{lang === 'ta' ? 'விவரங்கள்' : 'Details'}</h4>
-                    <p className="text-[11px] text-slate-500 font-normal">{lang === 'ta' ? 'தனிப்பட்ட தகவல்களை நிரப்பவும்.' : 'Fill in personal identity & application details.'}</p>
+                    <h4 className="text-xs font-extrabold text-[#061638]">{lang === 'ta' ? 'விவரங்கள்' : 'Details'}</h4>
+                    <p className="text-[11px] text-[#64748B] font-normal">{lang === 'ta' ? 'தனிப்பட்ட தகவல்களை நிரப்பவும்.' : 'Fill in personal identity & application details.'}</p>
                   </div>
                 </div>
 
                 {/* STEP 02 */}
                 <div className="flex items-start space-x-4 relative">
-                  <div className="w-8 h-8 rounded-full bg-[#0b192c] text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10">
+                  <div className="w-8 h-8 rounded-full bg-[#061638] text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10">
                     02
                   </div>
                   <div className="space-y-1 pt-1">
-                    <h4 className="text-xs font-extrabold text-slate-900">{lang === 'ta' ? 'ஆவணங்கள்' : 'Documents'}</h4>
-                    <p className="text-[11px] text-slate-500 font-normal">{lang === 'ta' ? 'தேவையான ஆவணங்களை பதிவேற்றவும்.' : 'Upload required identity & address proofs.'}</p>
+                    <h4 className="text-xs font-extrabold text-[#061638]">{lang === 'ta' ? 'ஆவணங்கள்' : 'Documents'}</h4>
+                    <p className="text-[11px] text-[#64748B] font-normal">{lang === 'ta' ? 'தேவையான ஆவணங்களை பதிவேற்றவும்.' : 'Upload required identity & address proofs.'}</p>
                   </div>
                 </div>
 
                 {/* STEP 03 */}
                 <div className="flex items-start space-x-4 relative">
-                  <div className="w-8 h-8 rounded-full bg-[#0b192c] text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10">
+                  <div className="w-8 h-8 rounded-full bg-[#061638] text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10">
                     03
                   </div>
                   <div className="space-y-1 pt-1">
-                    <h4 className="text-xs font-extrabold text-slate-900">{lang === 'ta' ? 'சரிபார்ப்பு' : 'Review'}</h4>
-                    <p className="text-[11px] text-slate-500 font-normal">{lang === 'ta' ? 'விவரங்களைச் சரிபார்க்கவும்.' : 'Verify all information before final submission.'}</p>
+                    <h4 className="text-xs font-extrabold text-[#061638]">{lang === 'ta' ? 'சரிபார்ப்பு' : 'Review'}</h4>
+                    <p className="text-[11px] text-[#64748B] font-normal">{lang === 'ta' ? 'விவரங்களைச் சரிபார்க்கவும்.' : 'Verify all information before final submission.'}</p>
                   </div>
                 </div>
 
                 {/* STEP 04 */}
                 <div className="flex items-start space-x-4 relative">
-                  <div className="w-8 h-8 rounded-full bg-orange-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10 shadow-xs">
+                  <div className="w-8 h-8 rounded-full bg-[#155EEF] text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10 shadow-xs">
                     04
                   </div>
                   <div className="space-y-1 pt-1">
-                    <h4 className="text-xs font-extrabold text-slate-900">{lang === 'ta' ? 'கட்டணம்' : 'Payment'}</h4>
-                    <p className="text-[11px] text-slate-500 font-normal">{lang === 'ta' ? 'கட்டணத்தை செலுத்தி ஐடியை பெறவும்.' : 'Complete service fee payment & get Application ID.'}</p>
+                    <h4 className="text-xs font-extrabold text-[#061638]">{lang === 'ta' ? 'கட்டணம்' : 'Payment'}</h4>
+                    <p className="text-[11px] text-[#64748B] font-normal">{lang === 'ta' ? 'கட்டணத்தை செலுத்தி ஐடியை பெறவும்.' : 'Complete service fee payment & get Application ID.'}</p>
                   </div>
                 </div>
 
@@ -431,7 +431,7 @@ export default function ServiceDetails() {
               <div className="pt-4 border-t border-slate-100 text-center">
                 <Link
                   to={`/apply/${service.slug || service.id}`}
-                  className="w-full py-3.5 px-6 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl transition-colors shadow-xs inline-flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 bg-[#155EEF] hover:bg-[#087BFF] text-white font-extrabold text-xs rounded-xl transition-colors shadow-xs inline-flex items-center justify-center gap-2"
                 >
                   <span>{t.applyNowBtn || (lang === 'ta' ? 'இப்போது விண்ணப்பிக்கவும்' : 'Apply Now')}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -445,10 +445,10 @@ export default function ServiceDetails() {
         {/* RELATED SERVICES SECTION */}
         <div className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm space-y-6">
           <div className="flex items-center justify-between border-b pb-4 border-slate-100">
-            <h2 className="font-heading font-extrabold text-xl text-slate-900">
+            <h2 className="font-heading font-extrabold text-xl text-[#061638]">
               {t.relatedServicesTitle || (lang === 'ta' ? 'தொடர்புடைய சேவைகள்' : 'Related Services')}
             </h2>
-            <Link to="/services" className="text-xs font-bold text-orange-600 hover:underline">
+            <Link to="/services" className="text-xs font-bold text-[#155EEF] hover:underline">
               {t.allServices || (lang === 'ta' ? 'அனைத்து சேவைகள்' : 'All Services')} →
             </Link>
           </div>
@@ -457,15 +457,15 @@ export default function ServiceDetails() {
             {Object.values(DEFAULT_SERVICES_MAP).filter(s => s.id !== service.id && s.category_slug === service.category_slug).slice(0, 3).map((relSrv) => {
               const localizedRel = getLocalizedService(relSrv, lang);
               return (
-                <div key={relSrv.id} className="p-5 rounded-2xl border border-slate-200/80 hover:border-orange-400/50 bg-slate-50/50 hover:bg-white transition-all space-y-3 flex flex-col justify-between">
+                <div key={relSrv.id} className="p-5 rounded-2xl border border-slate-200/80 hover:border-[#155EEF]/40 bg-[#F1F6FF]/60 hover:bg-white transition-all space-y-3 flex flex-col justify-between">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-extrabold text-orange-600 uppercase">{localizedRel.category_name}</span>
-                    <h4 className="font-heading font-extrabold text-sm text-slate-900 line-clamp-1">{localizedRel.name}</h4>
-                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">{localizedRel.description}</p>
+                    <span className="text-[10px] font-extrabold text-[#155EEF] uppercase">{localizedRel.category_name}</span>
+                    <h4 className="font-heading font-extrabold text-sm text-[#061638] line-clamp-1">{localizedRel.name}</h4>
+                    <p className="text-xs text-[#64748B] line-clamp-2 leading-relaxed">{localizedRel.description}</p>
                   </div>
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="font-extrabold text-slate-900">{relSrv.fee === 0 ? (lang === 'ta' ? 'இலவசம்' : 'FREE') : `₹${relSrv.fee}`}</span>
-                    <Link to={`/enquiry/${relSrv.slug}`} className="font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
+                    <span className="font-extrabold text-[#061638]">{relSrv.fee === 0 ? (lang === 'ta' ? 'இலவசம்' : 'FREE') : `₹${relSrv.fee}`}</span>
+                    <Link to={`/enquiry/${relSrv.slug}`} className="font-bold text-[#155EEF] hover:text-[#087BFF] flex items-center gap-1">
                       <span>{t.viewDetailsBtn || (lang === 'ta' ? 'விவரங்களைப் பார்க்கவும்' : 'View Details')}</span> →
                     </Link>
                   </div>

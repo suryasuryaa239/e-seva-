@@ -161,46 +161,46 @@ export default function MyApplications() {
           </div>
         </div>
 
-        {/* Live Portfolio Summary Statistics Pills */}
+        {/* Solid Gradient Portfolio Summary Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div 
             onClick={() => setStatusFilter('All')}
-            className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${statusFilter === 'All' ? 'bg-[#0b192c] text-white border-[#0b192c] shadow-sm' : 'bg-white text-slate-800 border-slate-200 hover:border-slate-300'}`}
+            className={`p-4 rounded-2xl bg-gradient-to-br from-[#061638] to-[#071D49] text-white shadow-md transition-all cursor-pointer ${statusFilter === 'All' ? 'ring-4 ring-[#08C7E8]/60' : 'opacity-90 hover:opacity-100'}`}
           >
-            <span className="text-xs font-extrabold uppercase tracking-wider block opacity-70">Total Submitted</span>
-            <div className="text-xl font-black font-mono mt-0.5">{totalCount}</div>
+            <span className="text-[11px] font-extrabold uppercase tracking-wider block text-slate-300">Total Submitted</span>
+            <div className="text-2xl font-black font-mono mt-0.5 text-white">{totalCount}</div>
           </div>
 
           <div 
             onClick={() => setStatusFilter('DRAFT')}
-            className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${statusFilter === 'DRAFT' ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-sm' : 'bg-amber-50/60 text-amber-900 border-amber-200 hover:border-amber-300'}`}
+            className={`p-4 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md transition-all cursor-pointer ${statusFilter === 'DRAFT' ? 'ring-4 ring-amber-300' : 'opacity-90 hover:opacity-100'}`}
           >
-            <span className="text-xs font-extrabold uppercase tracking-wider block opacity-80">Draft Submissions</span>
-            <div className="text-xl font-black font-mono mt-0.5">{draftCount}</div>
+            <span className="text-[11px] font-extrabold uppercase tracking-wider block text-amber-100">Draft Submissions</span>
+            <div className="text-2xl font-black font-mono mt-0.5 text-white">{draftCount}</div>
           </div>
 
           <div 
             onClick={() => setStatusFilter('SUBMITTED')}
-            className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${statusFilter === 'SUBMITTED' ? 'bg-orange-500 text-white border-orange-500 shadow-sm' : 'bg-orange-50/60 text-orange-950 border-orange-200 hover:border-orange-300'}`}
+            className={`p-4 rounded-2xl bg-gradient-to-br from-[#155EEF] to-[#087BFF] text-white shadow-md transition-all cursor-pointer ${statusFilter === 'SUBMITTED' ? 'ring-4 ring-[#08C7E8]/60' : 'opacity-90 hover:opacity-100'}`}
           >
-            <span className="text-xs font-extrabold uppercase tracking-wider block opacity-80">Pending Verification</span>
-            <div className="text-xl font-black font-mono mt-0.5">{pendingCount}</div>
+            <span className="text-[11px] font-extrabold uppercase tracking-wider block text-blue-100">Pending Verification</span>
+            <div className="text-2xl font-black font-mono mt-0.5 text-white">{pendingCount}</div>
           </div>
 
           <div 
             onClick={() => setStatusFilter('PROCESSING')}
-            className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${statusFilter === 'PROCESSING' ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-blue-50/60 text-blue-950 border-blue-200 hover:border-blue-300'}`}
+            className={`p-4 rounded-2xl bg-gradient-to-br from-violet-600 to-purple-700 text-white shadow-md transition-all cursor-pointer ${statusFilter === 'PROCESSING' ? 'ring-4 ring-violet-300' : 'opacity-90 hover:opacity-100'}`}
           >
-            <span className="text-xs font-extrabold uppercase tracking-wider block opacity-80">In Processing</span>
-            <div className="text-xl font-black font-mono mt-0.5">{processingCount}</div>
+            <span className="text-[11px] font-extrabold uppercase tracking-wider block text-violet-100">In Processing</span>
+            <div className="text-2xl font-black font-mono mt-0.5 text-white">{processingCount}</div>
           </div>
 
           <div 
             onClick={() => setStatusFilter('COMPLETED')}
-            className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${statusFilter === 'COMPLETED' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-emerald-50/60 text-emerald-950 border-emerald-200 hover:border-emerald-300'}`}
+            className={`p-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md transition-all cursor-pointer ${statusFilter === 'COMPLETED' ? 'ring-4 ring-emerald-300' : 'opacity-90 hover:opacity-100'}`}
           >
-            <span className="text-xs font-extrabold uppercase tracking-wider block opacity-80">Completed / Approved</span>
-            <div className="text-xl font-black font-mono mt-0.5">{completedCount}</div>
+            <span className="text-[11px] font-extrabold uppercase tracking-wider block text-emerald-100">Completed / Approved</span>
+            <div className="text-2xl font-black font-mono mt-0.5 text-white">{completedCount}</div>
           </div>
         </div>
 

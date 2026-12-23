@@ -231,18 +231,18 @@ export default function PaymentCallback() {
                   {isCitizenAuthenticated ? (
                     <Link
                       to={`/my-applications/${paymentData.application_id || appId}`}
-                      className="w-full py-3.5 px-4 bg-[#0b192c] hover:bg-slate-800 text-white text-sm font-extrabold rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white text-sm font-extrabold rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
                     >
-                      <FileText className="w-4 h-4 text-orange-400" />
+                      <FileText className="w-4 h-4 text-[#08C7E8]" />
                       <span>{lang === 'ta' ? 'விண்ணப்பத்தைப் பார்க்கவும்' : 'View Application'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   ) : (
                     <Link
                       to={paymentData.application_number ? `/track?appId=${encodeURIComponent(paymentData.application_number)}` : '/track'}
-                      className="w-full py-3.5 px-4 bg-[#0b192c] hover:bg-slate-800 text-white text-sm font-extrabold rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white text-sm font-extrabold rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
                     >
-                      <FileText className="w-4 h-4 text-orange-400" />
+                      <FileText className="w-4 h-4 text-[#08C7E8]" />
                       <span>{lang === 'ta' ? 'விண்ணப்பத்தைக் கண்காணிக்கவும்' : 'Track Application'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -338,7 +338,7 @@ export default function PaymentCallback() {
               <button
                 onClick={handleRetryPayment}
                 disabled={retrying}
-                className="w-full sm:w-auto px-6 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer disabled:bg-slate-300"
+                className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer disabled:bg-slate-300"
               >
                 {retrying ? (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

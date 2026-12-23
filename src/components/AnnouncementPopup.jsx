@@ -166,7 +166,7 @@ export default function AnnouncementPopup({
 
           {/* Quick Notice Pill */}
           <div className="flex items-center gap-2 p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/60 text-amber-900 text-xs">
-            <BellRing className="w-4 h-4 text-orange-500 shrink-0" />
+            <BellRing className="w-4 h-4 text-[#155EEF] shrink-0" />
             <span className="font-medium text-[11px] leading-tight">
               Official e-Seva announcement verified for citizens.
             </span>
@@ -185,13 +185,13 @@ export default function AnnouncementPopup({
             <button
               type="button"
               onClick={handleActionClick}
-              className="w-full sm:flex-1 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 via-orange-600 to-[#0b192c] hover:from-orange-600 hover:to-[#091424] text-white font-extrabold text-xs shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all flex items-center justify-center gap-2 cursor-pointer group"
+              className="w-full sm:flex-1 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#061638] via-[#155EEF] to-[#087BFF] hover:from-[#155EEF] hover:to-[#08C7E8] text-white font-extrabold text-xs shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all flex items-center justify-center gap-2 cursor-pointer group"
             >
               <span>{popup.button_text || 'Check Now'}</span>
               {popup.button_url && (popup.button_url.startsWith('http://') || popup.button_url.startsWith('https://')) ? (
-                <ExternalLink className="w-4 h-4 text-orange-200 group-hover:translate-x-0.5 transition-transform" />
+                <ExternalLink className="w-4 h-4 text-[#08C7E8] group-hover:translate-x-0.5 transition-transform" />
               ) : (
-                <ArrowRight className="w-4 h-4 text-orange-200 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-[#08C7E8] group-hover:translate-x-0.5 transition-transform" />
               )}
             </button>
           </div>

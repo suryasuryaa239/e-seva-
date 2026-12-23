@@ -195,9 +195,9 @@ export default function ServicesDirectory() {
                 placeholder={t.searchServicesPlaceholder || (lang === 'ta' ? 'சேவைகளைத் தேடுங்கள்...' : 'Search services...')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-50 text-slate-900 placeholder-slate-400 text-sm rounded-2xl pl-12 pr-10 py-3.5 border border-slate-300 focus:border-[#0b192c] focus:bg-white outline-none transition-all shadow-xs font-medium"
+                className="w-full bg-slate-50 text-slate-900 placeholder-slate-400 text-sm rounded-2xl pl-12 pr-10 py-3.5 border border-slate-300 focus:border-[#155EEF] focus:bg-white outline-none transition-all shadow-xs font-medium"
               />
-              <Search className="w-5 h-5 text-orange-500 absolute left-4 top-4 pointer-events-none" />
+              <Search className="w-5 h-5 text-[#155EEF] absolute left-4 top-4 pointer-events-none" />
               
               {searchQuery && (
                 <button
@@ -218,7 +218,7 @@ export default function ServicesDirectory() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="text-sm font-extrabold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                <Filter className="w-4 h-4 text-orange-500" /> {t.categoriesTitle || (lang === 'ta' ? 'சேவை வகைகள்' : 'Categories')}
+                <Filter className="w-4 h-4 text-[#155EEF]" /> {t.categoriesTitle || (lang === 'ta' ? 'சேவை வகைகள்' : 'Categories')}
               </span>
               <span className="text-xs sm:text-sm text-slate-600 font-black bg-slate-100 px-3 py-1 rounded-lg border border-slate-200/80">
                 {filteredServices.length} {t.servicesCountSuffix || (lang === 'ta' ? 'சேவைகள்' : 'Services')}
@@ -231,7 +231,7 @@ export default function ServicesDirectory() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold rounded-xl px-3 py-2 focus:border-[#0b192c] outline-none shadow-xs cursor-pointer"
+                className="bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold rounded-xl px-3 py-2 focus:border-[#155EEF] outline-none shadow-xs cursor-pointer"
               >
                 <option value="popular">{t.sortPopular || (lang === 'ta' ? 'பிரபலமானவை' : 'Popular')}</option>
                 <option value="newest">{t.sortNewest || (lang === 'ta' ? 'புதியவை' : 'Newest')}</option>
@@ -246,8 +246,8 @@ export default function ServicesDirectory() {
               onClick={() => setSelectedCategory('All')}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0 transition-all ${
                 selectedCategory === 'All'
-                  ? 'bg-[#0b192c] text-white shadow-md'
-                  : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/90 shadow-xs'
+                  ? 'bg-gradient-to-r from-[#061638] to-[#155EEF] text-white shadow-md'
+                  : 'bg-white text-slate-700 hover:bg-[#F1F6FF] border border-blue-100 shadow-xs'
               }`}
             >
               {t.allCategoriesFilter || (lang === 'ta' ? 'அனைத்து வகைகள்' : 'All Categories')} ({services.length})
@@ -261,8 +261,8 @@ export default function ServicesDirectory() {
                   onClick={() => setSelectedCategory(cat.slug)}
                   className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0 transition-all ${
                     selectedCategory === cat.slug
-                      ? 'bg-orange-500 text-white shadow-md'
-                      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/90 shadow-xs'
+                      ? 'bg-gradient-to-r from-[#155EEF] to-[#087BFF] text-white shadow-md'
+                      : 'bg-white text-slate-700 hover:bg-[#F1F6FF] border border-blue-100 shadow-xs'
                   }`}
                 >
                   {catName}
@@ -373,7 +373,7 @@ export default function ServicesDirectory() {
         ) : (
           /* EMPTY SEARCH RESULT STATE */
           <div className="bg-white p-12 text-center rounded-3xl border border-slate-200/90 shadow-sm space-y-4 max-w-xl mx-auto">
-            <div className="w-16 h-16 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center mx-auto text-orange-500">
+            <div className="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mx-auto text-[#155EEF]">
               <AlertCircle className="w-8 h-8" />
             </div>
             <div className="space-y-1">
@@ -391,7 +391,7 @@ export default function ServicesDirectory() {
                 setSearchQuery('');
                 setSelectedCategory('All');
               }}
-              className="bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs px-6 py-3 rounded-xl transition-all inline-flex items-center gap-2"
+              className="bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs px-6 py-3 rounded-xl transition-all inline-flex items-center gap-2"
             >
               <span>{t.clearFiltersBtn || (lang === 'ta' ? 'வடிகட்டிகளை அழிக்கவும்' : 'Clear Filters')}</span>
               <X className="w-4 h-4" />

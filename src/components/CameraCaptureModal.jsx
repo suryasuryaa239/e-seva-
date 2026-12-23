@@ -217,7 +217,7 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture, documen
         {/* HEADER */}
         <div className="px-5 py-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center border border-orange-500/30">
+            <div className="w-8 h-8 rounded-xl bg-[#155EEF]/20 text-[#08C7E8] flex items-center justify-center border border-[#155EEF]/40">
               <Camera className="w-4 h-4" />
             </div>
             <div>
@@ -272,7 +272,7 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture, documen
                 <button
                   type="button"
                   onClick={() => fileFallbackRef.current && fileFallbackRef.current.click()}
-                  className="w-full py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors"
+                  className="w-full py-2.5 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all"
                 >
                   <Upload className="w-4 h-4" />
                   <span>{lang === 'ta' ? 'கோப்பிலிருந்து தேர்ந்தெடுக்கவும்' : 'Upload from Device Instead'}</span>
@@ -307,7 +307,7 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture, documen
 
               {loading && (
                 <div className="absolute inset-0 bg-slate-950/80 flex flex-col items-center justify-center space-y-2 text-white">
-                  <div className="w-7 h-7 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-7 h-7 border-2 border-[#08C7E8] border-t-transparent rounded-full animate-spin"></div>
                   <span className="text-xs font-bold">{lang === 'ta' ? 'கேமரா திறக்கப்படுகிறது...' : 'Opening camera...'}</span>
                 </div>
               )}
@@ -353,7 +353,7 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture, documen
                 type="button"
                 onClick={handleTakeSnapshot}
                 disabled={loading || !!cameraError}
-                className="px-6 py-2.5 bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-extrabold text-xs rounded-xl flex items-center gap-1.5 shadow-md transition-all active:scale-95"
+                className="px-6 py-2.5 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] disabled:opacity-50 text-white font-extrabold text-xs rounded-xl flex items-center gap-1.5 shadow-md transition-all active:scale-95"
               >
                 <Camera className="w-4 h-4" />
                 <span>{lang === 'ta' ? 'புகைப்படம் எடு' : 'Capture Photo'}</span>

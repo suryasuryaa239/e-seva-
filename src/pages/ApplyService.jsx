@@ -962,7 +962,7 @@ export default function ApplyService() {
     return (
       <div className="min-h-screen bg-slate-50 py-16 px-4 flex items-center justify-center font-sans">
         <div className="bg-white rounded-3xl shadow-sm p-8 text-center max-w-sm w-full space-y-4 border border-slate-200">
-          <div className="w-12 h-12 border-4 border-[#0b192c] border-t-orange-500 rounded-full animate-spin mx-auto"></div>
+          <div className="w-12 h-12 border-4 border-[#061638] border-t-[#155EEF] rounded-full animate-spin mx-auto"></div>
           <p className="text-slate-600 font-bold text-xs">Loading application form engine...</p>
         </div>
       </div>
@@ -1106,9 +1106,9 @@ export default function ApplyService() {
               </div>
             )}
 
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl px-5 py-3 text-center md:text-right min-w-[130px] flex-1 md:flex-initial">
-              <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">{lang === 'ta' ? 'சேவை கட்டணம்' : 'Service Fee'}</div>
-              <div className="text-2xl font-black text-orange-600">
+            <div className="bg-[#F1F6FF] border border-[#155EEF]/20 rounded-2xl px-5 py-3 text-center md:text-right min-w-[130px] flex-1 md:flex-initial">
+              <div className="text-[10px] font-extrabold text-[#64748B] uppercase tracking-wider">{lang === 'ta' ? 'சேவை கட்டணம்' : 'Service Fee'}</div>
+              <div className="text-2xl font-black text-[#155EEF]">
                 {service.fee === 0 ? (lang === 'ta' ? 'இலவசம்' : 'FREE') : `₹${service.fee}`}
               </div>
             </div>
@@ -1118,10 +1118,10 @@ export default function ApplyService() {
                 type="button"
                 onClick={handleSaveDraft}
                 disabled={savingDraft}
-                className="px-4 py-3 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-xs rounded-xl border border-slate-200/80 flex items-center gap-2 transition-colors shrink-0"
+                className="px-4 py-3 bg-[#F1F6FF] hover:bg-[#155EEF] text-[#061638] hover:text-white font-bold text-xs rounded-xl border border-[#155EEF]/20 flex items-center gap-2 transition-colors shrink-0 cursor-pointer"
                 title="Save application progress as draft"
               >
-                <Save className="w-4 h-4 text-orange-500" />
+                <Save className="w-4 h-4 text-[#155EEF] group-hover:text-white" />
                 <span className="hidden sm:inline">{savingDraft ? t.savingDraftText : t.saveDraftBtn}</span>
               </button>
             )}
@@ -1170,13 +1170,13 @@ export default function ApplyService() {
                       isDone
                         ? 'bg-emerald-600 text-white'
                         : isActive
-                        ? 'bg-[#0b192c] text-white shadow-md ring-4 ring-orange-100'
+                        ? 'bg-gradient-to-br from-[#061638] to-[#155EEF] text-white shadow-md ring-4 ring-[#155EEF]/20'
                         : 'bg-slate-100 text-slate-400 border border-slate-200'
                     }`}>
                       {isDone ? <Check className="w-5 h-5" /> : `0${st.step}`}
                     </div>
                     <div className="mt-2 space-y-0.5">
-                      <div className={`text-xs font-bold ${isActive ? 'text-orange-600' : isDone ? 'text-slate-900' : 'text-slate-400'}`}>
+                      <div className={`text-xs font-bold ${isActive ? 'text-[#155EEF]' : isDone ? 'text-[#061638]' : 'text-slate-400'}`}>
                         {st.title}
                       </div>
                       <div className="text-[11px] text-slate-400 hidden sm:block font-medium">{st.sub}</div>
@@ -2458,10 +2458,10 @@ export default function ApplyService() {
               </div>
 
               {/* NEED HELP CARD */}
-              <div className="bg-[#0b192c] text-white rounded-3xl p-6 sm:p-7 space-y-5 shadow-lg border border-slate-800 relative overflow-hidden">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                  <div className="flex items-center gap-2 text-orange-400 font-bold text-xs sm:text-sm tracking-wide">
-                    <HelpCircle className="w-4 h-4 shrink-0 text-orange-400" />
+              <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] text-white rounded-3xl p-6 sm:p-7 space-y-5 shadow-lg border border-white/10 relative overflow-hidden">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div className="flex items-center gap-2 text-[#08C7E8] font-bold text-xs sm:text-sm tracking-wide">
+                    <HelpCircle className="w-4 h-4 shrink-0 text-[#08C7E8]" />
                     <span>{lang === 'ta' ? 'உதவி தேவையா?' : 'Need Assistance?'}</span>
                   </div>
                   <span className="text-xs font-semibold text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-800/80">
@@ -2526,14 +2526,14 @@ export default function ApplyService() {
             </div>
 
             {/* 2. APPLICATION ID HIGHLIGHT CARD WITH COPY BUTTON */}
-            <div className="bg-[#0b192c] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-800 space-y-4 text-center relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10 space-y-4 text-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#08C7E8]/15 rounded-full blur-2xl pointer-events-none"></div>
               
-              <div className="text-[11px] uppercase tracking-widest text-slate-400 font-extrabold">
+              <div className="text-[11px] uppercase tracking-widest text-slate-300 font-extrabold">
                 {t.yourAppIdLabel}
               </div>
 
-              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-orange-400 font-mono tracking-wider drop-shadow-sm select-all">
+              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-[#08C7E8] font-mono tracking-wider drop-shadow-sm select-all">
                 {submittedApp.application_number}
               </div>
 

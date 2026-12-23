@@ -95,7 +95,7 @@ export default function UserNotificationPreferences() {
             {/* In-App */}
             <div className="py-4.5 flex items-center justify-between gap-4">
               <div className="flex items-center space-x-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 border border-orange-200/80 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#155EEF] border border-blue-200/80 flex items-center justify-center shrink-0">
                   <Bell className="w-5 h-5" />
                 </div>
                 <div>
@@ -107,7 +107,7 @@ export default function UserNotificationPreferences() {
                 type="checkbox"
                 checked={prefs.inApp}
                 onChange={() => handleToggle('inApp')}
-                className="w-5 h-5 text-orange-600 rounded-lg border-slate-300 focus:ring-orange-500 cursor-pointer"
+                className="w-5 h-5 text-[#155EEF] rounded-lg border-slate-300 focus:ring-[#155EEF] cursor-pointer"
               />
             </div>
 
@@ -126,7 +126,7 @@ export default function UserNotificationPreferences() {
                 type="checkbox"
                 checked={prefs.email}
                 onChange={() => handleToggle('email')}
-                className="w-5 h-5 text-orange-600 rounded-lg border-slate-300 focus:ring-orange-500 cursor-pointer"
+                className="w-5 h-5 text-[#155EEF] rounded-lg border-slate-300 focus:ring-[#155EEF] cursor-pointer"
               />
             </div>
 
@@ -145,7 +145,7 @@ export default function UserNotificationPreferences() {
                 type="checkbox"
                 checked={prefs.sms}
                 onChange={() => handleToggle('sms')}
-                className="w-5 h-5 text-orange-600 rounded-lg border-slate-300 focus:ring-orange-500 cursor-pointer"
+                className="w-5 h-5 text-[#155EEF] rounded-lg border-slate-300 focus:ring-[#155EEF] cursor-pointer"
               />
             </div>
 
@@ -164,7 +164,7 @@ export default function UserNotificationPreferences() {
                 type="checkbox"
                 checked={prefs.messaging}
                 onChange={() => handleToggle('messaging')}
-                className="w-5 h-5 text-orange-600 rounded-lg border-slate-300 focus:ring-orange-500 cursor-pointer"
+                className="w-5 h-5 text-[#155EEF] rounded-lg border-slate-300 focus:ring-[#155EEF] cursor-pointer"
               />
             </div>
           </div>
@@ -172,9 +172,9 @@ export default function UserNotificationPreferences() {
           <div className="pt-4 border-t border-slate-100 flex justify-end">
             <button
               type="submit"
-              className="px-6 py-3 bg-[#0b192c] hover:bg-orange-600 text-white font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer"
             >
-              <Save className="w-4 h-4 text-orange-400" />
+              <Save className="w-4 h-4 text-[#08C7E8]" />
               <span>{lang === 'ta' ? 'விருப்பங்களை சேமிக்கவும்' : 'Save Preferences'}</span>
             </button>
           </div>

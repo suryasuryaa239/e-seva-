@@ -86,14 +86,14 @@ export default function AdminNotifications() {
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="px-3.5 py-2 bg-orange-50 hover:bg-orange-100 text-orange-600 text-xs font-extrabold rounded-xl border border-orange-200 flex items-center gap-1.5 transition-colors shadow-sm"
+                className="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#155EEF] text-xs font-extrabold rounded-xl border border-blue-200 flex items-center gap-1.5 transition-colors shadow-sm"
               >
                 <CheckCheck className="w-4 h-4" /> Mark All Read
               </button>
             )}
             <Link
               to="/admin"
-              className="px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs rounded-xl shadow transition-colors flex items-center gap-1.5"
+              className="px-4 py-2.5 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white font-extrabold text-xs rounded-xl shadow transition-all flex items-center gap-1.5"
             >
               <ArrowLeft className="w-4 h-4" /> Admin Workspace
             </Link>
@@ -134,7 +134,7 @@ export default function AdminNotifications() {
                 placeholder="Search alerts by title or content..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 text-slate-900 text-xs rounded-xl pl-10 pr-4 py-2.5 focus:border-[#0b192c] focus:bg-white outline-none transition-all shadow-inner"
+                className="w-full bg-slate-50 border border-slate-200 text-slate-900 text-xs rounded-xl pl-10 pr-4 py-2.5 focus:border-[#155EEF] focus:bg-white outline-none transition-all shadow-inner"
               />
             </div>
 
@@ -150,7 +150,7 @@ export default function AdminNotifications() {
                   onClick={() => setActiveFilter(f.id)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                     activeFilter === f.id
-                      ? 'bg-[#0b192c] text-white shadow-sm font-black'
+                      ? 'bg-gradient-to-r from-[#061638] to-[#155EEF] text-white shadow-sm font-black'
                       : 'bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200'
                   }`}
                 >
@@ -164,7 +164,7 @@ export default function AdminNotifications() {
         {/* Alert Stream Cards */}
         {loading ? (
           <div className="p-12 text-center bg-white rounded-3xl border border-slate-200 shadow-sm">
-            <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+            <div className="w-8 h-8 border-4 border-[#155EEF] border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
             <p className="text-xs text-slate-500 font-medium">Loading admin operations feed...</p>
           </div>
         ) : filtered.length === 0 ? (
@@ -185,7 +185,7 @@ export default function AdminNotifications() {
                   key={n.id}
                   className={`p-5 rounded-2xl border transition-all space-y-3 ${
                     isUnread
-                      ? 'bg-orange-50/40 border-orange-200 shadow-md ring-1 ring-orange-400/20'
+                      ? 'bg-blue-50/50 border-blue-200 shadow-md ring-1 ring-[#155EEF]/20'
                       : 'bg-white border-slate-200 shadow-sm'
                   }`}
                 >
@@ -194,7 +194,7 @@ export default function AdminNotifications() {
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 font-bold ${
                         isPayment ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-200' :
                         isDoc ? 'bg-rose-500/10 text-rose-600 border border-rose-200' :
-                        'bg-orange-500/10 text-orange-600 border border-orange-200'
+                        'bg-[#155EEF]/10 text-[#155EEF] border border-blue-200'
                       }`}>
                         {isPayment ? <CreditCard className="w-5 h-5" /> :
                          isDoc ? <ShieldAlert className="w-5 h-5" /> :
@@ -219,10 +219,10 @@ export default function AdminNotifications() {
 
                     <Link
                       to="/admin"
-                      className="px-3.5 py-2 bg-[#0b192c] hover:bg-slate-800 text-white font-extrabold text-xs rounded-xl flex items-center space-x-1.5 transition-colors shadow"
+                      className="px-3.5 py-2 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl flex items-center space-x-1.5 transition-all shadow"
                     >
                       <span>Open Workspace</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-orange-400" />
+                      <ExternalLink className="w-3.5 h-3.5 text-[#08C7E8]" />
                     </Link>
                   </div>
                 </div>

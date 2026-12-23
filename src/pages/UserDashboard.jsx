@@ -203,16 +203,13 @@ export default function UserDashboard() {
   const completedCount = applications.filter(a => ['Approved', 'APPROVED', 'Completed', 'COMPLETED'].includes(a.status)).length;
   const rejectedCount = applications.filter(a => ['Rejected', 'REJECTED'].includes(a.status)).length;
 
-  const walletBalance = Number(user?.wallet_balance || 0);
-
   const recentApps = filteredApplications.slice(0, 6);
 
   const sidebarLinks = [
     { to: '/dashboard', label: lang === 'ta' ? 'டாஷ்போர்டு' : 'Dashboard', icon: LayoutDashboard },
     { to: '/profile', label: lang === 'ta' ? 'என் சுயவிவரம்' : 'My Profile', icon: User },
     { to: '/my-applications', label: lang === 'ta' ? 'சேவை வரலாறு' : 'Service History', icon: FileText },
-    { to: '/payments', label: lang === 'ta' ? 'வாலட் பதிவேடு' : 'Wallet Ledger', icon: CreditCard },
-    { to: '/payments', label: lang === 'ta' ? 'பணம் சேர் / கட்டணம்' : 'Add Money', icon: Wallet },
+    { to: '/payments', label: lang === 'ta' ? 'கட்டணப் பதிவேடு' : 'Payment Ledger', icon: CreditCard },
     { to: '/track', label: lang === 'ta' ? 'அனைத்து சேவை நிலை' : 'All Service Status', icon: Search },
     { to: '/notifications', label: lang === 'ta' ? 'அறிவிப்புகள்' : 'Notifications', icon: Bell },
     { to: '/services', label: lang === 'ta' ? 'சேவைப் பட்டியல்' : 'Service Directory', icon: Grid },
@@ -225,10 +222,9 @@ export default function UserDashboard() {
       count: totalCount,
       sub: lang === 'ta' ? 'பதிவு செய்யப்பட்டவை' : 'Logged applications',
       icon: FileText,
-      bg: 'bg-slate-50',
-      text: 'text-[#061638]',
-      border: 'border-slate-200',
-      activeRing: 'ring-2 ring-[#155EEF]',
+      gradient: 'from-[#155EEF] to-[#087BFF]',
+      iconText: 'text-[#155EEF]',
+      activeRing: 'ring-4 ring-[#08C7E8]/60',
     },
     {
       key: 'PENDING',
@@ -236,10 +232,9 @@ export default function UserDashboard() {
       count: pendingCount,
       sub: lang === 'ta' ? 'சமர்ப்பிக்கப்பட்டது' : 'Submitted & queued',
       icon: Clock,
-      bg: 'bg-sky-50',
-      text: 'text-[#155EEF]',
-      border: 'border-sky-200',
-      activeRing: 'ring-2 ring-[#155EEF]',
+      gradient: 'from-orange-500 to-amber-500',
+      iconText: 'text-orange-600',
+      activeRing: 'ring-4 ring-orange-300',
     },
     {
       key: 'PROCESSING',
@@ -247,10 +242,9 @@ export default function UserDashboard() {
       count: processingCount,
       sub: lang === 'ta' ? 'அதிகாரி ஆய்வில் உள்ளது' : 'Under verification',
       icon: RefreshCw,
-      bg: 'bg-indigo-50',
-      text: 'text-indigo-700',
-      border: 'border-indigo-200',
-      activeRing: 'ring-2 ring-indigo-600',
+      gradient: 'from-violet-600 to-purple-700',
+      iconText: 'text-violet-700',
+      activeRing: 'ring-4 ring-violet-300',
     },
     {
       key: 'APPROVED',
@@ -258,10 +252,9 @@ export default function UserDashboard() {
       count: completedCount,
       sub: lang === 'ta' ? 'சான்றிதழ்கள் தயார்' : 'Completed & ready',
       icon: CheckCircle2,
-      bg: 'bg-emerald-50',
-      text: 'text-emerald-700',
-      border: 'border-emerald-200',
-      activeRing: 'ring-2 ring-emerald-600',
+      gradient: 'from-emerald-500 to-teal-600',
+      iconText: 'text-emerald-600',
+      activeRing: 'ring-4 ring-emerald-300',
     },
     {
       key: 'REJECTED',
@@ -269,10 +262,9 @@ export default function UserDashboard() {
       count: rejectedCount,
       sub: lang === 'ta' ? 'நிராகரிக்கப்பட்டவை' : 'Declined requests',
       icon: XCircle,
-      bg: 'bg-rose-50',
-      text: 'text-rose-700',
-      border: 'border-rose-200',
-      activeRing: 'ring-2 ring-rose-600',
+      gradient: 'from-rose-500 to-red-600',
+      iconText: 'text-rose-600',
+      activeRing: 'ring-4 ring-rose-300',
     },
     {
       key: 'DRAFT',
@@ -280,10 +272,9 @@ export default function UserDashboard() {
       count: draftCount,
       sub: lang === 'ta' ? 'சேமிக்கப்பட்டவை' : 'Saved progress',
       icon: FileClock,
-      bg: 'bg-cyan-50',
-      text: 'text-cyan-700',
-      border: 'border-cyan-200',
-      activeRing: 'ring-2 ring-[#08C7E8]',
+      gradient: 'from-[#061638] to-[#071D49]',
+      iconText: 'text-[#061638]',
+      activeRing: 'ring-4 ring-[#08C7E8]/60',
     },
   ];
 
@@ -299,9 +290,9 @@ export default function UserDashboard() {
         />
       )}
 
-      {/* 1. DARK NAVY SIDEBAR */}
+      {/* 1. DARK NAVY GRADIENT SIDEBAR */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#061638] text-white flex flex-col border-r border-[#0f295c] shadow-2xl transform transition-transform duration-300 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-[#061638] via-[#071D49] to-[#061638] text-white flex flex-col border-r border-white/10 shadow-2xl transform transition-transform duration-300 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -339,13 +330,17 @@ export default function UserDashboard() {
                 key={`${item.to}-${item.label}`}
                 to={item.to}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-bold transition-all ${
+                className={`flex items-center space-x-3 px-3.5 py-2.5 text-sm font-bold transition-all ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#155EEF] to-[#087BFF] text-white shadow-lg shadow-[#155EEF]/30'
-                    : 'text-slate-300 hover:bg-[#071D49] hover:text-white'
+                    ? 'bg-gradient-to-r from-[#155EEF] to-[#08C7E8] text-white rounded-full shadow-lg shadow-[#155EEF]/30'
+                    : 'text-slate-300 hover:bg-white/10 hover:text-white rounded-xl'
                 }`}
               >
-                <Icon className={`w-4.5 h-4.5 ${isActive ? 'text-[#08C7E8]' : 'text-slate-400'}`} />
+                <span className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                  isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-[#08C7E8]'
+                }`}>
+                  <Icon className="w-4 h-4" />
+                </span>
                 <span>{item.label}</span>
               </Link>
             );
@@ -369,9 +364,9 @@ export default function UserDashboard() {
 
       {/* MAIN CONTENT AREA */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* 2. TOP HEADER */}
-        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        {/* 2. TOP HEADER — WHITE ROUNDED PANEL */}
+        <div className="px-4 sm:px-8 pt-4 sticky top-0 z-30">
+          <header className="max-w-7xl mx-auto bg-white rounded-2xl border border-slate-200/80 shadow-sm px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
             <div className="flex items-center space-x-3 min-w-0">
               <button
                 onClick={() => setSidebarOpen(true)}
@@ -381,10 +376,10 @@ export default function UserDashboard() {
                 <Menu className="w-5 h-5" />
               </button>
               <div className="min-w-0">
-                <h1 className="text-lg sm:text-2xl font-black text-[#061638] truncate">
-                  {lang === 'ta' ? 'வணக்கம், ' : 'Welcome, '}{user?.name || (lang === 'ta' ? 'குடிமகன்' : 'Citizen')}
+                <h1 className="text-lg sm:text-xl font-black text-[#061638] truncate">
+                  {lang === 'ta' ? 'வணக்கம், ' : 'Welcome back, '}{user?.name || (lang === 'ta' ? 'குடிமகன்' : 'Citizen')}
                 </h1>
-                <p className="text-xs sm:text-sm text-[#64748B] truncate">
+                <p className="text-xs text-[#64748B] truncate">
                   {user?.email || user?.mobile || (lang === 'ta' ? 'உங்கள் சேவை விவரங்கள்' : 'Manage your digital services & status')}
                 </p>
               </div>
@@ -393,107 +388,62 @@ export default function UserDashboard() {
             <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
               <Link
                 to="/payments"
-                className="hidden sm:inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#F1F6FF] border border-[#155EEF]/20 text-[#061638] hover:border-[#155EEF] transition-all"
+                className="hidden sm:inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#F1F6FF] border border-[#155EEF]/20 text-[#061638] hover:border-[#155EEF] text-xs font-bold transition-all"
               >
-                <Wallet className="w-4 h-4 text-[#155EEF]" />
-                <span className="text-xs font-bold text-[#64748B]">{lang === 'ta' ? 'வாலட்:' : 'Wallet:'}</span>
-                <span className="text-sm font-black text-[#155EEF]">₹{walletBalance.toFixed(2)}</span>
+                <CreditCard className="w-4 h-4 text-[#155EEF]" />
+                <span>{lang === 'ta' ? 'கட்டணப் பதிவேடு' : 'Payment Ledger'}</span>
               </Link>
 
               <NotificationBell />
 
               <Link
                 to="/profile"
-                className="inline-flex items-center space-x-2 px-3 py-2 rounded-xl bg-[#061638] hover:bg-[#155EEF] text-white text-xs font-bold transition-colors shadow-xs"
+                className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#061638] hover:bg-[#155EEF] text-white text-xs font-bold transition-colors shadow-xs"
               >
                 <User className="w-4 h-4 text-[#08C7E8]" />
                 <span className="hidden md:inline">{lang === 'ta' ? 'சுயவிவரம்' : 'Profile'}</span>
               </Link>
             </div>
-          </div>
-        </header>
+          </header>
+        </div>
 
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-8">
-          {/* 3. HERO & WALLET PANEL */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Welcome Card */}
-            <div className="lg:col-span-2 bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col justify-between">
-              <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#08C7E8]/15 blur-2xl pointer-events-none" />
-              <div className="relative z-10 space-y-3">
-                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#08C7E8] text-xs font-bold">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{t.govTag || (lang === 'ta' ? 'தமிழ்நாடு அரசு மின்னணு இ-சேவை மையம்' : 'VERIFIED CITIZEN ACCOUNT')}</span>
-                </div>
-                <h2 className="text-xl sm:text-3xl font-black tracking-tight">
-                  {lang === 'ta' ? 'உங்கள் அனைத்து அரசு சேவைகளும் ஒரே இடத்தில்' : 'All Your Government & E-Seva Services'}
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
-                  {t.userDashboardDesc || (lang === 'ta'
-                    ? 'புதிய சேவைகளுக்கு விண்ணப்பிக்கவும், விண்ணப்ப நிலையைக் கண்காணிக்கவும், சான்றிதழ்களைப் பதிவிறக்கவும்.'
-                    : 'Apply for new certificates, track live verification status, and manage your payment ledger.')}
-                </p>
+          {/* 3. HERO WELCOME PANEL */}
+          <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#08C7E8]/15 blur-2xl pointer-events-none" />
+            <div className="relative z-10 space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#08C7E8] text-xs font-bold">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{t.govTag || (lang === 'ta' ? 'தமிழ்நாடு அரசு மின்னணு இ-சேவை மையம்' : 'VERIFIED CITIZEN ACCOUNT')}</span>
               </div>
-              <div className="relative z-10 flex flex-wrap gap-3 mt-6">
-                <Link
-                  to="/services"
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#08C7E8] hover:bg-white text-[#061638] font-black text-xs sm:text-sm rounded-xl shadow-md transition-all"
-                >
-                  <PlusCircle className="w-4 h-4" />
-                  <span>{t.applyNewService || (lang === 'ta' ? 'புதிய சேவை' : 'Apply New Service')}</span>
-                </Link>
-                <Link
-                  to="/track"
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm rounded-xl transition-all"
-                >
-                  <Search className="w-4 h-4" />
-                  <span>{t.trackAppStatus || (lang === 'ta' ? 'நிலை அறிக' : 'Track Status')}</span>
-                </Link>
-              </div>
+              <h2 className="text-xl sm:text-3xl font-black tracking-tight">
+                {lang === 'ta' ? 'உங்கள் அனைத்து அரசு சேவைகளும் ஒரே இடத்தில்' : 'All Your Government & E-Seva Services'}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
+                {t.userDashboardDesc || (lang === 'ta'
+                  ? 'புதிய சேவைகளுக்கு விண்ணப்பிக்கவும், விண்ணப்ப நிலையைக் கண்காணிக்கவும், சான்றிதழ்களைப் பதிவிறக்கவும்.'
+                  : 'Apply for new certificates, track live verification status, and manage your payment ledger.')}
+              </p>
             </div>
-
-            {/* Wallet Panel */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-5">
-              <div className="flex items-start justify-between">
-                <div>
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#64748B]">
-                    {lang === 'ta' ? 'வாலட் இருப்பு' : 'Wallet Balance'}
-                  </span>
-                  <div className="text-3xl font-black text-[#061638] mt-1 flex items-center">
-                    <span>₹{walletBalance.toFixed(2)}</span>
-                  </div>
-                </div>
-                <div className="w-11 h-11 rounded-2xl bg-[#F1F6FF] text-[#155EEF] flex items-center justify-center border border-[#155EEF]/15">
-                  <Wallet className="w-5 h-5" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
-                <Link
-                  to="/payments"
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-[#155EEF] hover:bg-[#087BFF] text-white text-xs font-bold transition-colors text-center"
-                >
-                  <IndianRupee className="w-4 h-4 mb-1" />
-                  <span>{lang === 'ta' ? 'பணம் சேர்' : 'Add Money'}</span>
-                </Link>
-                <Link
-                  to="/payments"
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-[#F1F6FF] hover:bg-slate-200 text-[#061638] text-xs font-bold transition-colors text-center"
-                >
-                  <CreditCard className="w-4 h-4 mb-1 text-[#155EEF]" />
-                  <span>{lang === 'ta' ? 'பதிவேடு' : 'Ledger'}</span>
-                </Link>
-                <Link
-                  to="/my-applications"
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-[#F1F6FF] hover:bg-slate-200 text-[#061638] text-xs font-bold transition-colors text-center"
-                >
-                  <FileText className="w-4 h-4 mb-1 text-[#087BFF]" />
-                  <span>{lang === 'ta' ? 'வரலாறு' : 'History'}</span>
-                </Link>
-              </div>
+            <div className="relative z-10 flex flex-wrap gap-3 shrink-0">
+              <Link
+                to="/services"
+                className="inline-flex items-center space-x-2 px-5 py-3 bg-[#08C7E8] hover:bg-white text-[#061638] font-black text-xs sm:text-sm rounded-xl shadow-md transition-all"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span>{t.applyNewService || (lang === 'ta' ? 'புதிய சேவை' : 'Apply New Service')}</span>
+              </Link>
+              <Link
+                to="/track"
+                className="inline-flex items-center space-x-2 px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm rounded-xl transition-all"
+              >
+                <Search className="w-4 h-4" />
+                <span>{t.trackAppStatus || (lang === 'ta' ? 'நிலை அறிக' : 'Track Status')}</span>
+              </Link>
             </div>
           </div>
 
-          {/* 4. APPLICATION STATUS CARDS (ALL STATUSES WITH REAL COUNTS) */}
+          {/* 4. SOLID GRADIENT APPLICATION STATUS CARDS */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black text-[#061638] uppercase tracking-wider">
@@ -508,7 +458,7 @@ export default function UserDashboard() {
                 </button>
               )}
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
               {statusCards.map((card) => {
                 const Icon = card.icon;
                 const isSelected = selectedStatusFilter === card.key;
@@ -517,20 +467,25 @@ export default function UserDashboard() {
                     key={card.key}
                     type="button"
                     onClick={() => setSelectedStatusFilter(card.key)}
-                    className={`text-left bg-white p-4 rounded-2xl border ${card.border} shadow-xs hover:shadow-md transition-all cursor-pointer space-y-2 ${
+                    className={`text-left bg-gradient-to-br ${card.gradient} text-white p-4 sm:p-5 rounded-3xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
                       isSelected ? card.activeRing : ''
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className={`text-[11px] font-extrabold uppercase tracking-wider ${card.text}`}>
-                        {card.label}
-                      </span>
-                      <div className={`w-8 h-8 rounded-xl ${card.bg} ${card.text} flex items-center justify-center border ${card.border}`}>
-                        <Icon className="w-4 h-4" />
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-white/85 block">
+                          {card.label}
+                        </span>
+                        <div className="text-2xl sm:text-3xl font-black text-white mt-1">{card.count}</div>
+                      </div>
+                      <div className={`w-10 h-10 rounded-full bg-white ${card.iconText} flex items-center justify-center shadow-sm shrink-0`}>
+                        <Icon className="w-4.5 h-4.5" />
                       </div>
                     </div>
-                    <div className={`text-2xl font-black ${card.text}`}>{card.count}</div>
-                    <p className="text-[11px] text-[#64748B] font-medium truncate">{card.sub}</p>
+                    <div className="flex items-center justify-between text-[11px] text-white/85 font-semibold pt-2 border-t border-white/15">
+                      <span className="truncate">{card.sub}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-white shrink-0" />
+                    </div>
                   </button>
                 );
               })}
@@ -574,14 +529,14 @@ export default function UserDashboard() {
             <>
               {/* DESKTOP TABLE */}
               <div className="hidden md:block overflow-x-auto">
-                <table className="w-full text-left text-xs text-slate-700">
-                  <thead className="bg-[#0b192c] text-slate-300 font-black uppercase tracking-wider text-xs border-b border-slate-800">
+                <table className="w-full text-left text-xs text-[#101D3A]">
+                  <thead className="bg-[#F1F6FF] text-[#071D49] font-extrabold uppercase tracking-wider text-[10px] border-b border-blue-100">
                     <tr>
-                      <th className="py-3.5 px-4 text-orange-400">{t.appId}</th>
-                      <th className="py-3.5 px-4">{t.serviceName}</th>
-                      <th className="py-3.5 px-4">{t.appliedDate}</th>
-                      <th className="py-3.5 px-4">{t.status}</th>
-                      <th className="py-3.5 px-4 text-right">{t.action}</th>
+                      <th className="py-4 px-5 rounded-tl-xl">{t.appId}</th>
+                      <th className="py-4 px-5">{t.serviceName}</th>
+                      <th className="py-4 px-5">{t.appliedDate}</th>
+                      <th className="py-4 px-5">{t.status}</th>
+                      <th className="py-4 px-5 text-right rounded-tr-xl">{t.action}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 font-medium">

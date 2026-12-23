@@ -102,7 +102,7 @@ export default function WhatsAppSupport() {
           <div className="absolute bottom-16 right-0 w-80 bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden text-slate-900 animate-in fade-in slide-in-from-bottom-3 duration-200">
             
             {/* Header */}
-            <div className="bg-[#0b192c] text-white p-4 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#061638] to-[#071D49] text-white p-4 flex items-center justify-between">
               <div className="flex items-center space-x-2.5">
                 <div className="w-8 h-8 rounded-full bg-[#25D366] flex items-center justify-center text-white shrink-0">
                   <MessageSquare className="w-4.5 h-4.5 fill-current" />
@@ -153,11 +153,11 @@ export default function WhatsAppSupport() {
                 className="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-900 p-3 rounded-2xl flex items-center justify-between text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 border border-orange-200 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#155EEF] border border-blue-200 flex items-center justify-center shrink-0">
                     <Share2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="font-extrabold text-slate-900 group-hover:text-orange-600">
+                    <h5 className="font-extrabold text-slate-900 group-hover:text-[#155EEF]">
                       {lang === 'ta' ? 'இந்த பக்கத்தை பகிரவும்' : 'Share This Page'}
                     </h5>
                     <p className="text-[11px] text-slate-500 font-medium">

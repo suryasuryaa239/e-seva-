@@ -61,7 +61,7 @@ export default function TermsOfService() {
           {/* Section 1 */}
           <div className="space-y-2.5 border-b border-slate-100 pb-6">
             <h3 className="text-base font-extrabold text-slate-900 flex items-center space-x-2">
-              <ShieldCheck className="w-4.5 h-4.5 text-orange-500 shrink-0" />
+              <ShieldCheck className="w-4.5 h-4.5 text-[#155EEF] shrink-0" />
               <span>{lang === 'ta' ? '1. சேவை உதவி தளம் பற்றிய அறிவிப்பு' : '1. Private Service Assistance Platform Disclaimer'}</span>
             </h3>
             <p className="text-slate-600 leading-relaxed pl-6">
@@ -74,7 +74,7 @@ export default function TermsOfService() {
           {/* Section 2 */}
           <div className="space-y-2.5 border-b border-slate-100 pb-6">
             <h3 className="text-base font-extrabold text-slate-900 flex items-center space-x-2">
-              <FileCheck className="w-4.5 h-4.5 text-orange-500 shrink-0" />
+              <FileCheck className="w-4.5 h-4.5 text-[#155EEF] shrink-0" />
               <span>{lang === 'ta' ? '2. விண்ணப்பதாரரின் பொறுப்பு & ஆவணங்களின் உண்மைத்தன்மை' : '2. Applicant Responsibility & Authenticity'}</span>
             </h3>
             <p className="text-slate-600 leading-relaxed pl-6">
@@ -87,7 +87,7 @@ export default function TermsOfService() {
           {/* Section 3 */}
           <div className="space-y-2.5 border-b border-slate-100 pb-6">
             <h3 className="text-base font-extrabold text-slate-900 flex items-center space-x-2">
-              <AlertCircle className="w-4.5 h-4.5 text-orange-500 shrink-0" />
+              <AlertCircle className="w-4.5 h-4.5 text-[#155EEF] shrink-0" />
               <span>{lang === 'ta' ? '3. செயலாக்க நேரம் & நிலைகள்' : '3. Processing Timelines & Delivery SLAs'}</span>
             </h3>
             <p className="text-slate-600 leading-relaxed pl-6">
@@ -100,7 +100,7 @@ export default function TermsOfService() {
           {/* Section 4 */}
           <div className="space-y-2.5 border-b border-slate-100 pb-6">
             <h3 className="text-base font-extrabold text-slate-900 flex items-center space-x-2">
-              <HelpCircle className="w-4.5 h-4.5 text-orange-500 shrink-0" />
+              <HelpCircle className="w-4.5 h-4.5 text-[#155EEF] shrink-0" />
               <span>{lang === 'ta' ? '4. சேவைக் கட்டணங்கள் & கட்டண விவரம்' : '4. Service & Facilitation Fee Structure'}</span>
             </h3>
             <p className="text-slate-600 leading-relaxed pl-6">
@@ -113,7 +113,7 @@ export default function TermsOfService() {
           {/* Section 5 */}
           <div className="space-y-2.5 border-b border-slate-100 pb-6">
             <h3 className="text-base font-extrabold text-slate-900 flex items-center space-x-2">
-              <Lock className="w-4.5 h-4.5 text-orange-500 shrink-0" />
+              <Lock className="w-4.5 h-4.5 text-[#155EEF] shrink-0" />
               <span>{lang === 'ta' ? '5. தரவு பாதுகாப்பு & தனியுரிமை' : '5. Data Security & Confidentiality'}</span>
             </h3>
             <p className="text-slate-600 leading-relaxed pl-6">
@@ -124,9 +124,9 @@ export default function TermsOfService() {
           </div>
 
           {/* Warning Note / Self Declaration */}
-          <div className="p-5 bg-orange-50 border border-orange-200/80 rounded-2xl text-slate-900 space-y-2">
-            <div className="font-extrabold text-xs flex items-center space-x-2 text-orange-950">
-              <CheckCircle2 className="w-4.5 h-4.5 text-orange-600 shrink-0" />
+          <div className="p-5 bg-[#F1F6FF] border border-blue-200/80 rounded-2xl text-[#101D3A] space-y-2">
+            <div className="font-extrabold text-xs flex items-center space-x-2 text-[#061638]">
+              <CheckCircle2 className="w-4.5 h-4.5 text-[#155EEF] shrink-0" />
               <span>{lang === 'ta' ? 'சுய-உறுதிமொழி ஒப்பந்தம் (Self-Declaration Agreement):' : 'Self-Declaration Agreement:'}</span>
             </div>
             <p className="text-xs text-slate-700 leading-relaxed pl-6">
@@ -142,8 +142,8 @@ export default function TermsOfService() {
 
         {/* Back Link */}
         <div className="text-center pt-2">
-          <Link to="/" className="inline-flex items-center space-x-2 text-xs font-black text-[#0b192c] hover:text-orange-600 transition-colors bg-white px-5 py-2.5 rounded-xl border border-slate-200 shadow-xs">
-            <ArrowLeft className="w-4 h-4 text-orange-500" />
+          <Link to="/" className="inline-flex items-center space-x-2 text-xs font-black text-[#061638] hover:text-[#155EEF] transition-colors bg-white px-5 py-2.5 rounded-xl border border-blue-200 shadow-xs">
+            <ArrowLeft className="w-4 h-4 text-[#155EEF]" />
             <span>{lang === 'ta' ? 'முகப்புப் பக்கத்திற்குத் திரும்பவும்' : 'Return to Home Page'}</span>
           </Link>
         </div>

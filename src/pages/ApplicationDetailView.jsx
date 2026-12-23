@@ -85,7 +85,7 @@ export default function ApplicationDetailView() {
     return (
       <div className="min-h-screen bg-slate-100 py-12 px-4 flex items-center justify-center">
         <div className="bg-white rounded-3xl shadow-sm p-8 text-center max-w-sm w-full space-y-4 border border-slate-200">
-          <div className="w-12 h-12 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-12 h-12 border-4 border-[#155EEF] border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="text-slate-700 font-bold text-xs">{lang === 'ta' ? 'தரவுத்தளத்தில் இருந்து விண்ணப்ப விவரங்கள் பெறப்படுகின்றன...' : 'Retrieving application details from database...'}</p>
         </div>
       </div>
@@ -99,8 +99,8 @@ export default function ApplicationDetailView() {
           <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
           <h3 className="text-xl font-black text-slate-900">{lang === 'ta' ? 'அணுகல் கட்டுப்படுத்தப்பட்டது' : 'Access Restricted'}</h3>
           <p className="text-slate-600 text-xs">{error || (lang === 'ta' ? 'விண்ணப்ப விவரங்களை அணுக முடியவில்லை.' : 'Could not access application details.')}</p>
-          <Link to="/my-applications" className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#0b192c] hover:bg-slate-800 text-white font-extrabold text-sm rounded-xl shadow transition-colors">
-            <ArrowLeft className="w-4 h-4 text-orange-400" />
+          <Link to="/my-applications" className="inline-flex items-center space-x-2 px-5 py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-sm rounded-xl shadow transition-all">
+            <ArrowLeft className="w-4 h-4 text-[#08C7E8]" />
             <span>{t.goToDashboardBtn || (lang === 'ta' ? 'எனது விண்ணப்பங்களுக்கு திரும்பு' : 'Back to My Applications')}</span>
           </Link>
         </div>
@@ -169,7 +169,7 @@ export default function ApplicationDetailView() {
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-orange-400" />
+                    <Copy className="w-3.5 h-3.5 text-[#08C7E8]" />
                     <span>{lang === 'ta' ? 'நகலெடு' : 'Copy ID'}</span>
                   </>
                 )}
@@ -334,7 +334,7 @@ export default function ApplicationDetailView() {
             {/* Section 1: Applicant Information */}
             <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
               <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider border-b pb-3 border-slate-100 flex items-center space-x-2">
-                <UserCheck className="w-4 h-4 text-orange-500" />
+                <UserCheck className="w-4 h-4 text-[#155EEF]" />
                 <span>{t.applicantInfoSection}</span>
               </h3>
 
@@ -396,7 +396,7 @@ export default function ApplicationDetailView() {
               return (
                 <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
                   <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider border-b pb-3 border-slate-100 flex items-center space-x-2">
-                    <FileText className="w-4 h-4 text-orange-500" />
+                    <FileText className="w-4 h-4 text-[#155EEF]" />
                     <span>{lang === 'ta' ? 'சமர்ப்பிக்கப்பட்ட சேவை விவரங்கள்' : 'Submitted Service Details'}</span>
                   </h3>
 
@@ -550,9 +550,9 @@ export default function ApplicationDetailView() {
                               href={resolveMediaUrl(`/api/documents/${doc.id}/preview`)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-3 py-1.5 bg-[#0b192c] hover:bg-slate-800 text-white font-bold text-xs rounded-xl flex items-center space-x-1"
+                              className="px-3 py-1.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-bold text-xs rounded-xl flex items-center space-x-1"
                             >
-                              <ExternalLink className="w-3.5 h-3.5 text-orange-400" />
+                              <ExternalLink className="w-3.5 h-3.5 text-[#08C7E8]" />
                               <span>Preview</span>
                             </a>
 
@@ -589,7 +589,7 @@ export default function ApplicationDetailView() {
             {/* Section 4: Audit Status Timeline & Admin Remarks */}
             <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
               <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider border-b pb-3 border-slate-100 flex items-center space-x-2">
-                <History className="w-4 h-4 text-orange-500" />
+                <History className="w-4 h-4 text-[#155EEF]" />
                 <span>Application Status Audit History</span>
               </h3>
 
@@ -597,7 +597,7 @@ export default function ApplicationDetailView() {
                 <div className="relative border-l-2 border-slate-200 ml-3 space-y-4 pl-6 py-2">
                   {details.history.map((hist, idx) => (
                     <div key={idx} className="relative">
-                      <div className="w-3 h-3 bg-orange-500 rounded-full absolute -left-[31px] top-1 ring-4 ring-white"></div>
+                      <div className="w-3 h-3 bg-[#155EEF] rounded-full absolute -left-[31px] top-1 ring-4 ring-white"></div>
                       <div className="text-xs space-y-1">
                         <div className="flex items-center space-x-2">
                           <span className="font-bold text-slate-900 uppercase">{hist.status}</span>
@@ -702,7 +702,7 @@ export default function ApplicationDetailView() {
             <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
               <div className="flex items-center justify-between border-b pb-3 border-slate-100">
                 <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center space-x-2">
-                  <MessageSquare className="w-4 h-4 text-orange-500" />
+                  <MessageSquare className="w-4 h-4 text-[#155EEF]" />
                   <span>Officer Support Chat</span>
                 </h3>
               </div>
@@ -790,7 +790,7 @@ function ApplicationChatBox({ applicationId }) {
               <div key={i} className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
                 <div className={`max-w-md p-3 rounded-2xl text-xs ${
                   isUser
-                    ? 'bg-[#0b192c] text-white rounded-tr-none'
+                    ? 'bg-gradient-to-r from-[#061638] to-[#155EEF] text-white rounded-tr-none'
                     : 'bg-white text-slate-900 border border-slate-200 rounded-tl-none shadow-sm'
                 }`}>
                   <div className="flex items-center space-x-2 text-xs opacity-80 mb-1 font-mono font-bold">
@@ -812,12 +812,12 @@ function ApplicationChatBox({ applicationId }) {
           placeholder="Type a message..."
           value={newMsg}
           onChange={(e) => setNewMsg(e.target.value)}
-          className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 outline-none focus:border-[#0b192c]"
+          className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 outline-none focus:border-[#155EEF]"
         />
         <button
           type="submit"
           disabled={loading || !newMsg.trim()}
-          className="px-4 py-2.5 bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-extrabold text-sm rounded-xl shadow transition-colors"
+          className="px-4 py-2.5 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] disabled:opacity-50 text-white font-extrabold text-sm rounded-xl shadow transition-all"
         >
           Send
         </button>

@@ -56,7 +56,7 @@ export default class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="flex-1 py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white text-xs font-black rounded-xl flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer"
+                className="flex-1 py-3 px-4 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white text-xs font-black rounded-xl flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>{isTamil ? 'பக்கத்தை மீண்டும் ஏற்றுக' : 'Reload Page'}</span>

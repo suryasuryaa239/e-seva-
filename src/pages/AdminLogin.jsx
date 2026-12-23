@@ -234,7 +234,7 @@ export default function AdminLogin() {
             
             <div className="flex items-start justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-2xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-200 text-[#155EEF] flex items-center justify-center">
                   <KeyRound className="w-5 h-5" />
                 </div>
                 <div>
@@ -267,7 +267,7 @@ export default function AdminLogin() {
                       placeholder="admin@eseva.gov.in"
                       value={forgotEmail}
                       onChange={(e) => setForgotEmail(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-semibold outline-none focus:border-orange-500"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-semibold outline-none focus:border-[#155EEF]"
                     />
                   </div>
 
@@ -287,7 +287,7 @@ export default function AdminLogin() {
                       placeholder="Paste reset token..."
                       value={forgotToken}
                       onChange={(e) => setForgotToken(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-mono outline-none focus:border-orange-500"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-mono outline-none focus:border-[#155EEF]"
                     />
                   </div>
 
@@ -302,7 +302,7 @@ export default function AdminLogin() {
                       placeholder="••••••••••••"
                       value={newAdminPass}
                       onChange={(e) => setNewAdminPass(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-semibold outline-none focus:border-orange-500"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-semibold outline-none focus:border-[#155EEF]"
                     />
                   </div>
                 </>
@@ -320,7 +320,7 @@ export default function AdminLogin() {
                 <button
                   type="submit"
                   disabled={forgotLoading}
-                  className="px-5 py-2.5 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold rounded-xl shadow-md transition-all cursor-pointer"
+                  className="px-5 py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold rounded-xl shadow-md transition-all cursor-pointer"
                 >
                   {forgotLoading
                     ? 'Processing...'

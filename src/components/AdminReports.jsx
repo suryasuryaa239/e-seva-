@@ -387,12 +387,12 @@ export default function AdminReports({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-black uppercase text-orange-600 tracking-wider bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+              <span className="text-[11px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                 OFFICIAL AUDIT & REPORTS
               </span>
               <span className="text-xs font-mono text-slate-500">• State E-Seva Administration</span>
             </div>
-            <h2 className="text-xl font-black text-slate-900 mt-1 flex items-center space-x-2">
+            <h2 className="text-xl font-black text-[#101D3A] mt-1 flex items-center space-x-2">
               <span>Government Portal Reports & Analytics</span>
             </h2>
             <p className="text-xs text-slate-500">
@@ -418,7 +418,7 @@ export default function AdminReports({
               disabled={loading}
               className="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center space-x-1.5 transition-colors cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-orange-500' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#155EEF]' : ''}`} />
               <span>Refresh</span>
             </button>
           </div>
@@ -435,19 +435,19 @@ export default function AdminReports({
                 onClick={() => setActiveReport(tab.id)}
                 className={`p-3 rounded-2xl text-left transition-all border cursor-pointer flex flex-col justify-between ${
                   isActive
-                    ? 'bg-[#0b192c] text-white border-[#0b192c] shadow-md ring-2 ring-orange-400/30'
-                    : 'bg-slate-50/80 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300'
+                    ? 'bg-gradient-to-r from-[#061638] to-[#155EEF] text-white border-[#155EEF] shadow-md ring-2 ring-[#08C7E8]/30'
+                    : 'bg-[#F1F6FF]/60 text-[#101D3A] border-blue-100 hover:bg-[#F1F6FF] hover:border-blue-200'
                 }`}
               >
                 <div className="flex items-center space-x-2 mb-1">
-                  <div className={`p-1.5 rounded-lg ${isActive ? 'bg-orange-500 text-white' : 'bg-white text-slate-600 border border-slate-200'}`}>
+                  <div className={`p-1.5 rounded-lg ${isActive ? 'bg-[#08C7E8] text-[#061638]' : 'bg-white text-[#155EEF] border border-blue-100'}`}>
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className={`text-xs font-black truncate ${isActive ? 'text-white' : 'text-slate-900'}`}>
+                  <span className={`text-xs font-black truncate ${isActive ? 'text-white' : 'text-[#101D3A]'}`}>
                     {tab.label}
                   </span>
                 </div>
-                <p className={`text-[10px] truncate ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>
+                <p className={`text-[10px] truncate ${isActive ? 'text-blue-100' : 'text-slate-500'}`}>
                   {tab.desc}
                 </p>
               </button>
@@ -591,7 +591,7 @@ export default function AdminReports({
             {activeReport === 'user_profiles' && (
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-black uppercase text-slate-500 tracking-wider">
+                  <tr className="bg-[#F1F6FF] border-b border-blue-100 text-[10px] font-black uppercase text-[#071D49] tracking-wider">
                     <th className="py-3.5 px-4">Citizen Profile</th>
                     <th className="py-3.5 px-4">Contact Details</th>
                     <th className="py-3.5 px-4">Aadhaar / ID</th>
@@ -678,7 +678,7 @@ export default function AdminReports({
             {activeReport === 'pending' && (
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-black uppercase text-slate-500 tracking-wider">
+                  <tr className="bg-[#F1F6FF] border-b border-blue-100 text-[10px] font-black uppercase text-[#071D49] tracking-wider">
                     <th className="py-3.5 px-4">Application No</th>
                     <th className="py-3.5 px-4">Applicant</th>
                     <th className="py-3.5 px-4">Service & Category</th>
@@ -755,7 +755,7 @@ export default function AdminReports({
             {activeReport === 'payment_pending' && (
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-black uppercase text-slate-500 tracking-wider">
+                  <tr className="bg-[#F1F6FF] border-b border-blue-100 text-[10px] font-black uppercase text-[#071D49] tracking-wider">
                     <th className="py-3.5 px-4">Application Number</th>
                     <th className="py-3.5 px-4">Citizen / Applicant</th>
                     <th className="py-3.5 px-4">Service</th>
@@ -832,7 +832,7 @@ export default function AdminReports({
             {activeReport === 'payment_paid' && (
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-black uppercase text-slate-500 tracking-wider">
+                  <tr className="bg-[#F1F6FF] border-b border-blue-100 text-[10px] font-black uppercase text-[#071D49] tracking-wider">
                     <th className="py-3.5 px-4">Receipt Number</th>
                     <th className="py-3.5 px-4">Transaction ID</th>
                     <th className="py-3.5 px-4">Application No</th>
@@ -889,7 +889,7 @@ export default function AdminReports({
             {activeReport === 'abandoned' && (
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-black uppercase text-slate-500 tracking-wider">
+                  <tr className="bg-[#F1F6FF] border-b border-blue-100 text-[10px] font-black uppercase text-[#071D49] tracking-wider">
                     <th className="py-3.5 px-4">Draft / App Number</th>
                     <th className="py-3.5 px-4">Citizen Details</th>
                     <th className="py-3.5 px-4">Service Selected</th>
