@@ -3143,7 +3143,7 @@ export default function AdminDashboard() {
                                     ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                                     : isRejected
                                     ? 'bg-rose-100 text-rose-800 border-rose-300'
-                                    : 'bg-amber-100 text-amber-800 border-amber-300'
+                                    : 'bg-blue-100 text-[#071D49] border-blue-300'
                                 }`}>
                                   {isVerified ? '✓ Verified' : isRejected ? '⚠ Rejected' : 'Pending Verification'}
                                 </span>
@@ -3152,7 +3152,7 @@ export default function AdminDashboard() {
                               {/* Archival Notes Preview */}
                               <td className="py-4 px-4 sm:px-6 max-w-xs">
                                 {doc.admin_notes ? (
-                                  <div className="bg-amber-50/90 border border-amber-200 p-2 rounded-lg text-[11px] text-amber-950 font-medium leading-snug truncate" title={doc.admin_notes}>
+                                  <div className="bg-blue-50/90 border border-blue-200 p-2 rounded-lg text-[11px] text-[#061638] font-medium leading-snug truncate" title={doc.admin_notes}>
                                     "{doc.admin_notes}"
                                   </div>
                                 ) : (
@@ -3933,9 +3933,9 @@ export default function AdminDashboard() {
                   </button>
                   <button
                     onClick={() => setShowAddCategoryModal(true)}
-                    className="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-extrabold rounded-xl border border-amber-200 transition-all flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                    className="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#071D49] text-xs font-extrabold rounded-xl border border-blue-200 transition-all flex items-center space-x-1.5 cursor-pointer shadow-xs"
                   >
-                    <Plus className="w-3.5 h-3.5 text-amber-600" />
+                    <Plus className="w-3.5 h-3.5 text-[#155EEF]" />
                     <span>New Category</span>
                   </button>
                   <button
@@ -4064,8 +4064,8 @@ export default function AdminDashboard() {
                             title={`Edit Category & Image (${catRecord.name})`}
                             className={`px-2 py-1.5 rounded-r-xl border transition-colors cursor-pointer flex items-center ${
                               isSelected
-                                ? 'bg-[#162b47] text-amber-400 border-slate-700 hover:text-amber-300'
-                                : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-amber-50 hover:text-amber-700'
+                                ? 'bg-[#162b47] text-[#08C7E8] border-slate-700 hover:text-[#08C7E8]'
+                                : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-blue-50 hover:text-[#071D49]'
                             }`}
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -4217,7 +4217,7 @@ export default function AdminDashboard() {
                                       onClick={() => setPositionModal({ isOpen: true, service: srv, targetPos: String(index + 1) })}
                                       className={`px-2.5 py-1 rounded-xl text-xs font-black tracking-tight border transition-all cursor-pointer flex items-center space-x-1 shadow-sm ${
                                         index === 0
-                                          ? 'bg-amber-500 text-white border-amber-600 ring-2 ring-amber-300'
+                                          ? 'bg-[#155EEF] text-white border-[#155EEF] ring-2 ring-[#08C7E8]'
                                           : index === 1
                                           ? 'bg-slate-800 text-white border-slate-900'
                                           : index === 2
@@ -4226,7 +4226,7 @@ export default function AdminDashboard() {
                                       }`}
                                       title={`Click to set exact rank in ${catName}`}
                                     >
-                                      {index === 0 ? <Sparkles className="w-3 h-3 text-amber-200" /> : null}
+                                      {index === 0 ? <Sparkles className="w-3 h-3 text-[#08C7E8]" /> : null}
                                       <span>#{index + 1}</span>
                                     </button>
 
@@ -4303,7 +4303,7 @@ export default function AdminDashboard() {
                                         fee: srv.fee !== undefined ? srv.fee : (srv.total_fee || 60),
                                         saving: false
                                       })}
-                                      className="p-1.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors border border-transparent hover:border-amber-200"
+                                      className="p-1.5 text-slate-400 hover:text-[#155EEF] hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-200"
                                       title="Quick Change Price (₹)"
                                     >
                                       <Edit3 className="w-3.5 h-3.5" />
@@ -4339,10 +4339,10 @@ export default function AdminDashboard() {
                                     </button>
                                     <button
                                       onClick={() => openEditServiceModal(srv)}
-                                      className="bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold px-2.5 py-1.5 rounded-xl text-xs transition-colors border border-amber-200 flex items-center space-x-1 cursor-pointer"
+                                      className="bg-blue-50 hover:bg-blue-100 text-[#071D49] font-extrabold px-2.5 py-1.5 rounded-xl text-xs transition-colors border border-blue-200 flex items-center space-x-1 cursor-pointer"
                                       title="Edit Service"
                                     >
-                                      <Edit3 className="w-3.5 h-3.5 text-amber-600" />
+                                      <Edit3 className="w-3.5 h-3.5 text-[#155EEF]" />
                                       <span>Edit</span>
                                     </button>
                                     <button
@@ -4435,7 +4435,7 @@ export default function AdminDashboard() {
                                     onClick={() => setPositionModal({ isOpen: true, service: srv, targetPos: String(index + 1) })}
                                     className={`px-2 py-0.5 rounded-lg text-xs font-black tracking-tight border shadow-sm ${
                                       index === 0
-                                        ? 'bg-amber-500 text-white border-amber-600 ring-1 ring-amber-300'
+                                        ? 'bg-[#155EEF] text-white border-[#155EEF] ring-1 ring-[#08C7E8]'
                                         : index === 1
                                         ? 'bg-slate-800 text-white border-slate-900'
                                         : 'bg-slate-100 text-slate-700 border-slate-200'
@@ -4489,7 +4489,7 @@ export default function AdminDashboard() {
                                     fee: srv.fee !== undefined ? srv.fee : (srv.total_fee || 60),
                                     saving: false
                                   })}
-                                  className="p-1 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded"
+                                  className="p-1 text-slate-400 hover:text-[#155EEF] hover:bg-blue-50 rounded"
                                   title="Change Price"
                                 >
                                   <Edit3 className="w-3 h-3" />
@@ -4509,9 +4509,9 @@ export default function AdminDashboard() {
                               </button>
                               <button
                                 onClick={() => openEditServiceModal(srv)}
-                                className="py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold text-[11px] rounded-xl border border-amber-200 transition-colors flex items-center justify-center space-x-1 cursor-pointer"
+                                className="py-2 bg-blue-50 hover:bg-blue-100 text-[#071D49] font-extrabold text-[11px] rounded-xl border border-blue-200 transition-colors flex items-center justify-center space-x-1 cursor-pointer"
                               >
-                                <Edit3 className="w-3.5 h-3.5 text-amber-600" />
+                                <Edit3 className="w-3.5 h-3.5 text-[#155EEF]" />
                                 <span>Edit</span>
                               </button>
                               <button
@@ -4966,7 +4966,7 @@ export default function AdminDashboard() {
                             <td className="py-4 px-4">
                               <span className={`inline-flex items-center space-x-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
                                 isRefunded ? 'bg-rose-50 text-rose-700 border-rose-200' :
-                                isFailed ? 'bg-amber-50 text-amber-700 border-amber-200' :
+                                isFailed ? 'bg-blue-50 text-[#071D49] border-blue-200' :
                                 'bg-emerald-50 text-emerald-700 border-emerald-200'
                               }`}>
                                 <CheckCircle className="w-3 h-3" />
@@ -5426,12 +5426,12 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-black">
+                  <div className="w-10 h-10 rounded-xl bg-[#155EEF]/10 text-[#155EEF] flex items-center justify-center font-black">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Under Review</span>
-                    <div className="text-xl font-black text-amber-600">
+                    <div className="text-xl font-black text-[#155EEF]">
                       {careers.filter(c => c.status && c.status.toLowerCase() === 'under review').length}
                     </div>
                   </div>
@@ -5689,12 +5689,12 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-black">
+                  <div className="w-10 h-10 rounded-xl bg-[#155EEF]/10 text-[#155EEF] flex items-center justify-center font-black">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Unread Alerts</span>
-                    <div className="text-xl font-black text-amber-600">
+                    <div className="text-xl font-black text-[#155EEF]">
                       {adminNotifs.filter(n => !n.isRead && !n.is_read).length}
                     </div>
                   </div>
@@ -5824,7 +5824,7 @@ export default function AdminDashboard() {
                             </td>
                             <td className="py-4 px-4">
                               {isUnread ? (
-                                <span className="bg-amber-100 text-amber-900 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border border-amber-300">
+                                <span className="bg-blue-100 text-[#061638] text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border border-blue-300">
                                   UNREAD
                                 </span>
                               ) : (
@@ -5865,7 +5865,7 @@ export default function AdminDashboard() {
                           <h4 className="font-extrabold text-sm text-slate-900">{n.title}</h4>
                         </div>
                         {isUnread && (
-                          <span className="bg-amber-100 text-amber-900 text-[9px] font-black px-2 py-0.5 rounded-full border border-amber-300">
+                          <span className="bg-blue-100 text-[#061638] text-[9px] font-black px-2 py-0.5 rounded-full border border-blue-300">
                             NEW
                           </span>
                         )}
@@ -7078,7 +7078,7 @@ export default function AdminDashboard() {
                       {/* Merchant Webhook & Callback Reference Box */}
                       <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
                         <h5 className="text-xs font-extrabold text-slate-800 flex items-center space-x-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                          <Sparkles className="w-3.5 h-3.5 text-[#155EEF]" />
                           <span>PhonePe Console Integration Webhook Details</span>
                         </h5>
                         <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -7905,7 +7905,7 @@ export default function AdminDashboard() {
                                 <div className="flex items-center space-x-2">
                                   <span className="font-bold text-sm text-slate-900">{doc.document_name}</span>
                                   <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded ${
-                                    isVerified ? 'bg-emerald-100 text-emerald-800' : isRejected ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
+                                    isVerified ? 'bg-emerald-100 text-emerald-800' : isRejected ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-[#071D49]'
                                   }`}>
                                     {doc.verification_status || 'Pending Verification'}
                                   </span>
@@ -8003,11 +8003,11 @@ export default function AdminDashboard() {
                     <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-3">
                       <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                         <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center space-x-2">
-                          <DollarSign className={`w-4 h-4 ${isPaid ? 'text-emerald-600' : isFreeService ? 'text-blue-600' : 'text-amber-500'}`} />
+                          <DollarSign className={`w-4 h-4 ${isPaid ? 'text-emerald-600' : isFreeService ? 'text-blue-600' : 'text-[#155EEF]'}`} />
                           <span>Payment Information</span>
                         </h4>
                         <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${
-                          isPaid ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : isFreeService ? 'bg-blue-100 text-blue-800 border border-blue-200' : 'bg-amber-100 text-amber-800 border border-amber-200'
+                          isPaid ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : isFreeService ? 'bg-blue-100 text-blue-800 border border-blue-200' : 'bg-blue-100 text-[#071D49] border border-blue-200'
                         }`}>
                           {isPaid ? (isDeskPaid ? 'Desk Paid' : 'Online Paid') : isFreeService ? 'Free Service' : 'Payment Pending'}
                         </span>
@@ -8034,8 +8034,8 @@ export default function AdminDashboard() {
                               <span>FREE (No Fee)</span>
                             </span>
                           ) : (
-                            <span className="font-bold text-amber-700 uppercase flex items-center space-x-1 mt-0.5">
-                              <Clock className="w-3.5 h-3.5 text-amber-600 inline shrink-0 animate-pulse" />
+                            <span className="font-bold text-[#071D49] uppercase flex items-center space-x-1 mt-0.5">
+                              <Clock className="w-3.5 h-3.5 text-[#155EEF] inline shrink-0 animate-pulse" />
                               <span>PENDING</span>
                             </span>
                           )}
@@ -8050,7 +8050,7 @@ export default function AdminDashboard() {
 
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                           <span className="text-slate-500 block font-medium">Audit Txn</span>
-                          <span className={`font-mono text-[11px] truncate block mt-0.5 ${isPaid ? 'font-bold text-slate-700' : 'font-semibold text-amber-600'}`} title={paymentTxnDisplay}>
+                          <span className={`font-mono text-[11px] truncate block mt-0.5 ${isPaid ? 'font-bold text-slate-700' : 'font-semibold text-[#155EEF]'}`} title={paymentTxnDisplay}>
                             {paymentTxnDisplay}
                           </span>
                         </div>
@@ -8058,9 +8058,9 @@ export default function AdminDashboard() {
 
                       {/* Desk Action Controls if Payment Pending */}
                       {!isPaid && !isFreeService && (
-                        <div className="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-amber-50/70 p-3 rounded-xl border border-amber-200/80">
-                          <div className="text-[11px] text-amber-900 font-medium flex items-center space-x-2">
-                            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                        <div className="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-blue-50/70 p-3 rounded-xl border border-blue-200/80">
+                          <div className="text-[11px] text-[#061638] font-medium flex items-center space-x-2">
+                            <AlertCircle className="w-4 h-4 text-[#155EEF] shrink-0" />
                             <span>Online fee payment pending from applicant. If citizen paid cash at the counter, mark as paid.</span>
                           </div>
                           <div className="flex items-center space-x-2 shrink-0">
@@ -8155,13 +8155,13 @@ export default function AdminDashboard() {
 
                     {/* CERTIFICATE UPLOAD SECTION (SHOWN WHEN COMPLETED IS SELECTED) */}
                     {(updateStatus === 'Completed' || (updateStatus && updateStatus.toUpperCase() === 'COMPLETED')) && (
-                      <div className="bg-amber-50/80 border-2 border-amber-300/80 rounded-2xl p-4 space-y-3 shadow-sm">
-                        <div className="flex items-center justify-between border-b border-amber-200/80 pb-2">
-                          <span className="text-xs font-black text-amber-950 uppercase tracking-wider flex items-center gap-1.5">
-                            <Award className="w-4 h-4 text-amber-600" />
+                      <div className="bg-blue-50/80 border-2 border-blue-300/80 rounded-2xl p-4 space-y-3 shadow-sm">
+                        <div className="flex items-center justify-between border-b border-blue-200/80 pb-2">
+                          <span className="text-xs font-black text-[#061638] uppercase tracking-wider flex items-center gap-1.5">
+                            <Award className="w-4 h-4 text-[#155EEF]" />
                             Official Certificate Upload
                           </span>
-                          <span className="text-[10px] font-black bg-amber-200/90 text-amber-900 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                          <span className="text-[10px] font-black bg-amber-200/90 text-[#061638] px-2 py-0.5 rounded-full uppercase tracking-wider">
                             Citizen Downloadable
                           </span>
                         </div>
@@ -8183,7 +8183,7 @@ export default function AdminDashboard() {
                           <label className="text-[11px] font-bold text-slate-700 block mb-1">
                             Upload Certificate File (PDF / JPG / PNG)
                           </label>
-                          <div className="relative border-2 border-dashed border-amber-300 hover:border-amber-500 rounded-xl p-3 bg-white text-center transition-all cursor-pointer">
+                          <div className="relative border-2 border-dashed border-blue-300 hover:border-amber-500 rounded-xl p-3 bg-white text-center transition-all cursor-pointer">
                             <input
                               type="file"
                               accept=".pdf,.jpg,.jpeg,.png"
@@ -8223,7 +8223,7 @@ export default function AdminDashboard() {
                               </div>
                             ) : (
                               <div className="py-2">
-                                <Upload className="w-5 h-5 text-amber-500 mx-auto mb-1" />
+                                <Upload className="w-5 h-5 text-[#155EEF] mx-auto mb-1" />
                                 <span className="text-xs font-bold text-slate-700 block">
                                   Click or Drag Certificate File Here
                                 </span>
@@ -8237,7 +8237,7 @@ export default function AdminDashboard() {
 
                         {/* Existing Certificate View if already attached */}
                         {appDetails?.certificate_url && (
-                          <div className="bg-white/90 p-2.5 rounded-xl border border-amber-200/90 flex items-center justify-between text-xs">
+                          <div className="bg-white/90 p-2.5 rounded-xl border border-blue-200/90 flex items-center justify-between text-xs">
                             <div className="flex items-center space-x-2 truncate mr-2">
                               <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
                               <span className="font-bold text-slate-700 truncate">
@@ -8248,7 +8248,7 @@ export default function AdminDashboard() {
                               href={appDetails.certificate_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-xs font-black text-amber-700 hover:text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg border border-amber-300 shrink-0 flex items-center gap-1"
+                              className="text-xs font-black text-[#071D49] hover:text-[#071D49] bg-blue-100 px-2.5 py-1 rounded-lg border border-blue-300 shrink-0 flex items-center gap-1"
                             >
                               <span>View File</span>
                               <ExternalLink className="w-3 h-3" />
@@ -8433,7 +8433,7 @@ export default function AdminDashboard() {
                             <span className="text-[10px] text-slate-500 font-mono">Type: {fld.field_type || fld.type || 'text'}</span>
                           </div>
                           <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
-                            isReq ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                            isReq ? 'bg-blue-100 text-[#071D49] border border-blue-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                           }`}>
                             {isReq ? '🔴 Mandatory' : '🟢 Optional'}
                           </span>
@@ -9188,7 +9188,7 @@ export default function AdminDashboard() {
                         placeholder="Enter New Category Name (e.g. Pension Services)"
                         value={newServiceForm.custom_category_name}
                         onChange={(e) => setNewServiceForm({ ...newServiceForm, custom_category_name: e.target.value })}
-                        className="w-full mt-2 bg-amber-50 border border-amber-300 text-slate-900 rounded-xl px-3.5 py-2 outline-none focus:border-amber-500 font-semibold"
+                        className="w-full mt-2 bg-blue-50 border border-blue-300 text-slate-900 rounded-xl px-3.5 py-2 outline-none focus:border-amber-500 font-semibold"
                         required
                       />
                     )}
@@ -9429,7 +9429,7 @@ export default function AdminDashboard() {
                     </p>
                   </div>
                   <div className="flex items-center space-x-2 text-[11px] font-bold">
-                    <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200">
+                    <span className="px-2 py-0.5 rounded-md bg-blue-100 text-[#071D49] border border-blue-200">
                       🔴 {(newServiceForm.documents || []).filter(d => (typeof d === 'string' ? true : (d.is_required !== false && d.is_required !== 0 && d.is_required !== '0'))).length} Mandatory
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -9510,7 +9510,7 @@ export default function AdminDashboard() {
                           key={idx}
                           className={`p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all ${
                             isReq
-                              ? 'bg-amber-50/70 border-amber-200'
+                              ? 'bg-blue-50/70 border-blue-200'
                               : 'bg-emerald-50/70 border-emerald-200'
                           }`}
                         >
@@ -9533,8 +9533,8 @@ export default function AdminDashboard() {
                                 }}
                                 className={`px-2.5 py-1 text-[11px] font-extrabold rounded-md transition-all cursor-pointer ${
                                   isReq
-                                    ? 'bg-amber-500 text-white shadow-xs'
-                                    : 'text-slate-600 hover:text-amber-800 hover:bg-slate-50'
+                                    ? 'bg-[#155EEF] text-white shadow-xs'
+                                    : 'text-slate-600 hover:text-[#071D49] hover:bg-slate-50'
                                 }`}
                               >
                                 🔴 கட்டாயம் (Mandatory)
@@ -9586,7 +9586,7 @@ export default function AdminDashboard() {
                     <span className="text-[11px] font-bold text-slate-400">Customizable Inputs</span>
                   </div>
                   <div className="flex items-center space-x-1.5 text-xs font-bold">
-                    <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200">
+                    <span className="px-2 py-0.5 rounded-md bg-blue-100 text-[#071D49] border border-blue-200">
                       🔴 {(newServiceForm.fields || []).filter(f => (f.is_required !== false && f.is_required !== 0 && f.is_required !== '0' && f.is_required !== 'false')).length} Mandatory
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -9718,7 +9718,7 @@ export default function AdminDashboard() {
                           key={idx}
                           className={`p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all ${
                             isReq
-                              ? 'bg-amber-50/70 border-amber-200'
+                              ? 'bg-blue-50/70 border-blue-200'
                               : 'bg-emerald-50/70 border-emerald-200'
                           }`}
                         >
@@ -9729,7 +9729,7 @@ export default function AdminDashboard() {
                               <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
                                 isSelect ? 'bg-blue-100 text-blue-800 border border-blue-200' :
                                 isRadio ? 'bg-purple-100 text-purple-800 border border-purple-200' :
-                                isCheck ? 'bg-amber-100 text-amber-800 border border-amber-200' :
+                                isCheck ? 'bg-blue-100 text-[#071D49] border border-blue-200' :
                                 fType === 'date' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
                                 fType === 'textarea' ? 'bg-cyan-100 text-cyan-800 border border-cyan-200' :
                                 'bg-slate-200 text-slate-700'
@@ -9766,8 +9766,8 @@ export default function AdminDashboard() {
                                 }}
                                 className={`px-2.5 py-1 text-[11px] font-extrabold rounded-md transition-all cursor-pointer ${
                                   isReq
-                                    ? 'bg-amber-500 text-white shadow-xs'
-                                    : 'text-slate-600 hover:text-amber-800 hover:bg-slate-50'
+                                    ? 'bg-[#155EEF] text-white shadow-xs'
+                                    : 'text-slate-600 hover:text-[#071D49] hover:bg-slate-50'
                                 }`}
                               >
                                 🔴 கட்டாயம் (Mandatory)
@@ -9847,7 +9847,7 @@ export default function AdminDashboard() {
             
             <div className="flex justify-between items-start border-b border-slate-100 pb-4">
               <div>
-                <span className="text-[10px] font-black uppercase text-amber-600 tracking-wider bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200">
+                <span className="text-[10px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
                   EDIT CONFIGURATION
                 </span>
                 <h3 className="font-extrabold text-xl text-slate-900 mt-1">Edit Service: {editingServiceForm.name}</h3>
@@ -9887,7 +9887,7 @@ export default function AdminDashboard() {
                   <div className="space-y-1">
                     <label className="font-bold text-slate-700 block flex items-center justify-between">
                       <span>Service Name (Tamil) / சேவை பெயர் (தமிழ்)</span>
-                      <span className="text-[10px] text-amber-700 font-semibold">தமிழ் பயன்முறை</span>
+                      <span className="text-[10px] text-[#071D49] font-semibold">தமிழ் பயன்முறை</span>
                     </label>
                     <input
                       type="text"
@@ -9989,7 +9989,7 @@ export default function AdminDashboard() {
                           onClick={() => setEditingServiceForm({ ...editingServiceForm, fee: amt })}
                           className={`px-2 py-0.5 rounded-lg text-[10px] font-extrabold transition-all border ${
                             Number(editingServiceForm.fee) === amt
-                              ? 'bg-amber-600 text-white border-amber-700 shadow-sm'
+                              ? 'bg-[#155EEF] text-white border-[#071D49] shadow-sm'
                               : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
                           }`}
                         >
@@ -10042,7 +10042,7 @@ export default function AdminDashboard() {
                 <div className="space-y-3 pt-1 border-t border-slate-100">
                   <div className="flex items-center justify-between">
                     <label className="font-bold text-slate-900 flex items-center space-x-1.5">
-                      <ImageIcon className="w-4 h-4 text-amber-600" />
+                      <ImageIcon className="w-4 h-4 text-[#155EEF]" />
                       <span>Service Banner Image / Icon (Optional)</span>
                     </label>
                     <span className="text-[10px] text-slate-400 font-mono">Upload File or Provide URL</span>
@@ -10065,7 +10065,7 @@ export default function AdminDashboard() {
                             }));
                           }
                         }}
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2 outline-none file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#061638] file:text-white hover:file:bg-amber-600 cursor-pointer"
+                        className="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2 outline-none file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#061638] file:text-white hover:file:bg-[#155EEF] cursor-pointer"
                       />
                     </div>
 
@@ -10104,8 +10104,8 @@ export default function AdminDashboard() {
                           }))}
                           className={`px-2.5 py-1 text-[11px] font-bold rounded-lg border transition-colors cursor-pointer ${
                             editingServiceForm.image_url_input === p.url && !editingServiceForm.image_file
-                              ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
-                              : 'bg-slate-100 hover:bg-amber-50 hover:text-amber-800 text-slate-700 border-slate-200'
+                              ? 'bg-[#155EEF] text-white border-[#071D49] shadow-xs'
+                              : 'bg-slate-100 hover:bg-blue-50 hover:text-[#071D49] text-slate-700 border-slate-200'
                           }`}
                         >
                           {p.name}
@@ -10137,7 +10137,7 @@ export default function AdminDashboard() {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2">
                   <div>
                     <h4 className="font-black text-slate-900 uppercase text-xs tracking-wider flex items-center space-x-1.5">
-                      <FileCheck className="w-4 h-4 text-amber-600" />
+                      <FileCheck className="w-4 h-4 text-[#155EEF]" />
                       <span>2. Required Proof Documents (சான்று ஆவணங்கள்)</span>
                     </h4>
                     <p className="text-[11px] text-slate-500 font-medium mt-0.5">
@@ -10145,7 +10145,7 @@ export default function AdminDashboard() {
                     </p>
                   </div>
                   <div className="flex items-center space-x-2 text-[11px] font-bold">
-                    <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200">
+                    <span className="px-2 py-0.5 rounded-md bg-blue-100 text-[#071D49] border border-blue-200">
                       🔴 {(editingServiceForm.documents || []).filter(d => (typeof d === 'string' ? true : (d.is_required !== false && d.is_required !== 0 && d.is_required !== '0'))).length} Mandatory
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -10204,7 +10204,7 @@ export default function AdminDashboard() {
                         });
                       }
                     }}
-                    className="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs shrink-0 shadow-xs transition-colors flex items-center space-x-1 cursor-pointer"
+                    className="px-4 py-2.5 bg-[#155EEF] hover:bg-[#071D49] text-white font-bold rounded-xl text-xs shrink-0 shadow-xs transition-colors flex items-center space-x-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Document</span>
@@ -10226,7 +10226,7 @@ export default function AdminDashboard() {
                           key={idx}
                           className={`p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all ${
                             isReq
-                              ? 'bg-amber-50/70 border-amber-200'
+                              ? 'bg-blue-50/70 border-blue-200'
                               : 'bg-emerald-50/70 border-emerald-200'
                           }`}
                         >
@@ -10249,8 +10249,8 @@ export default function AdminDashboard() {
                                 }}
                                 className={`px-2.5 py-1 text-[11px] font-extrabold rounded-md transition-all cursor-pointer ${
                                   isReq
-                                    ? 'bg-amber-500 text-white shadow-xs'
-                                    : 'text-slate-600 hover:text-amber-800 hover:bg-slate-50'
+                                    ? 'bg-[#155EEF] text-white shadow-xs'
+                                    : 'text-slate-600 hover:text-[#071D49] hover:bg-slate-50'
                                 }`}
                               >
                                 🔴 கட்டாயம் (Mandatory)
@@ -10302,7 +10302,7 @@ export default function AdminDashboard() {
                     <span className="text-[11px] font-bold text-slate-400">Customizable Inputs</span>
                   </div>
                   <div className="flex items-center space-x-1.5 text-xs font-bold">
-                    <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200">
+                    <span className="px-2 py-0.5 rounded-md bg-blue-100 text-[#071D49] border border-blue-200">
                       🔴 {(editingServiceForm.fields || []).filter(f => (f.is_required !== false && f.is_required !== 0 && f.is_required !== '0' && f.is_required !== 'false')).length} Mandatory
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -10384,7 +10384,7 @@ export default function AdminDashboard() {
                             });
                           }
                         }}
-                        className="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs shadow-xs transition-colors flex items-center justify-center space-x-1 cursor-pointer"
+                        className="w-full py-2 bg-[#155EEF] hover:bg-[#071D49] text-white font-bold rounded-xl text-xs shadow-xs transition-colors flex items-center justify-center space-x-1 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add Field</span>
@@ -10434,7 +10434,7 @@ export default function AdminDashboard() {
                           key={idx}
                           className={`p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all ${
                             isReq
-                              ? 'bg-amber-50/70 border-amber-200'
+                              ? 'bg-blue-50/70 border-blue-200'
                               : 'bg-emerald-50/70 border-emerald-200'
                           }`}
                         >
@@ -10445,7 +10445,7 @@ export default function AdminDashboard() {
                               <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
                                 isSelect ? 'bg-blue-100 text-blue-800 border border-blue-200' :
                                 isRadio ? 'bg-purple-100 text-purple-800 border border-purple-200' :
-                                isCheck ? 'bg-amber-100 text-amber-800 border border-amber-200' :
+                                isCheck ? 'bg-blue-100 text-[#071D49] border border-blue-200' :
                                 fType === 'date' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
                                 fType === 'textarea' ? 'bg-cyan-100 text-cyan-800 border border-cyan-200' :
                                 'bg-slate-200 text-slate-700'
@@ -10482,8 +10482,8 @@ export default function AdminDashboard() {
                                 }}
                                 className={`px-2.5 py-1 text-[11px] font-extrabold rounded-md transition-all cursor-pointer ${
                                   isReq
-                                    ? 'bg-amber-500 text-white shadow-xs'
-                                    : 'text-slate-600 hover:text-amber-800 hover:bg-slate-50'
+                                    ? 'bg-[#155EEF] text-white shadow-xs'
+                                    : 'text-slate-600 hover:text-[#071D49] hover:bg-slate-50'
                                 }`}
                               >
                                 🔴 கட்டாயம் (Mandatory)
@@ -10542,7 +10542,7 @@ export default function AdminDashboard() {
                 <button
                   type="submit"
                   disabled={savingEditService}
-                  className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
+                  className="px-6 py-2.5 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
                 >
                   {savingEditService ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -10625,9 +10625,9 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setPositionModal(prev => ({ ...prev, targetPos: '1' }))}
-                        className="px-3 py-2 rounded-xl text-xs font-black bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+                        className="px-3 py-2 rounded-xl text-xs font-black bg-blue-50 hover:bg-blue-100 text-[#071D49] border border-blue-300 transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                        <Sparkles className="w-3.5 h-3.5 text-[#155EEF]" />
                         <span>🥇 1st in Category</span>
                       </button>
                       <button
@@ -10790,7 +10790,7 @@ export default function AdminDashboard() {
             
             <div className="flex justify-between items-start border-b border-slate-100 pb-4">
               <div>
-                <span className="text-[10px] font-black uppercase text-amber-600 tracking-wider bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200">
+                <span className="text-[10px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
                   CATEGORY MANAGER
                 </span>
                 <h3 className="font-extrabold text-xl text-slate-900 mt-1">Create New Category</h3>
@@ -10833,7 +10833,7 @@ export default function AdminDashboard() {
               {/* Category Responsive Images (PC / Mobile / Tablet) */}
               <div className="space-y-3 pt-2 border-t border-slate-100">
                 <label className="font-bold text-slate-900 flex items-center space-x-1.5">
-                  <ImageIcon className="w-4 h-4 text-amber-600" />
+                  <ImageIcon className="w-4 h-4 text-[#155EEF]" />
                   <span>Category Images by Device (PC / Mobile / Tablet)</span>
                 </label>
 
@@ -10847,9 +10847,9 @@ export default function AdminDashboard() {
                     <div key={slot.key} className="p-3 bg-slate-50/90 border border-slate-200 rounded-2xl space-y-2">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-1.5 font-extrabold text-slate-800 text-[11px] flex-wrap">
-                          <IconComp className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                          <IconComp className="w-3.5 h-3.5 text-[#155EEF] shrink-0" />
                           <span>{slot.label}</span>
-                          <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                          <span className="text-[10px] font-bold text-[#071D49] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
                             {slot.ratioLabel}
                           </span>
                         </div>
@@ -10917,7 +10917,7 @@ export default function AdminDashboard() {
                 <button
                   type="submit"
                   disabled={creatingCategory}
-                  className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
+                  className="px-6 py-2.5 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
                 >
                   {creatingCategory ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -10940,7 +10940,7 @@ export default function AdminDashboard() {
           <div className="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-200">
             <div className="flex justify-between items-start border-b border-slate-100 pb-4">
               <div>
-                <span className="text-[10px] font-black uppercase text-amber-600 tracking-wider bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200">
+                <span className="text-[10px] font-black uppercase text-[#155EEF] tracking-wider bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
                   EDIT CATEGORY & IMAGE
                 </span>
                 <h3 className="font-extrabold text-xl text-slate-900 mt-1">Update Category</h3>
@@ -10978,7 +10978,7 @@ export default function AdminDashboard() {
 
               <div className="space-y-3 pt-2 border-t border-slate-100">
                 <label className="font-bold text-slate-900 flex items-center space-x-1.5">
-                  <ImageIcon className="w-4 h-4 text-amber-600" />
+                  <ImageIcon className="w-4 h-4 text-[#155EEF]" />
                   <span>Category Images by Device (PC / Mobile / Tablet)</span>
                 </label>
 
@@ -10992,9 +10992,9 @@ export default function AdminDashboard() {
                     <div key={slot.key} className="p-3 bg-slate-50/90 border border-slate-200 rounded-2xl space-y-2">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-1.5 font-extrabold text-slate-800 text-[11px] flex-wrap">
-                          <IconComp className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                          <IconComp className="w-3.5 h-3.5 text-[#155EEF] shrink-0" />
                           <span>{slot.label}</span>
-                          <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                          <span className="text-[10px] font-bold text-[#071D49] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
                             {slot.ratioLabel}
                           </span>
                         </div>
@@ -11061,7 +11061,7 @@ export default function AdminDashboard() {
                 <button
                   type="submit"
                   disabled={savingEditCategory}
-                  className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
+                  className="px-6 py-2.5 bg-[#155EEF] hover:bg-[#071D49] text-white font-extrabold rounded-xl shadow transition-colors flex items-center space-x-2 disabled:opacity-50"
                 >
                   {savingEditCategory ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
