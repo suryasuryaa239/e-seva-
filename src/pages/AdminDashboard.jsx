@@ -11,7 +11,7 @@ import {
   Sliders, Image as ImageIcon, Upload, Download, Palette,
   Share2, Send, Linkedin, Twitter, Globe, Facebook, Instagram, Youtube, MessageCircle,
   GripVertical, MoveUp, MoveDown, Sparkles, Megaphone,
-  FileSpreadsheet, Database, Monitor, Smartphone, Tablet
+  FileSpreadsheet, Database, Monitor, Smartphone, Tablet, ArrowRight
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
