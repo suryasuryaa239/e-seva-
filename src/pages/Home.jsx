@@ -187,7 +187,7 @@ export default function Home() {
     <div className="space-y-0 bg-[#F1F6FF] selection:bg-[#155EEF] selection:text-white">
       
       {/* 1. HERO SECTION (DEEP NAVY + GEOMETRIC GRADIENTS + SUBTLE CYAN LIGHT) */}
-      <section className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#0B2B6B] text-white py-12 sm:py-16 lg:py-20 border-b border-[#155EEF]/30 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#0B2B6B] text-white pt-6 sm:pt-8 pb-12 sm:pb-16 lg:pb-20 border-b border-[#155EEF]/30 relative overflow-hidden">
         
         {/* Abstract Geometric Gradients & Subtle Cyan Light */}
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -195,7 +195,134 @@ export default function Home() {
         <div className="absolute inset-0 opacity-[0.07] pointer-events-none bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] [background-size:36px_36px]"></div>
         <div className="hidden lg:block absolute top-10 right-16 w-72 h-72 rounded-full border border-[#08C7E8]/15 pointer-events-none"></div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8 sm:space-y-10">
+
+          {heroBanners.length > 0 && (() => {
+            const activeBanner = heroBanners[currentSlide] || heroBanners[0] || {};
+            const isValidImgStr = (u) => Boolean(u && typeof u === 'string' && u.trim().length > 60);
+            const activeBannerImage = resolveMediaUrl(
+              bannerViewport === 'mobile'
+                ? ((isValidImgStr(activeBanner.mobile_image_url) && activeBanner.mobile_image_url) || (isValidImgStr(activeBanner.desktop_image_url) && activeBanner.desktop_image_url) || activeBanner.image_url)
+                : bannerViewport === 'tablet'
+                ? ((isValidImgStr(activeBanner.tablet_image_url) && activeBanner.tablet_image_url) || (isValidImgStr(activeBanner.desktop_image_url) && activeBanner.desktop_image_url) || activeBanner.image_url)
+                : ((isValidImgStr(activeBanner.desktop_image_url) && activeBanner.desktop_image_url) || activeBanner.image_url || activeBanner.tablet_image_url || activeBanner.mobile_image_url)
+            );
+            const imagePosClass = activeBanner.image_position === 'bottom'
+              ? 'object-bottom'
+              : activeBanner.image_position === 'top'
+              ? 'object-top'
+              : 'object-center';
+            const isContain = activeBanner.image_fit === 'contain';
+
+            return (
+              <div className="relative bg-slate-950 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/15 text-white min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] flex items-end sm:items-center justify-start group">
+                
+                {/* Active Banner Background Image - 100% vibrant, NO blue shade */}
+                <div className="absolute inset-0 z-0 overflow-hidden flex items-center justify-center">
+                  {isContain && (
+                    <img
+                      src={activeBannerImage}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-15 scale-110 pointer-events-none"
+                      onLoad={(e) => {
+                        e.target.style.display = '';
+                      }}
+                    />
+                  )}
+                  <img
+                    src={activeBannerImage}
+                    alt={activeBanner.title || 'Hero Banner'}
+                    className={`w-full h-full transition-all duration-700 ${
+                      isContain ? 'object-contain relative z-10 max-h-[540px]' : `object-cover ${imagePosClass}`
+                    } opacity-100`}
+                    onLoad={(e) => {
+                      e.target.style.display = '';
+                    }}
+                    onError={(e) => {
+                      // Fallback to desktop/general image if mobile URL failed
+                      if (activeBanner.desktop_image_url && e.target.src !== resolveMediaUrl(activeBanner.desktop_image_url)) {
+                        e.target.src = resolveMediaUrl(activeBanner.desktop_image_url);
+                        e.target.style.display = '';
+                      } else if (activeBanner.image_url && e.target.src !== resolveMediaUrl(activeBanner.image_url)) {
+                        e.target.src = resolveMediaUrl(activeBanner.image_url);
+                        e.target.style.display = '';
+                      } else {
+                        e.target.style.display = 'none';
+                      }
+                    }}
+                  />
+                </div>
+
+                {/* Content Overlay - Title & Buttons directly on image (100% transparent, NO blue card, NO blue shade on mobile or desktop) */}
+                {Boolean(activeBanner.title) ? (
+                  <div className="relative z-10 p-4 sm:p-10 lg:p-14 max-w-xl w-full flex flex-col justify-end sm:justify-center pointer-events-none">
+                    <div className="space-y-2.5 sm:space-y-4 pointer-events-auto bg-transparent backdrop-blur-none p-0 rounded-none border-none shadow-none">
+                      <div className="flex items-center space-x-2">
+                        <span className="inline-block text-[10px] sm:text-[11px] font-black uppercase text-[#08C7E8] tracking-widest bg-black/60 border border-[#08C7E8]/40 px-2.5 py-0.5 rounded-full shadow-lg backdrop-blur-sm">
+                          {t.portalName} • PROMOTION
+                        </span>
+                      </div>
+
+                      <h1 className="font-heading font-extrabold text-xl sm:text-3xl lg:text-4xl tracking-tight leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] animate-in fade-in duration-300">
+                        {activeBanner.title}
+                      </h1>
+
+                      {activeBanner.description && (
+                        <p className="text-white drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)] text-xs sm:text-sm font-medium leading-relaxed line-clamp-2 sm:line-clamp-3">
+                          {activeBanner.description}
+                        </p>
+                      )}
+
+                      {/* Actions */}
+                      <div className="pt-1 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                        <Link
+                          to={activeBanner.link_url || '/services'}
+                          className="bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#087BFF] hover:to-[#08C7E8] text-white font-extrabold text-xs sm:text-sm px-4.5 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-2xl transition-all flex items-center gap-2 group cursor-pointer"
+                        >
+                          <span>{t.exploreServices || (lang === 'ta' ? 'சேவைகளைப் பார்க்கவும்' : 'Explore Services')}</span>
+                          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:translate-x-1 transition-transform" />
+                        </Link>
+
+                        <Link
+                          to="/track"
+                          className="bg-black/50 hover:bg-black/70 text-white font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border border-white/30 backdrop-blur-md shadow-2xl transition-all cursor-pointer"
+                        >
+                          {t.trackAppHero || t.trackApp || (lang === 'ta' ? 'விண்ணப்பத்தைக் கண்காணிக்கவும்' : 'Track Application')}
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  /* If pure image banner without title: Full clickable link */
+                  activeBanner.link_url && (
+                    <Link
+                      to={activeBanner.link_url}
+                      className="absolute inset-0 z-10 cursor-pointer"
+                      aria-label={activeBanner.title || 'Banner Link'}
+                    />
+                  )
+                )}
+
+                {/* Carousel Indicators / Controls */}
+                {heroBanners.length > 1 && (
+                  <div className="absolute bottom-5 right-6 z-20 flex items-center space-x-2 bg-slate-950/60 backdrop-blur-md px-3.5 py-2 rounded-full border border-slate-800">
+                    {heroBanners.map((banner, idx) => (
+                      <button
+                        key={banner.id || idx}
+                        onClick={() => setCurrentSlide(idx)}
+                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                          currentSlide === idx ? 'w-7 bg-[#08C7E8]' : 'w-2 bg-slate-600 hover:bg-slate-400'
+                        }`}
+                        title={`Go to slide ${idx + 1}: ${banner.title || 'Slide'}`}
+                      />
+                    ))}
+                  </div>
+                )}
+
+              </div>
+            );
+          })()}
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* LEFT: BADGE, HEADLINE, DESCRIPTION & ACTION BUTTONS */}
@@ -297,133 +424,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          {heroBanners.length > 0 && (() => {
-            const activeBanner = heroBanners[currentSlide] || heroBanners[0] || {};
-            const isValidImgStr = (u) => Boolean(u && typeof u === 'string' && u.trim().length > 60);
-            const activeBannerImage = resolveMediaUrl(
-              bannerViewport === 'mobile'
-                ? ((isValidImgStr(activeBanner.mobile_image_url) && activeBanner.mobile_image_url) || (isValidImgStr(activeBanner.desktop_image_url) && activeBanner.desktop_image_url) || activeBanner.image_url)
-                : bannerViewport === 'tablet'
-                ? ((isValidImgStr(activeBanner.tablet_image_url) && activeBanner.tablet_image_url) || (isValidImgStr(activeBanner.desktop_image_url) && activeBanner.desktop_image_url) || activeBanner.image_url)
-                : ((isValidImgStr(activeBanner.desktop_image_url) && activeBanner.desktop_image_url) || activeBanner.image_url || activeBanner.tablet_image_url || activeBanner.mobile_image_url)
-            );
-            const imagePosClass = activeBanner.image_position === 'bottom'
-              ? 'object-bottom'
-              : activeBanner.image_position === 'top'
-              ? 'object-top'
-              : 'object-center';
-            const isContain = activeBanner.image_fit === 'contain';
-
-            return (
-              <div className="relative bg-slate-950 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-800 text-white min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] flex items-end sm:items-center justify-start group">
-                
-                {/* Active Banner Background Image - 100% vibrant, NO blue shade */}
-                <div className="absolute inset-0 z-0 overflow-hidden flex items-center justify-center">
-                  {isContain && (
-                    <img
-                      src={activeBannerImage}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-15 scale-110 pointer-events-none"
-                      onLoad={(e) => {
-                        e.target.style.display = '';
-                      }}
-                    />
-                  )}
-                  <img
-                    src={activeBannerImage}
-                    alt={activeBanner.title || 'Hero Banner'}
-                    className={`w-full h-full transition-all duration-700 ${
-                      isContain ? 'object-contain relative z-10 max-h-[540px]' : `object-cover ${imagePosClass}`
-                    } opacity-100`}
-                    onLoad={(e) => {
-                      e.target.style.display = '';
-                    }}
-                    onError={(e) => {
-                      // Fallback to desktop/general image if mobile URL failed
-                      if (activeBanner.desktop_image_url && e.target.src !== resolveMediaUrl(activeBanner.desktop_image_url)) {
-                        e.target.src = resolveMediaUrl(activeBanner.desktop_image_url);
-                        e.target.style.display = '';
-                      } else if (activeBanner.image_url && e.target.src !== resolveMediaUrl(activeBanner.image_url)) {
-                        e.target.src = resolveMediaUrl(activeBanner.image_url);
-                        e.target.style.display = '';
-                      } else {
-                        e.target.style.display = 'none';
-                      }
-                    }}
-                  />
-                </div>
-
-                {/* Content Overlay - Title & Buttons directly on image (100% transparent, NO blue card, NO blue shade on mobile or desktop) */}
-                {Boolean(activeBanner.title) ? (
-                  <div className="relative z-10 p-4 sm:p-10 lg:p-14 max-w-xl w-full flex flex-col justify-end sm:justify-center pointer-events-none">
-                    <div className="space-y-2.5 sm:space-y-4 pointer-events-auto bg-transparent backdrop-blur-none p-0 rounded-none border-none shadow-none">
-                      <div className="flex items-center space-x-2">
-                        <span className="inline-block text-[10px] sm:text-[11px] font-black uppercase text-orange-400 tracking-widest bg-black/60 border border-orange-500/40 px-2.5 py-0.5 rounded-full shadow-lg backdrop-blur-sm">
-                          {t.portalName} • PROMOTION
-                        </span>
-                      </div>
-
-                      <h1 className="font-heading font-extrabold text-xl sm:text-3xl lg:text-4xl tracking-tight leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] animate-in fade-in duration-300">
-                        {activeBanner.title}
-                      </h1>
-
-                      {activeBanner.description && (
-                        <p className="text-white drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)] text-xs sm:text-sm font-medium leading-relaxed line-clamp-2 sm:line-clamp-3">
-                          {activeBanner.description}
-                        </p>
-                      )}
-
-                      {/* Actions */}
-                      <div className="pt-1 flex flex-wrap items-center gap-2.5 sm:gap-3">
-                        <Link
-                          to={activeBanner.link_url || '/services'}
-                          className="bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs sm:text-sm px-4.5 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-2xl transition-all flex items-center gap-2 group cursor-pointer"
-                        >
-                          <span>{t.exploreServices || (lang === 'ta' ? 'சேவைகளைப் பார்க்கவும்' : 'Explore Services')}</span>
-                          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:translate-x-1 transition-transform" />
-                        </Link>
-
-                        <Link
-                          to="/track"
-                          className="bg-black/50 hover:bg-black/70 text-white font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border border-white/30 backdrop-blur-md shadow-2xl transition-all cursor-pointer"
-                        >
-                          {t.trackAppHero || t.trackApp || (lang === 'ta' ? 'விண்ணப்பத்தைக் கண்காணிக்கவும்' : 'Track Application')}
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  /* If pure image banner without title: Full clickable link */
-                  activeBanner.link_url && (
-                    <Link
-                      to={activeBanner.link_url}
-                      className="absolute inset-0 z-10 cursor-pointer"
-                      aria-label={activeBanner.title || 'Banner Link'}
-                    />
-                  )
-                )}
-
-                {/* Carousel Indicators / Controls */}
-                {heroBanners.length > 1 && (
-                  <div className="absolute bottom-5 right-6 z-20 flex items-center space-x-2 bg-slate-950/60 backdrop-blur-md px-3.5 py-2 rounded-full border border-slate-800">
-                    {heroBanners.map((banner, idx) => (
-                      <button
-                        key={banner.id || idx}
-                        onClick={() => setCurrentSlide(idx)}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          currentSlide === idx ? 'w-7 bg-orange-500' : 'w-2 bg-slate-600 hover:bg-slate-400'
-                        }`}
-                        title={`Go to slide ${idx + 1}: ${banner.title || 'Slide'}`}
-                      />
-                    ))}
-                  </div>
-                )}
-
-              </div>
-            );
-          })()}
 
         </div>
       </section>
