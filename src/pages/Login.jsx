@@ -76,7 +76,8 @@ export default function Login() {
         );
         loginUser(data.user, data.token);
         const searchParams = new URLSearchParams(window.location.search);
-        const redirect = isRegister ? '/dashboard' : (searchParams.get('redirect') || '/dashboard');
+        const rawRedirect = searchParams.get('redirect') || '/dashboard';
+        const redirect = isRegister || rawRedirect.startsWith('/admin') ? '/dashboard' : rawRedirect;
         navigate(redirect);
       } else {
         addToast(data.error || (lang === 'ta' ? 'அனுமதி தோல்வி' : 'Authentication failed'), 'error');

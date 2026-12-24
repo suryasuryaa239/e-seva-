@@ -281,118 +281,42 @@ export default function UserDashboard() {
   const logoSrc = siteSettings?.site_logo_url ? resolveMediaUrl(siteSettings.site_logo_url) : '/logo.png';
 
   return (
-    <div className="min-h-screen bg-[#F1F6FF] flex font-sans text-[#101D3A] selection:bg-[#155EEF] selection:text-white">
-      {/* MOBILE SIDEBAR BACKDROP */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-[#061638]/60 backdrop-blur-xs lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
-
-      {/* 1. DARK NAVY GRADIENT SIDEBAR */}
-      <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-[#061638] via-[#071D49] to-[#061638] text-white flex flex-col border-r border-white/10 shadow-2xl transform transition-transform duration-300 lg:static lg:translate-x-0 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
-      >
-        <div className="p-6 border-b border-white/10 flex items-center justify-between">
-          <Link to="/" className="flex items-center space-x-3">
-            <img
-              src={logoSrc}
-              alt="E-Seva Logo"
-              className="w-10 h-10 rounded-xl object-contain bg-white p-1 shadow-md"
-            />
-            <div>
-              <span className="font-black text-base tracking-tight text-white block leading-tight">
-                {siteSettings?.site_name || 'E-Connect Seva'}
-              </span>
-              <span className="text-[11px] font-bold text-[#08C7E8] uppercase tracking-wider">
-                {lang === 'ta' ? 'பயனர் தளம்' : 'Citizen Portal'}
-              </span>
-            </div>
-          </Link>
-          <button
-            onClick={() => setSidebarOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg text-slate-300 hover:bg-white/10"
-            aria-label="Close sidebar"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
-          {sidebarLinks.map((item, idx) => {
-            const Icon = item.icon;
-            const isActive = location.pathname === item.to && idx === sidebarLinks.findIndex(l => l.to === item.to);
-            return (
-              <Link
-                key={`${item.to}-${item.label}`}
-                to={item.to}
-                onClick={() => setSidebarOpen(false)}
-                className={`flex items-center space-x-3 px-3.5 py-2.5 text-sm font-bold transition-all ${
-                  isActive
-                    ? 'bg-gradient-to-r from-[#155EEF] to-[#08C7E8] text-white rounded-full shadow-lg shadow-[#155EEF]/30'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white rounded-xl'
-                }`}
-              >
-                <span className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-[#08C7E8]'
-                }`}>
-                  <Icon className="w-4 h-4" />
-                </span>
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="p-4 border-t border-white/10">
-          <div className="bg-[#071D49] rounded-2xl p-4 border border-white/10 space-y-2">
-            <div className="flex items-center space-x-2 text-xs font-bold text-[#08C7E8]">
-              <ShieldCheck className="w-4 h-4" />
-              <span>{lang === 'ta' ? 'பாதுகாப்பான சேவை' : 'Verified Portal'}</span>
-            </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              {lang === 'ta'
-                ? 'உங்கள் விண்ணப்பங்கள் மற்றும் ஆவணங்கள் பாதுகாக்கப்பட்டுள்ளன.'
-                : 'Your applications and documents are securely synced.'}
-            </p>
-          </div>
-        </div>
-      </aside>
-
+    <div className="min-h-screen bg-[#F1F6FF] flex flex-col font-sans text-[#101D3A] selection:bg-[#155EEF] selection:text-white">
       {/* MAIN CONTENT AREA */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* 2. TOP HEADER — WHITE ROUNDED PANEL */}
-        <div className="px-4 sm:px-8 pt-4 sticky top-0 z-30">
-          <header className="max-w-7xl mx-auto bg-white rounded-2xl border border-slate-200/80 shadow-sm px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-            <div className="flex items-center space-x-3 min-w-0">
-              <button
-                onClick={() => setSidebarOpen(true)}
-                className="lg:hidden p-2 rounded-xl bg-[#061638] text-white hover:bg-[#155EEF] transition-colors"
-                aria-label="Open menu"
-              >
-                <Menu className="w-5 h-5" />
-              </button>
-              <div className="min-w-0">
-                <h1 className="text-lg sm:text-xl font-black text-[#061638] truncate">
-                  {lang === 'ta' ? 'வணக்கம், ' : 'Welcome back, '}{user?.name || (lang === 'ta' ? 'குடிமகன்' : 'Citizen')}
-                </h1>
-                <p className="text-xs text-[#64748B] truncate">
-                  {user?.email || user?.mobile || (lang === 'ta' ? 'உங்கள் சேவை விவரங்கள்' : 'Manage your digital services & status')}
-                </p>
+        {/* 1. TOP HEADER & CITIZEN QUICK LINKS BAR */}
+        <div className="px-4 sm:px-8 pt-6">
+          <header className="max-w-7xl mx-auto bg-white rounded-2xl border border-slate-200/80 shadow-sm px-4 sm:px-6 py-4 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center space-x-3 min-w-0">
+                <img
+                  src={logoSrc}
+                  alt="E-Seva Logo"
+                  className="w-10 h-10 rounded-xl object-contain bg-[#F1F6FF] border border-blue-100 p-1 shrink-0"
+                />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-lg sm:text-xl font-black text-[#061638] truncate">
+                      {lang === 'ta' ? 'வணக்கம், ' : 'Welcome back, '}{user?.name || (lang === 'ta' ? 'குடிமகன்' : 'Citizen')}
+                    </h1>
+                    <span className="hidden sm:inline-block text-[10px] font-black text-[#155EEF] bg-[#F1F6FF] border border-[#155EEF]/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                      {lang === 'ta' ? 'பயனர் தளம்' : 'Citizen Portal'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#64748B] truncate">
+                    {user?.email || user?.mobile || (lang === 'ta' ? 'உங்கள் சேவை விவரங்கள்' : 'Manage your digital services & status')}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
-              <Link
-                to="/payments"
-                className="hidden sm:inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#F1F6FF] border border-[#155EEF]/20 text-[#061638] hover:border-[#155EEF] text-xs font-bold transition-all"
-              >
-                <CreditCard className="w-4 h-4 text-[#155EEF]" />
-                <span>{lang === 'ta' ? 'கட்டணப் பதிவேடு' : 'Payment Ledger'}</span>
-              </Link>
+              <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
+                <Link
+                  to="/payments"
+                  className="hidden sm:inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#F1F6FF] border border-[#155EEF]/20 text-[#061638] hover:border-[#155EEF] text-xs font-bold transition-all"
+                >
+                  <CreditCard className="w-4 h-4 text-[#155EEF]" />
+                  <span>{lang === 'ta' ? 'கட்டணப் பதிவேடு' : 'Payment Ledger'}</span>
+                </Link>
 
               <NotificationBell />
 
@@ -403,7 +327,30 @@ export default function UserDashboard() {
                 <User className="w-4 h-4 text-[#08C7E8]" />
                 <span className="hidden md:inline">{lang === 'ta' ? 'சுயவிவரம்' : 'Profile'}</span>
               </Link>
+              </div>
             </div>
+
+            {/* Citizen Quick Navigation Pills (No Admin Sidebar) */}
+            <nav className="flex items-center gap-2 overflow-x-auto pt-3 border-t border-slate-100 pb-0.5">
+              {sidebarLinks.map((item, idx) => {
+                const Icon = item.icon;
+                const isActive = location.pathname === item.to && idx === sidebarLinks.findIndex(l => l.to === item.to);
+                return (
+                  <Link
+                    key={`${item.to}-${item.label}`}
+                    to={item.to}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
+                      isActive
+                        ? 'bg-gradient-to-r from-[#155EEF] to-[#087BFF] text-white shadow-sm'
+                        : 'bg-[#F1F6FF]/80 text-[#061638] hover:bg-blue-100/70 border border-blue-100'
+                    }`}
+                  >
+                    <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-[#155EEF]'}`} />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
           </header>
         </div>
 
