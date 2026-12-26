@@ -7514,14 +7514,14 @@ export default function AdminDashboard() {
                   >
                     All ({services.length})
                   </button>
-                  {categories.map((cat) => {
+                  {(categoriesList || []).map((cat) => {
                     const count = services.filter(s => s.category_slug === cat.slug || s.category_name === cat.name).length;
-                    const isSelected = selectedServiceCategory === cat.slug || selectedServiceCategory === cat.name;
+                    const isSelected = selectedServiceCategory === cat.name || selectedServiceCategory === cat.slug;
                     return (
                       <button
-                        key={cat.id || cat.slug}
+                        key={cat.id || cat.slug || cat.name}
                         type="button"
-                        onClick={() => setSelectedServiceCategory(cat.slug || cat.name)}
+                        onClick={() => setSelectedServiceCategory(cat.name || cat.slug)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-[#155EEF] text-white shadow-sm'
