@@ -2684,26 +2684,26 @@ export default function AdminDashboard() {
               </div>
               <div>
                 <div className="flex items-center space-x-2">
-                  <h1 className="font-black text-base sm:text-lg text-[#061638] tracking-tight">
-                    {activeTab === 'dashboard' && 'Dashboard Overview'}
-                    {activeTab === 'reports' && 'Reports & Analytics'}
-                    {activeTab === 'applications' && 'Application Management'}
-                    {activeTab === 'documents' && 'Proof Documents'}
-                    {activeTab === 'services' && 'Services Catalog'}
-                    {activeTab === 'theme' && 'Form Theme & Colors'}
-                    {activeTab === 'customers' && 'Users Directory'}
-                    {activeTab === 'enquiries' && 'Contact Enquiries'}
-                    {activeTab === 'payments' && 'Payments & Revenue'}
-                    {activeTab === 'careers' && 'Careers & Applications'}
-                    {activeTab === 'notifications' && 'Notifications Stream'}
-                    {activeTab === 'settings' && 'Settings Workspace'}
+                  <h1 className="font-black text-base sm:text-lg text-[#061638] tracking-tight uppercase">
+                    {activeTab === 'dashboard' && <>E-SEVA ADMIN <span className="text-[#155EEF]">DASHBOARD</span></>}
+                    {activeTab === 'reports' && <>REPORTS & <span className="text-[#155EEF]">ANALYTICS</span></>}
+                    {activeTab === 'applications' && <>APPLICATION <span className="text-[#155EEF]">MANAGEMENT</span></>}
+                    {activeTab === 'documents' && <>PROOF <span className="text-[#155EEF]">DOCUMENTS</span></>}
+                    {activeTab === 'services' && <>SERVICES <span className="text-[#155EEF]">CATALOG</span></>}
+                    {activeTab === 'theme' && <>FORM THEME & <span className="text-[#155EEF]">COLORS</span></>}
+                    {activeTab === 'customers' && <>USERS <span className="text-[#155EEF]">DIRECTORY</span></>}
+                    {activeTab === 'enquiries' && <>CONTACT <span className="text-[#155EEF]">ENQUIRIES</span></>}
+                    {activeTab === 'payments' && <>PAYMENTS & <span className="text-[#155EEF]">REVENUE</span></>}
+                    {activeTab === 'careers' && <>CAREERS & <span className="text-[#155EEF]">APPLICATIONS</span></>}
+                    {activeTab === 'notifications' && <>NOTIFICATIONS <span className="text-[#155EEF]">STREAM</span></>}
+                    {activeTab === 'settings' && <>SETTINGS <span className="text-[#155EEF]">WORKSPACE</span></>}
                   </h1>
                   <span className="bg-[#F1F6FF] text-[#155EEF] text-[10px] font-black px-2 py-0.5 rounded-full border border-[#155EEF]/20 uppercase tracking-widest hidden sm:inline-block">
                     Cockpit
                   </span>
                 </div>
                 <p className="text-[11px] text-[#64748B] font-medium hidden sm:block">
-                  Welcome back, <span className="font-bold text-[#061638]">{admin?.name || 'Administrator'}</span>
+                  Welcome back, <span className="font-bold text-[#061638]">{admin?.name || 'Administrator'}</span> 👋
                 </p>
               </div>
             </div>
@@ -2859,19 +2859,21 @@ export default function AdminDashboard() {
         {/* Navigation Sidebar - Desktop with 100% Independent Scrolling */}
         <aside className="w-64 bg-gradient-to-b from-[#061638] via-[#071D49] to-[#061638] text-white border-r border-white/10 p-4 hidden md:flex md:flex-col justify-between h-full shrink-0 overflow-hidden rounded-tr-3xl">
           {/* Logo Block on Top */}
-          <div className="pb-3 mb-2 border-b border-white/10 flex items-center space-x-3 px-2 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#155EEF] to-[#08C7E8] text-white flex items-center justify-center font-extrabold shadow-md shadow-[#155EEF]/30">
-              <ShieldAlert className="w-5 h-5 text-white" />
+          <div className="pb-4 mb-2 border-b border-white/10 flex flex-col items-center text-center px-2 shrink-0 space-y-2">
+            <div className="w-12 h-12 rounded-2xl bg-white text-[#061638] flex items-center justify-center font-extrabold shadow-lg border-2 border-[#08C7E8]/60">
+              <ShieldAlert className="w-6 h-6 text-[#155EEF]" />
             </div>
             <div>
-              <span className="font-black text-sm text-white tracking-tight block leading-none">E-SEVA ADMIN</span>
-              <span className="text-[10px] text-[#08C7E8] font-bold uppercase tracking-wider mt-1 block">Operations Cockpit</span>
+              <span className="font-black text-sm text-white tracking-wide block leading-none uppercase">E-SEVA ADMIN</span>
+              <span className="inline-block text-[9px] text-[#08C7E8] font-black uppercase tracking-widest bg-white/10 border border-[#08C7E8]/30 px-2.5 py-0.5 rounded-full mt-1.5">
+                Operations Cockpit
+              </span>
             </div>
           </div>
 
           <div className="flex-1 overflow-y-auto space-y-1.5 pr-1.5 py-1 [scrollbar-width:thin] [scrollbar-color:#155EEF_#061638]">
             <div className="px-3 py-1.5 text-[10px] font-black text-slate-400 uppercase tracking-widest">
-              NAVIGATION MODULES
+              MAIN MENU
             </div>
 
             {navItems.map((item) => {
@@ -2883,7 +2885,7 @@ export default function AdminDashboard() {
                   onClick={() => setActiveTab(item.id)}
                   className={`w-full flex items-center justify-between px-3 py-2.5 text-xs font-bold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#155EEF] to-[#08C7E8] text-white rounded-full shadow-lg shadow-[#155EEF]/30 font-black'
+                      ? 'bg-gradient-to-r from-[#08C7E8] to-[#155EEF] text-white rounded-xl shadow-lg shadow-[#08C7E8]/20 font-black'
                       : 'text-slate-300 hover:bg-white/10 hover:text-white rounded-xl'
                   }`}
                 >
@@ -7294,65 +7296,78 @@ export default function AdminDashboard() {
             <div className="space-y-6 animate-in fade-in duration-200">
               
               {/* Hero Banner */}
-              <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-white/10 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
-                <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#087BFF]/15 rounded-full blur-2xl pointer-events-none"></div>
+              <div className="bg-gradient-to-r from-[#061638] via-[#0B2B6B] to-[#155EEF] text-white p-6 sm:p-7 rounded-2xl shadow-xl border border-white/10 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="absolute -top-12 right-1/3 w-56 h-56 bg-[#08C7E8]/15 rounded-full blur-2xl pointer-events-none"></div>
 
                 <div className="relative z-10 space-y-2 max-w-2xl">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white/10 text-[#08C7E8] text-[10px] font-black uppercase tracking-widest rounded-full border border-white/15">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#08C7E8]" />
-                      <span>E-SEVA CORE GOVERNANCE COCKPIT</span>
+                      <span>TOTAL REVENUE &amp; PORTAL OVERVIEW</span>
                     </span>
                     <span className="text-xs text-emerald-400 font-bold flex items-center space-x-1">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                      <span>Real-time System Sync</span>
+                      <span>Live System Sync</span>
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                    Welcome back, {admin?.name || 'Super Admin'}
-                  </h3>
+                  <div className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                    ₹{(stats?.total_revenue || adminPayments.reduce((acc, p) => acc + (Number(p.amount) || 0), 0) || 0).toLocaleString('en-IN')}
+                  </div>
                   <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
-                    Live operational overview of citizen application queues, service performance metrics, fee revenue audits, and incoming support enquiries.
+                    Welcome back, <strong className="text-white">{admin?.name || 'Super Admin'}</strong> — Manage citizen applications, services, revenue audits, and enquiries.
                   </p>
                 </div>
 
-                <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
+                <div className="relative z-10 flex flex-wrap items-center gap-2.5 shrink-0">
                   <button
                     onClick={() => setActiveTab('applications')}
-                    className="px-5 py-3 bg-[#08C7E8] hover:bg-white text-[#061638] font-black text-xs rounded-xl shadow-lg transition-all flex items-center space-x-2 cursor-pointer"
+                    className="px-4 py-2.5 bg-[#08C7E8] hover:bg-white text-[#061638] font-black text-xs rounded-xl shadow-lg transition-all flex items-center space-x-1.5 cursor-pointer"
                   >
                     <FileText className="w-4 h-4" />
-                    <span>Review Application Queue ({applications.filter(a => a.status === 'Submitted' || a.status === 'Processing').length})</span>
+                    <span>QUEUE ({applications.filter(a => a.status === 'Submitted' || a.status === 'Processing').length})</span>
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('reports')}
+                    className="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs rounded-xl transition-all flex items-center space-x-1.5 cursor-pointer"
+                  >
+                    <FileSpreadsheet className="w-4 h-4" />
+                    <span>REPORTS</span>
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('services')}
+                    className="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs rounded-xl transition-all flex items-center space-x-1.5 cursor-pointer"
+                  >
+                    <Grid className="w-4 h-4" />
+                    <span>SERVICES</span>
                   </button>
                 </div>
               </div>
 
-              {/* 6 Solid Gradient Metric Stat Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {/* 6 Solid Gradient Metric Stat Cards (Single Row on Desktop) */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
                 
                 {/* 1. Total Applications (Blue) */}
                 <div 
                   onClick={() => setActiveTab('applications')}
-                  className="bg-gradient-to-br from-[#155EEF] to-[#087BFF] text-white p-5 rounded-3xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-gradient-to-br from-[#155EEF] to-[#087BFF] text-white p-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-3"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-extrabold text-blue-100 uppercase tracking-wider block">
-                        Total Applications
+                      <span className="text-[10px] font-black text-blue-100 uppercase tracking-wider block">
+                        TOTAL APPS
                       </span>
-                      <div className="text-3xl font-black text-white tracking-tight mt-1">
+                      <div className="text-2xl font-black text-white tracking-tight mt-1">
                         {stats?.total_applications ?? applications.length}
                       </div>
                     </div>
-                    <div className="w-11 h-11 rounded-full bg-white text-[#155EEF] flex items-center justify-center shadow-sm shrink-0">
-                      <FileText className="w-5 h-5" />
+                    <div className="w-9 h-9 rounded-full bg-white text-[#155EEF] flex items-center justify-center shadow-sm shrink-0">
+                      <FileText className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-blue-100 font-semibold pt-2 border-t border-white/15">
-                    <span>Applications Logged</span>
-                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+                  <div className="flex items-center justify-between text-[11px] text-blue-100 font-semibold pt-1">
+                    <span>All Logged</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
@@ -7362,24 +7377,24 @@ export default function AdminDashboard() {
                     setStatusFilter('Processing');
                     setActiveTab('applications');
                   }}
-                  className="bg-gradient-to-br from-orange-500 to-amber-500 text-white p-5 rounded-3xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-gradient-to-br from-orange-500 to-amber-500 text-white p-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-3"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-extrabold text-orange-100 uppercase tracking-wider block">
-                        Pending Verification
+                      <span className="text-[10px] font-black text-orange-100 uppercase tracking-wider block">
+                        PENDING
                       </span>
-                      <div className="text-3xl font-black text-white tracking-tight mt-1">
+                      <div className="text-2xl font-black text-white tracking-tight mt-1">
                         {stats?.pending_applications ?? applications.filter(a => a.status === 'Submitted' || a.status === 'Processing').length}
                       </div>
                     </div>
-                    <div className="w-11 h-11 rounded-full bg-white text-[#155EEF] flex items-center justify-center shadow-sm shrink-0">
-                      <Clock className="w-5 h-5" />
+                    <div className="w-9 h-9 rounded-full bg-white text-orange-600 flex items-center justify-center shadow-sm shrink-0">
+                      <Clock className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-orange-100 font-semibold pt-2 border-t border-white/15">
+                  <div className="flex items-center justify-between text-[11px] text-orange-100 font-semibold pt-1">
                     <span>Needs Action</span>
-                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
@@ -7389,48 +7404,48 @@ export default function AdminDashboard() {
                     setStatusFilter('Approved');
                     setActiveTab('applications');
                   }}
-                  className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5 rounded-3xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-3"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-extrabold text-emerald-100 uppercase tracking-wider block">
-                        Approved & Issued
+                      <span className="text-[10px] font-black text-emerald-100 uppercase tracking-wider block">
+                        APPROVED
                       </span>
-                      <div className="text-3xl font-black text-white tracking-tight mt-1">
+                      <div className="text-2xl font-black text-white tracking-tight mt-1">
                         {stats?.approved_applications ?? applications.filter(a => a.status === 'Approved' || a.status === 'Completed').length}
                       </div>
                     </div>
-                    <div className="w-11 h-11 rounded-full bg-white text-emerald-600 flex items-center justify-center shadow-sm shrink-0">
-                      <CheckCircle2 className="w-5 h-5" />
+                    <div className="w-9 h-9 rounded-full bg-white text-emerald-600 flex items-center justify-center shadow-sm shrink-0">
+                      <CheckCircle2 className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-emerald-100 font-semibold pt-2 border-t border-white/15">
-                    <span>Certificates Ready</span>
-                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+                  <div className="flex items-center justify-between text-[11px] text-emerald-100 font-semibold pt-1">
+                    <span>Completed</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
                 {/* 4. Total Revenue Audit (Dark Navy) */}
                 <div 
                   onClick={() => setActiveTab('payments')}
-                  className="bg-gradient-to-br from-[#061638] to-[#071D49] text-white p-5 rounded-3xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-gradient-to-br from-[#061638] to-[#071D49] text-white p-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-3"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-extrabold text-slate-300 uppercase tracking-wider block">
-                        Total Revenue Audit
+                      <span className="text-[10px] font-black text-slate-300 uppercase tracking-wider block">
+                        REVENUE
                       </span>
-                      <div className="text-3xl font-black text-white tracking-tight mt-1">
+                      <div className="text-2xl font-black text-white tracking-tight mt-1 truncate">
                         ₹{(stats?.total_revenue || adminPayments.reduce((acc, p) => acc + (Number(p.amount) || 0), 0) || 0).toLocaleString('en-IN')}
                       </div>
                     </div>
-                    <div className="w-11 h-11 rounded-full bg-white text-[#061638] flex items-center justify-center shadow-sm shrink-0">
-                      <DollarSign className="w-5 h-5" />
+                    <div className="w-9 h-9 rounded-full bg-white text-[#061638] flex items-center justify-center shadow-sm shrink-0">
+                      <DollarSign className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-slate-300 font-semibold pt-2 border-t border-white/15">
-                    <span>Audited Fee Receipts</span>
-                    <ArrowRight className="w-4 h-4 text-[#08C7E8] group-hover:translate-x-1 transition-transform" />
+                  <div className="flex items-center justify-between text-[11px] text-slate-300 font-semibold pt-1">
+                    <span>Fee Receipts</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#08C7E8] group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
@@ -7440,48 +7455,48 @@ export default function AdminDashboard() {
                     setStatusFilter('Rejected');
                     setActiveTab('applications');
                   }}
-                  className="bg-gradient-to-br from-rose-500 to-red-600 text-white p-5 rounded-3xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-gradient-to-br from-rose-500 to-red-600 text-white p-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-3"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-extrabold text-rose-100 uppercase tracking-wider block">
-                        Rejected Queue
+                      <span className="text-[10px] font-black text-rose-100 uppercase tracking-wider block">
+                        REJECTED
                       </span>
-                      <div className="text-3xl font-black text-white tracking-tight mt-1">
+                      <div className="text-2xl font-black text-white tracking-tight mt-1">
                         {stats?.rejected_applications ?? applications.filter(a => a.status === 'Rejected').length}
                       </div>
                     </div>
-                    <div className="w-11 h-11 rounded-full bg-white text-rose-600 flex items-center justify-center shadow-sm shrink-0">
-                      <XCircle className="w-5 h-5" />
+                    <div className="w-9 h-9 rounded-full bg-white text-rose-600 flex items-center justify-center shadow-sm shrink-0">
+                      <XCircle className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-rose-100 font-semibold pt-2 border-t border-white/15">
-                    <span>Declined Applications</span>
-                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+                  <div className="flex items-center justify-between text-[11px] text-rose-100 font-semibold pt-1">
+                    <span>Declined</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
                 {/* 6. Active Services (Violet) */}
                 <div 
                   onClick={() => setActiveTab('services')}
-                  className="bg-gradient-to-br from-violet-600 to-purple-700 text-white p-5 rounded-3xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+                  className="bg-gradient-to-br from-violet-600 to-purple-700 text-white p-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer group flex flex-col justify-between space-y-3"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-extrabold text-violet-100 uppercase tracking-wider block">
-                        Services Catalog
+                      <span className="text-[10px] font-black text-violet-100 uppercase tracking-wider block">
+                        SERVICES
                       </span>
-                      <div className="text-3xl font-black text-white tracking-tight mt-1">
+                      <div className="text-2xl font-black text-white tracking-tight mt-1">
                         {services.length}
                       </div>
                     </div>
-                    <div className="w-11 h-11 rounded-full bg-white text-violet-700 flex items-center justify-center shadow-sm shrink-0">
-                      <Grid className="w-5 h-5" />
+                    <div className="w-9 h-9 rounded-full bg-white text-violet-700 flex items-center justify-center shadow-sm shrink-0">
+                      <Grid className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-violet-100 font-semibold pt-2 border-t border-white/15">
-                    <span>Configured Services</span>
-                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+                  <div className="flex items-center justify-between text-[11px] text-violet-100 font-semibold pt-1">
+                    <span>Configured</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
