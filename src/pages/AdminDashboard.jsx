@@ -4175,193 +4175,162 @@ export default function AdminDashboard() {
                         )}
                       </div>
 
-                      {/* Table for this Category */}
-                      <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs text-slate-700">
-                          <thead className="bg-slate-50/70 text-slate-500 font-extrabold uppercase tracking-wider text-[10px] border-b border-slate-200 sticky top-0">
-                            <tr>
-                              <th className="py-3 px-3 w-40">Rank in Category</th>
-                              <th className="py-3 px-4">Service Details</th>
-                              <th className="py-3 px-4">Govt & Facilitation Fee</th>
-                              <th className="py-3 px-4">Processing SLA</th>
-                              <th className="py-3 px-4">Status</th>
-                              <th className="py-3 px-4 text-right">Actions</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-100">
-                            {catServices.map((srv, index) => (
-                              <tr
-                                key={srv.id}
-                                draggable
-                                onDragStart={(e) => handleDragStart(e, catName, index, srv)}
-                                onDragOver={(e) => handleDragOver(e, catName, index)}
-                                onDragLeave={handleDragLeave}
-                                onDrop={(e) => handleDrop(e, catName, index, catServices)}
-                                onDragEnd={handleDragEnd}
-                                className={`transition-all select-none ${
-                                  draggedServiceInfo && draggedServiceInfo.service?.id === srv.id
-                                    ? 'opacity-30 bg-blue-100/50 border-2 border-dashed border-[#155EEF]'
-                                    : dragOverServiceInfo && dragOverServiceInfo.catName === catName && dragOverServiceInfo.index === index && (!draggedServiceInfo || draggedServiceInfo.service?.id !== srv.id)
-                                    ? 'border-t-4 border-t-[#155EEF] bg-blue-50/80 shadow-md'
-                                    : 'hover:bg-slate-50/80'
-                                }`}
-                              >
-                                <td className="py-3.5 px-3 whitespace-nowrap">
-                                  <div className="flex items-center space-x-1.5">
-                                    <div
-                                      className="p-1.5 text-slate-400 hover:text-[#155EEF] hover:bg-blue-50 rounded-lg cursor-grab active:cursor-grabbing transition-colors"
+                      {/* Coloured-Header Service Cards Grid for this Category */}
+                      <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                        {catServices.map((srv, index) => {
+                          const catStyle = getCategoryStyle(srv.category_slug || catName);
+                          return (
+                            <div
+                              key={srv.id}
+                              draggable
+                              onDragStart={(e) => handleDragStart(e, catName, index, srv)}
+                              onDragOver={(e) => handleDragOver(e, catName, index)}
+                              onDragLeave={handleDragLeave}
+                              onDrop={(e) => handleDrop(e, catName, index, catServices)}
+                              onDragEnd={handleDragEnd}
+                              className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-lg transition-all select-none overflow-hidden flex flex-col justify-between group ${
+                                draggedServiceInfo && draggedServiceInfo.service?.id === srv.id
+                                  ? 'opacity-30 bg-blue-100/50 border-2 border-dashed border-[#155EEF]'
+                                  : dragOverServiceInfo && dragOverServiceInfo.catName === catName && dragOverServiceInfo.index === index && (!draggedServiceInfo || draggedServiceInfo.service?.id !== srv.id)
+                                  ? 'ring-2 ring-[#155EEF] bg-blue-50/80 shadow-md'
+                                  : ''
+                              }`}
+                            >
+                              <div>
+                                {/* Coloured Gradient Top Header */}
+                                <div className={`bg-gradient-to-br ${catStyle.solidGradient} px-3.5 pt-3 pb-7 relative flex items-center justify-between gap-2`}>
+                                  <div className="flex items-center gap-1.5">
+                                    <span
+                                      className="p-1 text-white/80 hover:text-white rounded cursor-grab active:cursor-grabbing"
                                       title={`Drag to reposition within ${catName}`}
                                     >
-                                      <GripVertical className="w-4 h-4" />
-                                    </div>
-
+                                      <GripVertical className="w-3.5 h-3.5" />
+                                    </span>
                                     <button
                                       type="button"
                                       onClick={() => setPositionModal({ isOpen: true, service: srv, targetPos: String(index + 1) })}
-                                      className={`px-2.5 py-1 rounded-xl text-xs font-black tracking-tight border transition-all cursor-pointer flex items-center space-x-1 shadow-sm ${
-                                        index === 0
-                                          ? 'bg-[#155EEF] text-white border-[#155EEF] ring-2 ring-[#08C7E8]'
-                                          : index === 1
-                                          ? 'bg-slate-800 text-white border-slate-900'
-                                          : index === 2
-                                          ? 'bg-blue-100 text-[#061638] border-blue-300'
-                                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200'
-                                      }`}
+                                      className="px-2 py-0.5 rounded-full text-[10px] font-black bg-black/25 hover:bg-black/40 text-white border border-white/20 cursor-pointer flex items-center gap-1"
                                       title={`Click to set exact rank in ${catName}`}
                                     >
-                                      {index === 0 ? <Sparkles className="w-3 h-3 text-[#08C7E8]" /> : null}
+                                      {index === 0 ? <Sparkles className="w-2.5 h-2.5 text-[#08C7E8]" /> : null}
                                       <span>#{index + 1}</span>
                                     </button>
-
-                                    <div className="flex flex-col space-y-0.5">
-                                      <button
-                                        type="button"
-                                        disabled={index === 0 || isReorderingServices}
-                                        onClick={() => handleMoveService(srv, 'up', catServices)}
-                                        className="p-1 text-slate-400 hover:text-[#155EEF] disabled:opacity-20 hover:bg-blue-50 rounded transition-colors"
-                                        title="Move up (higher priority)"
-                                      >
-                                        <MoveUp className="w-3 h-3" />
-                                      </button>
-                                      <button
-                                        type="button"
-                                        disabled={index === catServices.length - 1 || isReorderingServices}
-                                        onClick={() => handleMoveService(srv, 'down', catServices)}
-                                        className="p-1 text-slate-400 hover:text-[#155EEF] disabled:opacity-20 hover:bg-blue-50 rounded transition-colors"
-                                        title="Move down (lower priority)"
-                                      >
-                                        <MoveDown className="w-3 h-3" />
-                                      </button>
-                                    </div>
                                   </div>
-                                </td>
 
-                                {/* Service Details */}
-                                <td className="py-3.5 px-4">
-                                  <div className="flex items-center space-x-3">
-                                    <div className="w-10 h-10 rounded-xl bg-[#155EEF]/10 text-[#155EEF] font-black flex items-center justify-center text-sm shadow-sm overflow-hidden shrink-0 border border-slate-200">
-                                      {srv.image_url ? (
-                                        <img 
-                                          src={srv.image_url} 
-                                          alt={srv.name} 
-                                          className="w-full h-full object-cover" 
-                                          onError={(e) => {
-                                            e.currentTarget.style.display = 'none';
-                                          }}
-                                        />
-                                      ) : null}
-                                      <Grid className="w-4 h-4" style={{ display: srv.image_url ? 'none' : 'block' }} />
-                                    </div>
-                                    <div>
-                                      <div className="flex items-center gap-2 flex-wrap">
-                                        <span className="font-extrabold text-slate-900 text-sm">{srv.name}</span>
-                                        {srv.name_ta && (
-                                          <span className="text-[11px] font-bold text-[#071D49] bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
-                                            தமிழ்: {srv.name_ta}
-                                          </span>
-                                        )}
-                                      </div>
-                                      <div className="text-[11px] text-slate-500 max-w-xs truncate">{srv.description || 'Digital e-Seva processing service'}</div>
-                                    </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => setQuickPriceModal({
+                                      isOpen: true,
+                                      service: srv,
+                                      fee: srv.fee !== undefined ? srv.fee : (srv.total_fee || 60),
+                                      saving: false
+                                    })}
+                                    className="text-[11px] font-black text-white bg-[#061638]/40 hover:bg-[#061638]/60 backdrop-blur-xs px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer shrink-0"
+                                    title="Quick Change Price (₹)"
+                                  >
+                                    <span>{Number(srv.fee) === 0 ? 'FREE (₹0)' : `₹${srv.fee !== undefined ? srv.fee : (srv.total_fee || 60)}`}</span>
+                                    <Edit3 className="w-2.5 h-2.5 opacity-80" />
+                                  </button>
+                                </div>
+
+                                {/* Centered Floating White Icon Box */}
+                                <div className="-mt-6 flex justify-center relative z-10">
+                                  <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-md flex items-center justify-center p-1.5 overflow-hidden">
+                                    {srv.image_url ? (
+                                      <img
+                                        src={srv.image_url}
+                                        alt={srv.name}
+                                        className="w-full h-full object-cover rounded-xl"
+                                        onError={(e) => {
+                                          e.currentTarget.style.display = 'none';
+                                        }}
+                                      />
+                                    ) : (
+                                      <Grid className={`w-5 h-5 ${catStyle.badgeText}`} />
+                                    )}
                                   </div>
-                                </td>
+                                </div>
 
-                                {/* Fee */}
-                                <td className="py-3.5 px-4">
-                                  <div className="flex items-center space-x-2">
-                                    <div>
-                                      {Number(srv.fee) === 0 ? (
-                                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
-                                          FREE (₹0)
-                                        </span>
-                                      ) : (
-                                        <div className="font-black text-emerald-600 text-sm">₹{srv.fee !== undefined ? srv.fee : (srv.total_fee || 60)}</div>
-                                      )}
-                                      <div className="text-[10px] text-slate-400 font-mono">Facilitation Fee</div>
-                                    </div>
+                                {/* Card Body */}
+                                <div className="px-4 pt-3 pb-3 text-center space-y-1.5">
+                                  <h4 className="font-extrabold text-sm text-[#061638] line-clamp-1">
+                                    {srv.name}
+                                  </h4>
+                                  {srv.name_ta && (
+                                    <span className="inline-block text-[10px] font-bold text-[#071D49] bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200 max-w-full truncate">
+                                      {srv.name_ta}
+                                    </span>
+                                  )}
+                                  <p className="text-[11px] text-[#64748B] line-clamp-2 min-h-[2rem]">
+                                    {srv.description || 'Digital e-Seva processing service'}
+                                  </p>
+                                  <div className="flex items-center justify-center gap-1.5 pt-1 flex-wrap">
+                                    <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md text-[10px] font-bold">
+                                      {srv.processing_time || '2-3 Business Days'}
+                                    </span>
+                                    <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-emerald-200">
+                                      <CheckCircle className="w-2.5 h-2.5 text-emerald-600" />
+                                      <span>Active</span>
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Card Footer Actions */}
+                              <div className="px-3.5 pb-3.5 pt-2 border-t border-slate-100 space-y-2">
+                                <div className="flex items-center justify-between gap-1.5">
+                                  <div className="flex items-center gap-1">
                                     <button
-                                      onClick={() => setQuickPriceModal({
-                                        isOpen: true,
-                                        service: srv,
-                                        fee: srv.fee !== undefined ? srv.fee : (srv.total_fee || 60),
-                                        saving: false
-                                      })}
-                                      className="p-1.5 text-slate-400 hover:text-[#155EEF] hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-200"
-                                      title="Quick Change Price (₹)"
+                                      type="button"
+                                      disabled={index === 0 || isReorderingServices}
+                                      onClick={() => handleMoveService(srv, 'up', catServices)}
+                                      className="p-1.5 text-slate-400 hover:text-[#155EEF] disabled:opacity-25 hover:bg-blue-50 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+                                      title="Move up (higher priority)"
                                     >
-                                      <Edit3 className="w-3.5 h-3.5" />
+                                      <MoveUp className="w-3 h-3" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={index === catServices.length - 1 || isReorderingServices}
+                                      onClick={() => handleMoveService(srv, 'down', catServices)}
+                                      className="p-1.5 text-slate-400 hover:text-[#155EEF] disabled:opacity-25 hover:bg-blue-50 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+                                      title="Move down (lower priority)"
+                                    >
+                                      <MoveDown className="w-3 h-3" />
                                     </button>
                                   </div>
-                                </td>
 
-                                {/* SLA */}
-                                <td className="py-3.5 px-4 font-semibold text-slate-700">
-                                  <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md text-[11px] font-bold">
-                                    {srv.processing_time || '2-3 Business Days'}
-                                  </span>
-                                </td>
-
-                                {/* Status */}
-                                <td className="py-3.5 px-4">
-                                  <span className="inline-flex items-center space-x-1 bg-emerald-50 text-emerald-700 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-200">
-                                    <CheckCircle className="w-3 h-3 text-emerald-600" />
-                                    <span>Active</span>
-                                  </span>
-                                </td>
-
-                                {/* Actions */}
-                                <td className="py-3.5 px-4 text-right">
-                                  <div className="flex items-center justify-end space-x-1.5">
-                                    <button
-                                      onClick={() => setSelectedService(srv)}
-                                      className="bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold px-2.5 py-1.5 rounded-xl text-xs transition-colors shadow flex items-center space-x-1 cursor-pointer"
-                                      title="Inspect Configuration"
-                                    >
-                                      <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
-                                      <span className="hidden lg:inline">Inspect</span>
-                                    </button>
+                                  <div className="flex items-center gap-1">
                                     <button
                                       onClick={() => openEditServiceModal(srv)}
-                                      className="bg-blue-50 hover:bg-blue-100 text-[#071D49] font-extrabold px-2.5 py-1.5 rounded-xl text-xs transition-colors border border-blue-200 flex items-center space-x-1 cursor-pointer"
+                                      className="bg-blue-50 hover:bg-blue-100 text-[#071D49] font-extrabold px-2.5 py-1.5 rounded-lg text-[11px] transition-colors border border-blue-200 flex items-center gap-1 cursor-pointer"
                                       title="Edit Service"
                                     >
-                                      <Edit3 className="w-3.5 h-3.5 text-[#155EEF]" />
+                                      <Edit3 className="w-3 h-3 text-[#155EEF]" />
                                       <span>Edit</span>
                                     </button>
                                     <button
                                       onClick={() => handleDeleteService(srv)}
-                                      className="bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold px-2.5 py-1.5 rounded-xl text-xs transition-colors border border-rose-200 flex items-center space-x-1 cursor-pointer"
+                                      className="bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold p-1.5 rounded-lg text-[11px] transition-colors border border-rose-200 cursor-pointer"
                                       title="Delete Service"
                                     >
                                       <Trash2 className="w-3.5 h-3.5 text-rose-600" />
-                                      <span>Delete</span>
                                     </button>
                                   </div>
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
+                                </div>
+
+                                <button
+                                  onClick={() => setSelectedService(srv)}
+                                  className={`w-full py-2 rounded-xl bg-gradient-to-r ${catStyle.solidGradient} text-white font-extrabold text-xs shadow-sm hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5 cursor-pointer`}
+                                  title="Inspect Configuration"
+                                >
+                                  <Eye className="w-3.5 h-3.5" />
+                                  <span>INSPECT SERVICE</span>
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   );
