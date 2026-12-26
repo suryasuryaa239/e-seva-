@@ -94,12 +94,12 @@ export default function PrivacyPolicy() {
           </div>
 
           {/* Legal Disclaimer Box */}
-          <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-amber-950 space-y-1">
-            <div className="font-extrabold text-xs flex items-center space-x-1.5 text-amber-900">
-              <CheckCircle2 className="w-4 h-4 text-amber-600" />
+          <div className="p-4 bg-[#F1F6FF] border border-blue-200 rounded-2xl text-[#061638] space-y-1">
+            <div className="font-extrabold text-xs flex items-center space-x-1.5 text-[#071D49]">
+              <CheckCircle2 className="w-4 h-4 text-[#155EEF]" />
               <span>Private Assistance Disclaimer:</span>
             </div>
-            <p className="text-xs text-amber-800">
+            <p className="text-xs text-[#101D3A]">
               This platform provides private digital service assistance and dynamic application form processing. It is not an official government agency unless explicitly specified.
             </p>
           </div>

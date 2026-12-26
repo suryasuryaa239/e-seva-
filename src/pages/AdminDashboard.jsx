@@ -8282,7 +8282,7 @@ export default function AdminDashboard() {
                             <Award className="w-4 h-4 text-[#155EEF]" />
                             Official Certificate Upload
                           </span>
-                          <span className="text-[10px] font-black bg-amber-200/90 text-[#061638] px-2 py-0.5 rounded-full uppercase tracking-wider">
+                          <span className="text-[10px] font-black bg-[#08C7E8]/25 text-[#061638] px-2 py-0.5 rounded-full uppercase tracking-wider">
                             Citizen Downloadable
                           </span>
                         </div>
@@ -8296,7 +8296,7 @@ export default function AdminDashboard() {
                             value={certNumber}
                             onChange={(e) => setCertNumber(e.target.value)}
                             placeholder="CERT-2026-XXXXXX"
-                            className="w-full bg-white text-slate-900 text-xs rounded-xl px-3 py-2 border border-slate-300 outline-none font-mono font-bold focus:border-amber-500"
+                            className="w-full bg-white text-slate-900 text-xs rounded-xl px-3 py-2 border border-slate-300 outline-none font-mono font-bold focus:border-[#155EEF]"
                           />
                         </div>
 
@@ -8304,7 +8304,7 @@ export default function AdminDashboard() {
                           <label className="text-[11px] font-bold text-slate-700 block mb-1">
                             Upload Certificate File (PDF / JPG / PNG)
                           </label>
-                          <div className="relative border-2 border-dashed border-blue-300 hover:border-amber-500 rounded-xl p-3 bg-white text-center transition-all cursor-pointer">
+                          <div className="relative border-2 border-dashed border-blue-300 hover:border-[#155EEF] rounded-xl p-3 bg-white text-center transition-all cursor-pointer">
                             <input
                               type="file"
                               accept=".pdf,.jpg,.jpeg,.png"
@@ -9309,7 +9309,7 @@ export default function AdminDashboard() {
                         placeholder="Enter New Category Name (e.g. Pension Services)"
                         value={newServiceForm.custom_category_name}
                         onChange={(e) => setNewServiceForm({ ...newServiceForm, custom_category_name: e.target.value })}
-                        className="w-full mt-2 bg-blue-50 border border-blue-300 text-slate-900 rounded-xl px-3.5 py-2 outline-none focus:border-amber-500 font-semibold"
+                        className="w-full mt-2 bg-blue-50 border border-blue-300 text-slate-900 rounded-xl px-3.5 py-2 outline-none focus:border-[#155EEF] font-semibold"
                         required
                       />
                     )}
@@ -10000,7 +10000,7 @@ export default function AdminDashboard() {
                       placeholder="e.g. Patta Chitta Copy"
                       value={editingServiceForm.name}
                       onChange={(e) => setEditingServiceForm({ ...editingServiceForm, name: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-semibold"
+                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#155EEF] font-semibold"
                       required
                     />
                   </div>
@@ -10015,7 +10015,7 @@ export default function AdminDashboard() {
                       placeholder="எ.கா. பட்டா சிட்டா நகல்"
                       value={editingServiceForm.name_ta || ''}
                       onChange={(e) => setEditingServiceForm({ ...editingServiceForm, name_ta: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-semibold"
+                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#155EEF] font-semibold"
                     />
                   </div>
 
@@ -10040,7 +10040,7 @@ export default function AdminDashboard() {
                           });
                         }
                       }}
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-semibold"
+                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#155EEF] font-semibold"
                     >
                       {categoriesList.length > 0 ? (
                         categoriesList.map((cat) => (
@@ -10084,7 +10084,7 @@ export default function AdminDashboard() {
                         min="0"
                         value={editingServiceForm.fee}
                         onChange={(e) => setEditingServiceForm({ ...editingServiceForm, fee: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-bold"
+                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#155EEF] font-bold"
                         placeholder="0 for Free service"
                         required
                       />
@@ -10129,7 +10129,7 @@ export default function AdminDashboard() {
                       type="text"
                       value={editingServiceForm.processing_time}
                       onChange={(e) => setEditingServiceForm({ ...editingServiceForm, processing_time: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-semibold"
+                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#155EEF] font-semibold"
                       required
                     />
                   </div>
@@ -10141,7 +10141,7 @@ export default function AdminDashboard() {
                     <select
                       value={editingServiceForm.status}
                       onChange={(e) => setEditingServiceForm({ ...editingServiceForm, status: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-semibold"
+                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#155EEF] font-semibold"
                     >
                       <option value="Active">Active (Visible in Portal)</option>
                       <option value="Inactive">Inactive (Hidden from Portal)</option>
@@ -10155,7 +10155,7 @@ export default function AdminDashboard() {
                     rows={2}
                     value={editingServiceForm.description}
                     onChange={(e) => setEditingServiceForm({ ...editingServiceForm, description: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl p-3 outline-none focus:border-amber-500 font-medium"
+                    className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl p-3 outline-none focus:border-[#155EEF] font-medium"
                   />
                 </div>
 
@@ -10204,7 +10204,7 @@ export default function AdminDashboard() {
                             image_preview: val || (prev.image_file ? URL.createObjectURL(prev.image_file) : '')
                           }));
                         }}
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-medium"
+                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#155EEF] font-medium"
                       />
                     </div>
                   </div>
@@ -10282,7 +10282,7 @@ export default function AdminDashboard() {
                     placeholder="Enter document name (e.g. Passport Copy / Birth Certificate)"
                     value={editingServiceForm.newDocInput || ''}
                     onChange={(e) => setEditingServiceForm({ ...editingServiceForm, newDocInput: e.target.value })}
-                    className="flex-1 bg-white border border-slate-300 text-slate-900 rounded-xl px-4 py-3 outline-none font-semibold text-sm focus:border-amber-500 shadow-xs"
+                    className="flex-1 bg-white border border-slate-300 text-slate-900 rounded-xl px-4 py-3 outline-none font-semibold text-sm focus:border-[#155EEF] shadow-xs"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         e.preventDefault();
@@ -10304,7 +10304,7 @@ export default function AdminDashboard() {
                   <select
                     value={editingServiceForm.newDocIsRequired !== false ? '1' : '0'}
                     onChange={(e) => setEditingServiceForm({ ...editingServiceForm, newDocIsRequired: e.target.value === '1' })}
-                    className="bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2.5 text-xs font-bold outline-none focus:border-amber-500 shadow-xs cursor-pointer"
+                    className="bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2.5 text-xs font-bold outline-none focus:border-[#155EEF] shadow-xs cursor-pointer"
                   >
                     <option value="1">🔴 கட்டாயம் (Mandatory)</option>
                     <option value="0">🟢 விருப்பத்தேர்வு (Optional)</option>
@@ -10935,7 +10935,7 @@ export default function AdminDashboard() {
                   placeholder="e.g. Pension & Senior Citizen Services"
                   value={newCategoryForm.name}
                   onChange={(e) => setNewCategoryForm({ ...newCategoryForm, name: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-semibold"
+                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#155EEF] font-semibold"
                   required
                 />
               </div>
@@ -10947,7 +10947,7 @@ export default function AdminDashboard() {
                   placeholder="Brief summary of services included in this category..."
                   value={newCategoryForm.description}
                   onChange={(e) => setNewCategoryForm({ ...newCategoryForm, description: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl p-3 outline-none focus:border-amber-500 font-medium"
+                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl p-3 outline-none focus:border-[#155EEF] font-medium"
                 />
               </div>
 
@@ -11013,7 +11013,7 @@ export default function AdminDashboard() {
                               [slot.prevKey]: val || (prev[slot.fileKey] ? URL.createObjectURL(prev[slot.fileKey]) : '')
                             }));
                           }}
-                          className="w-full bg-white border border-slate-200 text-slate-900 rounded-xl px-3 py-1.5 text-[11px] outline-none focus:border-amber-500 font-medium"
+                          className="w-full bg-white border border-slate-200 text-slate-900 rounded-xl px-3 py-1.5 text-[11px] outline-none focus:border-[#155EEF] font-medium"
                         />
                       </div>
                       {newCategoryForm[slot.prevKey] && (
@@ -11082,7 +11082,7 @@ export default function AdminDashboard() {
                   type="text"
                   value={editingCategoryForm.name}
                   onChange={(e) => setEditingCategoryForm({ ...editingCategoryForm, name: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-semibold"
+                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#155EEF] font-semibold"
                   required
                 />
               </div>
@@ -11093,7 +11093,7 @@ export default function AdminDashboard() {
                   rows={3}
                   value={editingCategoryForm.description}
                   onChange={(e) => setEditingCategoryForm({ ...editingCategoryForm, description: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl p-3 outline-none focus:border-amber-500 font-medium"
+                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl p-3 outline-none focus:border-[#155EEF] font-medium"
                 />
               </div>
 
@@ -11158,7 +11158,7 @@ export default function AdminDashboard() {
                               [slot.prevKey]: val || (prev[slot.fileKey] ? URL.createObjectURL(prev[slot.fileKey]) : '')
                             }));
                           }}
-                          className="w-full bg-white border border-slate-200 text-slate-900 rounded-xl px-3 py-1.5 text-[11px] outline-none focus:border-amber-500 font-medium"
+                          className="w-full bg-white border border-slate-200 text-slate-900 rounded-xl px-3 py-1.5 text-[11px] outline-none focus:border-[#155EEF] font-medium"
                         />
                       </div>
                       {editingCategoryForm[slot.prevKey] && (

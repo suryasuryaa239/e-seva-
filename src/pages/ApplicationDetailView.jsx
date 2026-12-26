@@ -190,7 +190,7 @@ export default function ApplicationDetailView() {
                     target="_blank"
                     rel="noreferrer"
                     download
-                    className="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm rounded-xl shadow-md transition-all flex items-center space-x-2 cursor-pointer transform hover:-translate-y-0.5"
+                    className="px-5 py-2.5 bg-gradient-to-r from-[#08C7E8] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-black text-sm rounded-xl shadow-md transition-all flex items-center space-x-2 cursor-pointer transform hover:-translate-y-0.5"
                   >
                     <Download className="w-4 h-4" />
                     <span>{lang === 'ta' ? 'சான்றிதழ் பதிவிறக்கம்' : 'Download Certificate'}</span>
@@ -199,7 +199,7 @@ export default function ApplicationDetailView() {
                 <button
                   type="button"
                   onClick={() => setShowCertModal(true)}
-                  className={`px-5 py-2.5 ${details.certificate_url ? 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40' : 'bg-amber-400 hover:bg-amber-300 text-slate-950'} font-black text-sm rounded-xl shadow-md transition-all flex items-center space-x-2 cursor-pointer`}
+                  className={`px-5 py-2.5 ${details.certificate_url ? 'bg-slate-800 hover:bg-slate-700 text-[#08C7E8] border border-[#08C7E8]/40' : 'bg-gradient-to-r from-[#08C7E8] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white'} font-black text-sm rounded-xl shadow-md transition-all flex items-center space-x-2 cursor-pointer`}
                 >
                   <Award className="w-4 h-4" />
                   <span>{lang === 'ta' ? 'சான்றிதழைப் பார் / அச்சிடு' : 'View / Print Certificate'}</span>
@@ -233,7 +233,7 @@ export default function ApplicationDetailView() {
                       ✓ {lang === 'ta' ? 'அதிகாரப்பூர்வ சான்றிதழ் தயார்' : 'Official Certificate Issued'}
                     </span>
                     {details.certificate_number && (
-                      <span className="text-xs font-mono font-bold text-amber-300 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/20">
+                      <span className="text-xs font-mono font-bold text-[#08C7E8] bg-white/10 px-2.5 py-0.5 rounded-full border border-white/20">
                         {details.certificate_number}
                       </span>
                     )}
@@ -264,7 +264,7 @@ export default function ApplicationDetailView() {
                       target="_blank"
                       rel="noreferrer"
                       download
-                      className="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm rounded-2xl shadow-xl transition-all flex items-center space-x-2 transform hover:-translate-y-0.5 cursor-pointer"
+                      className="px-6 py-3.5 bg-gradient-to-r from-[#08C7E8] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-black text-xs sm:text-sm rounded-2xl shadow-xl transition-all flex items-center space-x-2 transform hover:-translate-y-0.5 cursor-pointer"
                     >
                       <Download className="w-5 h-5" />
                       <span>{lang === 'ta' ? 'சான்றிதழைப் பதிவிறக்கவும்' : 'Download Certificate File'}</span>
@@ -283,7 +283,7 @@ export default function ApplicationDetailView() {
                   <button
                     type="button"
                     onClick={() => setShowCertModal(true)}
-                    className="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm rounded-2xl shadow-xl transition-all flex items-center space-x-2 cursor-pointer"
+                    className="px-6 py-3.5 bg-gradient-to-r from-[#08C7E8] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-black text-xs sm:text-sm rounded-2xl shadow-xl transition-all flex items-center space-x-2 cursor-pointer"
                   >
                     <Award className="w-5 h-5" />
                     <span>{lang === 'ta' ? 'சான்றிதழைப் பார் / அச்சிடு' : 'View / Print Certificate'}</span>
@@ -472,7 +472,7 @@ export default function ApplicationDetailView() {
                     <button
                       type="button"
                       onClick={() => setShowCertModal(true)}
-                      className="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl shadow transition-colors flex items-center gap-1.5 shrink-0"
+                      className="px-3.5 py-2 bg-gradient-to-r from-[#08C7E8] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center gap-1.5 shrink-0"
                     >
                       <Award className="w-4 h-4" />
                       <span>{lang === 'ta' ? 'பார் / அச்சிடு' : 'View / Print'}</span>

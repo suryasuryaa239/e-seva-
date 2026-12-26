@@ -2714,10 +2714,10 @@ export default function ApplyService() {
             </div>
 
             {/* 7. IMPORTANT INFORMATION NOTICE */}
-            <div className="bg-amber-50/80 border border-amber-200/90 p-4 rounded-2xl flex items-start space-x-3 text-xs text-amber-950 font-medium">
-              <Info className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="bg-[#F1F6FF] border border-blue-200/90 p-4 rounded-2xl flex items-start space-x-3 text-xs text-[#061638] font-medium">
+              <Info className="w-5 h-5 text-[#155EEF] shrink-0 mt-0.5" />
               <div>
-                <span className="font-extrabold text-amber-950">{t.importantInformationTitle}: </span>
+                <span className="font-extrabold text-[#061638]">{t.importantInformationTitle}: </span>
                 {lang === 'ta' 
                   ? <>எதிர்கால கண்காணிப்பிற்காக உங்கள் விண்ணப்ப எண்ணை (<strong className="font-mono">{submittedApp.application_number}</strong>) சேமித்து வைத்துக் கொள்ளவும்.</>
                   : <>Please save your Application ID (<strong className="font-mono">{submittedApp.application_number}</strong>) for future reference and tracking.</>

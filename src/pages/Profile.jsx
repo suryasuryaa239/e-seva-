@@ -353,7 +353,7 @@ export default function Profile() {
             to="/track"
             className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#155EEF] transition-all group flex items-center space-x-3"
           >
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors border border-amber-200">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#155EEF] flex items-center justify-center shrink-0 group-hover:bg-[#155EEF] group-hover:text-white transition-colors border border-blue-200">
               <Search className="w-5 h-5" />
             </div>
             <div>
@@ -377,10 +377,10 @@ export default function Profile() {
         </div>
 
         {/* 5. SECURITY NOTICE */}
-        <div className="bg-amber-50/90 p-4 sm:p-5 rounded-2xl border border-amber-200/90 flex items-start space-x-3 text-xs text-amber-950">
-          <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="bg-[#F1F6FF] p-4 sm:p-5 rounded-2xl border border-blue-200/90 flex items-start space-x-3 text-xs text-[#061638]">
+          <ShieldCheck className="w-5 h-5 text-[#155EEF] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h4 className="font-extrabold text-amber-900">{lang === 'ta' ? 'சுயவிவரத் தகவலைப் புதுப்பித்த நிலையில் வைத்திருங்கள்' : 'Keep Your Profile Information Current'}</h4>
+            <h4 className="font-extrabold text-[#071D49]">{lang === 'ta' ? 'சுயவிவரத் தகவலைப் புதுப்பித்த நிலையில் வைத்திருங்கள்' : 'Keep Your Profile Information Current'}</h4>
             <p className="text-slate-700 leading-relaxed">
               {lang === 'ta' ? 'உங்கள் மொபைல் எண், மின்னஞ்சல் முகவரி மற்றும் குடியிருப்பு விவரங்கள் துல்லியமாக இருப்பதை உறுதி செய்யவும்.' : 'Ensure your mobile number, email address, and residential details are accurate so officers can reach you without delay during desk verification.'}
             </p>

@@ -103,10 +103,10 @@ export default function NotificationBell() {
           {/* Header */}
           <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/80">
             <div className="flex items-center gap-2">
-              <Bell className="w-4 h-4 text-amber-400" />
+              <Bell className="w-4 h-4 text-[#08C7E8]" />
               <h4 className="font-bold text-xs text-white uppercase tracking-wider">{t.notificationsTitle || 'Notifications Cockpit'}</h4>
               {unreadCount > 0 && (
-                <span className="bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                <span className="bg-[#155EEF]/20 text-[#08C7E8] border border-[#08C7E8]/40 text-[10px] font-bold px-2 py-0.5 rounded-full">
                   {unreadCount} {lang === 'ta' ? 'புதியவை' : 'New'}
                 </span>
               )}
@@ -114,7 +114,7 @@ export default function NotificationBell() {
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="text-[11px] font-semibold text-slate-400 hover:text-amber-400 flex items-center gap-1 transition-colors cursor-pointer"
+                className="text-[11px] font-semibold text-slate-400 hover:text-[#08C7E8] flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <CheckCheck className="w-3.5 h-3.5" /> {t.markAllAsRead}
               </button>
@@ -134,7 +134,7 @@ export default function NotificationBell() {
                     key={n.id}
                     onClick={() => markAsRead(n.id, n.link || n.metadata?.link)}
                     className={`p-3.5 hover:bg-slate-800/50 cursor-pointer transition-colors space-y-1 ${
-                      isUnread ? 'bg-slate-850/80 border-l-4 border-amber-500' : 'opacity-80'
+                      isUnread ? 'bg-slate-850/80 border-l-4 border-[#08C7E8]' : 'opacity-80'
                     }`}
                   >
                     <div className="flex justify-between items-start">
@@ -142,7 +142,7 @@ export default function NotificationBell() {
                         {isActionRequired ? (
                           <ShieldAlert className="w-4 h-4 text-rose-400 flex-shrink-0" />
                         ) : isCert ? (
-                          <Award className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                          <Award className="w-4 h-4 text-[#08C7E8] flex-shrink-0" />
                         ) : (
                           <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                         )}
@@ -160,11 +160,11 @@ export default function NotificationBell() {
                     </p>
 
                     <div className="pl-6 pt-1 flex justify-between items-center text-[10px]">
-                      <span className="text-amber-400 font-semibold flex items-center gap-1 hover:underline">
+                      <span className="text-[#08C7E8] font-semibold flex items-center gap-1 hover:underline">
                         {t.viewDetails} <ExternalLink className="w-3 h-3" />
                       </span>
                       {isUnread && (
-                        <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+                        <span className="w-2 h-2 rounded-full bg-[#08C7E8]"></span>
                       )}
                     </div>
                   </div>

@@ -529,7 +529,7 @@ export default function ApplicationTracker() {
             <div className="bg-gradient-to-r from-emerald-600 to-teal-700 rounded-3xl p-6 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center shrink-0 border border-white/20">
-                  <Award className="w-6 h-6 text-amber-300" />
+                  <Award className="w-6 h-6 text-[#08C7E8]" />
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
@@ -537,7 +537,7 @@ export default function ApplicationTracker() {
                       Official Document Ready
                     </span>
                     {trackResult.application.certificate_number && (
-                      <span className="text-[11px] font-mono font-bold text-amber-200">
+                      <span className="text-[11px] font-mono font-bold text-[#08C7E8]">
                         {trackResult.application.certificate_number}
                       </span>
                     )}
@@ -556,7 +556,7 @@ export default function ApplicationTracker() {
                 target="_blank"
                 rel="noreferrer"
                 download
-                className="px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs rounded-xl shadow-lg transition-all flex items-center space-x-2 shrink-0 cursor-pointer"
+                className="px-6 py-3 bg-gradient-to-r from-[#08C7E8] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-black text-xs rounded-xl shadow-lg transition-all flex items-center space-x-2 shrink-0 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>{lang === 'ta' ? 'சான்றிதழை பதிவிறக்குக' : 'Download Certificate'}</span>

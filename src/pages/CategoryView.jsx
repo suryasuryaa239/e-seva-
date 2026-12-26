@@ -173,9 +173,9 @@ export default function CategoryView() {
         />
 
         {/* NEUTRAL SAFETY / FACILITATION DISCLAIMER NOTICE */}
-        <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg shadow-sm flex items-start space-x-3">
-          <ShieldAlert className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-          <div className="text-xs sm:text-sm text-amber-900 leading-relaxed">
+        <div className="bg-[#F1F6FF] border-l-4 border-[#155EEF] p-4 rounded-r-lg shadow-sm flex items-start space-x-3">
+          <ShieldAlert className="w-5 h-5 text-[#155EEF] flex-shrink-0 mt-0.5" />
+          <div className="text-xs sm:text-sm text-[#071D49] leading-relaxed">
             <span className="font-bold">{lang === 'ta' ? 'அறிவிப்பு & சேவை மைய தகவல்: ' : 'Notice & Disclaimer: '}</span>
             {lang === 'ta' ? 'இந்த தளம் ஒரு தனியார் டிஜிட்டல் உதவி மையமாகும். ஆவணங்கள் சேகரிப்பு மற்றும் படிவங்களை பூர்த்தி செய்ய உதவிகளை வழங்குகிறோம்.' : 'This website is a private digital assistance and application facilitation portal. We provide document collection, online form filing, and guidance services to assist citizens.'}
           </div>

@@ -157,10 +157,10 @@ export default function ServiceDetails() {
         />
 
         {/* FACILITATION DISCLAIMER */}
-        <div className="bg-amber-50/80 border border-amber-200/90 p-4 rounded-2xl shadow-xs flex items-start space-x-3">
-          <ShieldAlert className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
-          <div className="text-xs text-amber-900 leading-relaxed font-medium">
-            <span className="font-extrabold text-amber-950">{lang === 'ta' ? 'சேவை மைய குறிப்பு: ' : 'Facilitation Desk Disclaimer: '}</span>
+        <div className="bg-[#F1F6FF] border border-blue-200/90 p-4 rounded-2xl shadow-xs flex items-start space-x-3">
+          <ShieldAlert className="w-5 h-5 text-[#155EEF] flex-shrink-0 mt-0.5" />
+          <div className="text-xs text-[#071D49] leading-relaxed font-medium">
+            <span className="font-extrabold text-[#061638]">{lang === 'ta' ? 'சேவை மைய குறிப்பு: ' : 'Facilitation Desk Disclaimer: '}</span>
             {lang === 'ta' ? 'இந்த ஆன்லைன் சேவை விண்ணப்பம் எங்கள் டிஜிட்டல் உதவி மையம் மூலம் செயலாக்கப்படுகிறது. ஆவணங்களைச் சேகரித்தல் மற்றும் விண்ணப்ப நிலையைத் தொடர்வதில் நாங்கள் உதவுகிறோம்.' : 'This online service application is processed through our digital facilitation desk. We assist in document compilation, form filing, and application status tracking. Official issuance remains under the jurisdiction of the respective government authority.'}
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function ServiceDetails() {
               </div>
 
               <div className="bg-slate-50 border border-slate-200/80 rounded-2xl px-4 sm:px-5 py-3 flex items-center space-x-3">
-                <Clock className="w-5 h-5 text-amber-500 shrink-0" />
+                <Clock className="w-5 h-5 text-[#155EEF] shrink-0" />
                 <div>
                   <div className="text-xs text-slate-500 font-bold uppercase tracking-wider">{t.processingTimeLabel || (lang === 'ta' ? 'செயலாக்க நேரம்' : 'Processing Time')}</div>
                   <div className="text-sm font-bold text-slate-900">{service.processing_time || (lang === 'ta' ? '3-5 வேலை நாட்கள்' : '3-5 Working Days')}</div>
@@ -337,7 +337,7 @@ export default function ServiceDetails() {
                         </p>
                         <span className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-md mt-1 ${
                           isMandatory
-                            ? 'text-amber-800 bg-amber-50 border border-amber-200'
+                            ? 'text-[#155EEF] bg-blue-50 border border-blue-200'
                             : 'text-slate-600 bg-slate-100 border border-slate-200'
                         }`}>
                           {isMandatory ? (lang === 'ta' ? 'கட்டாய ஆவணம்' : 'Required Document') : (lang === 'ta' ? 'விருப்பத்தேர்வு' : 'Optional')}
@@ -353,11 +353,11 @@ export default function ServiceDetails() {
             {/* IMPORTANT INFORMATION / DISCLAIMER */}
             <div className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm space-y-4">
               <h2 className="font-heading font-extrabold text-xl text-slate-900 flex items-center gap-2 border-b pb-4 border-slate-100">
-                <ShieldAlert className="w-5 h-5 text-amber-500" />
+                <ShieldAlert className="w-5 h-5 text-[#155EEF]" />
                 <span>{t.importantInformationTitle || (lang === 'ta' ? 'முக்கிய தகவல்' : 'Important Information')}</span>
               </h2>
               
-              <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 text-xs text-amber-900 space-y-2 font-medium">
+              <div className="bg-[#F1F6FF] border border-blue-200/80 rounded-2xl p-4 text-xs text-[#071D49] space-y-2 font-medium">
                 <p>
                   {lang === 'ta'
                     ? '1. விண்ணப்பிக்கும் முன் அனைத்து அடையாள மற்றும் முகவரி ஆவணங்கள் தெளிவாக ஸ்கேன் செய்யப்பட்டுள்ளதை உறுதிப்படுத்திக் கொள்ளவும்.'

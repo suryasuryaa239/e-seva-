@@ -94,12 +94,12 @@ export default function AdminNotificationTemplates() {
 
         {/* Template Variables Legend */}
         <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-2">
-          <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#08C7E8] text-xs font-bold uppercase tracking-wider">
             <Variable className="w-4 h-4" /> Supported Variable Placeholders
           </div>
           <div className="flex flex-wrap gap-2 pt-1">
             {variables.map(v => (
-              <span key={v} className="bg-slate-950 text-amber-300 font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-800">
+              <span key={v} className="bg-slate-950 text-[#08C7E8] font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-800">
                 {v}
               </span>
             ))}
@@ -113,7 +113,7 @@ export default function AdminNotificationTemplates() {
               <div className="space-y-2">
                 <div className="flex justify-between items-start">
                   <h3 className="font-bold text-sm text-white">{tpl.name}</h3>
-                  <span className="bg-slate-800 text-amber-400 border border-slate-700 font-mono text-[10px] px-2 py-0.5 rounded-full font-bold">
+                  <span className="bg-slate-800 text-[#08C7E8] border border-slate-700 font-mono text-[10px] px-2 py-0.5 rounded-full font-bold">
                     {tpl.channel}
                   </span>
                 </div>
@@ -129,7 +129,7 @@ export default function AdminNotificationTemplates() {
                 </span>
                 <button
                   onClick={() => setEditingTpl(tpl)}
-                  className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-xl shadow transition-colors"
+                  className="px-3 py-1.5 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white font-extrabold text-xs rounded-xl shadow transition-colors"
                 >
                   Edit Template
                 </button>
@@ -143,7 +143,7 @@ export default function AdminNotificationTemplates() {
           <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
             <form onSubmit={handleSaveTemplate} className="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-lg w-full space-y-4 shadow-2xl">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-amber-400" /> Edit Template: {editingTpl.name}
+                <Sparkles className="w-5 h-5 text-[#08C7E8]" /> Edit Template: {editingTpl.name}
               </h3>
 
               <div className="space-y-3 text-xs">
@@ -153,7 +153,7 @@ export default function AdminNotificationTemplates() {
                     type="text"
                     value={editingTpl.name}
                     onChange={(e) => setEditingTpl({ ...editingTpl, name: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-500"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-[#155EEF]"
                   />
                 </div>
 
@@ -163,7 +163,7 @@ export default function AdminNotificationTemplates() {
                     type="text"
                     value={editingTpl.subject}
                     onChange={(e) => setEditingTpl({ ...editingTpl, subject: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-500 font-mono"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-[#155EEF] font-mono"
                   />
                 </div>
 
@@ -173,7 +173,7 @@ export default function AdminNotificationTemplates() {
                     rows={4}
                     value={editingTpl.message}
                     onChange={(e) => setEditingTpl({ ...editingTpl, message: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-500 font-mono text-xs"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-[#155EEF] font-mono text-xs"
                   />
                 </div>
 
@@ -183,7 +183,7 @@ export default function AdminNotificationTemplates() {
                     id="tplActive"
                     checked={Boolean(editingTpl.active)}
                     onChange={(e) => setEditingTpl({ ...editingTpl, active: e.target.checked ? 1 : 0 })}
-                    className="w-4 h-4 text-amber-500 rounded focus:ring-amber-400 cursor-pointer"
+                    className="w-4 h-4 text-[#155EEF] rounded focus:ring-[#08C7E8] cursor-pointer"
                   />
                   <label htmlFor="tplActive" className="text-slate-300 font-bold cursor-pointer">
                     Enable this template for automated dispatch
@@ -201,7 +201,7 @@ export default function AdminNotificationTemplates() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-xl shadow"
+                  className="px-5 py-2 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white font-extrabold text-xs rounded-xl shadow"
                 >
                   Save Changes
                 </button>

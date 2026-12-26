@@ -207,7 +207,7 @@ export default function UserNotifications() {
                   key={n.id}
                   className={`p-5 rounded-2xl border transition-all space-y-3 ${
                     isUnread
-                      ? 'bg-white border-amber-300 shadow-md ring-1 ring-amber-400/30'
+                      ? 'bg-white border-[#155EEF]/40 shadow-md ring-1 ring-[#155EEF]/20'
                       : 'bg-white/80 border-slate-200'
                   }`}
                 >
@@ -215,7 +215,7 @@ export default function UserNotifications() {
                     <div className="flex items-start space-x-3">
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
                         isActionReq ? 'bg-rose-100 text-rose-600' :
-                        isCert ? 'bg-amber-100 text-amber-600' :
+                        isCert ? 'bg-blue-100 text-[#155EEF]' :
                         isPayment ? 'bg-emerald-100 text-emerald-600' :
                         'bg-indigo-100 text-indigo-600'
                       }`}>
@@ -229,7 +229,7 @@ export default function UserNotifications() {
                         <div className="flex items-center space-x-2">
                           <h4 className="text-sm font-bold text-slate-900">{n.title}</h4>
                           {isUnread && (
-                            <span className="bg-amber-500 text-slate-950 font-mono text-[9px] font-black px-2 py-0.5 rounded-full uppercase">
+                            <span className="bg-[#155EEF] text-white font-mono text-[9px] font-black px-2 py-0.5 rounded-full uppercase">
                               New
                             </span>
                           )}
