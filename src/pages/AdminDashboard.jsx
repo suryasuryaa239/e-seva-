@@ -22,6 +22,7 @@ import AdminReports from '../components/AdminReports';
 import ClearDatabaseModal from '../components/ClearDatabaseModal';
 import { invalidateServicesCache } from '../utils/useLiveServices';
 import { resolveMediaUrl } from '../utils/mediaUrl';
+import { getCategoryStyle } from '../utils/categoryStyles';
 
 const SERVICE_IMAGE_PRESETS = [
   { name: '🆔 Aadhaar', url: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=800&auto=format&fit=crop' },
@@ -7500,6 +7501,142 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
+              </div>
+
+              {/* Services Catalog Showcase Panel (Matching Client Reference UI) */}
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#061638] to-[#155EEF] text-white flex items-center justify-center shadow-sm shrink-0">
+                      <Grid className="w-5 h-5 text-[#08C7E8]" />
+                    </div>
+                    <div>
+                      <h4 className="font-black text-sm sm:text-base text-[#061638] uppercase tracking-tight">
+                        SERVICES CATALOG
+                      </h4>
+                      <p className="text-xs text-[#64748B]">
+                        Select any service below to inspect or edit ({services.length} Active Services)
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="relative w-full md:w-72">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      placeholder="Search service (e.g. PAN, Aadhaar, Patta)..."
+                      value={serviceSearchQuery}
+                      onChange={(e) => setServiceSearchQuery(e.target.value)}
+                      className="w-full bg-[#F1F6FF]/70 border border-blue-100 text-[#101D3A] text-xs rounded-xl pl-10 pr-4 py-2.5 focus:border-[#155EEF] focus:bg-white outline-none transition-all"
+                    />
+                  </div>
+                </div>
+
+                {/* Category Filter Pills */}
+                <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedServiceCategory('All')}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer ${
+                      selectedServiceCategory === 'All'
+                        ? 'bg-[#155EEF] text-white shadow-sm'
+                        : 'bg-[#F1F6FF] text-[#061638] hover:bg-blue-100 border border-blue-100'
+                    }`}
+                  >
+                    All ({services.length})
+                  </button>
+                  {categories.map((cat) => {
+                    const count = services.filter(s => s.category_slug === cat.slug || s.category_name === cat.name).length;
+                    const isSelected = selectedServiceCategory === cat.slug || selectedServiceCategory === cat.name;
+                    return (
+                      <button
+                        key={cat.id || cat.slug}
+                        type="button"
+                        onClick={() => setSelectedServiceCategory(cat.slug || cat.name)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#155EEF] text-white shadow-sm'
+                            : 'bg-white text-[#64748B] hover:text-[#061638] border border-slate-200 hover:border-[#155EEF]/40'
+                        }`}
+                      >
+                        {cat.name} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* 4-Column Coloured-Header Service Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {(filteredServices || services).slice(0, 8).map((srv) => {
+                    const catStyle = getCategoryStyle(srv.category_slug || srv.category_name);
+                    return (
+                      <div
+                        key={srv.id}
+                        className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-200 overflow-hidden flex flex-col justify-between group"
+                      >
+                        <div>
+                          {/* Solid Coloured Gradient Top Header */}
+                          <div className={`bg-gradient-to-br ${catStyle.solidGradient} px-3.5 pt-3 pb-7 relative flex items-center justify-between`}>
+                            <span className="text-[10px] font-black uppercase tracking-wider text-white bg-black/20 backdrop-blur-xs px-2 py-0.5 rounded-full truncate max-w-[65%]">
+                              {srv.category_name || 'SERVICE'}
+                            </span>
+                            <span className="text-[11px] font-black text-white bg-[#061638]/40 backdrop-blur-xs px-2.5 py-0.5 rounded-full shrink-0">
+                              {Number(srv.fee) > 0 ? `₹${srv.fee}` : 'FREE'}
+                            </span>
+                          </div>
+
+                          {/* Centered Floating White Icon Box */}
+                          <div className="-mt-6 flex justify-center relative z-10">
+                            <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-md flex items-center justify-center p-1.5 overflow-hidden">
+                              {srv.image_url ? (
+                                <img
+                                  src={resolveMediaUrl(srv.image_url)}
+                                  alt={srv.name}
+                                  className="w-full h-full object-cover rounded-xl"
+                                />
+                              ) : (
+                                <Grid className={`w-5 h-5 ${catStyle.badgeText}`} />
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Card Body */}
+                          <div className="px-4 pt-3 pb-3 text-center space-y-1">
+                            <h5 className="font-extrabold text-sm text-[#061638] line-clamp-1">
+                              {srv.name}
+                            </h5>
+                            <p className="text-[11px] text-[#64748B] line-clamp-2 min-h-[2rem]">
+                              {srv.description || 'Digital e-Seva processing service'}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="px-4 pb-4 pt-1 flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openEditServiceModal(srv)}
+                            className={`w-full py-2 rounded-xl bg-gradient-to-r ${catStyle.solidGradient} text-white font-extrabold text-xs shadow-sm hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5 cursor-pointer`}
+                          >
+                            <span>MANAGE SERVICE</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {(filteredServices || services).length > 8 && (
+                  <div className="text-center pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('services')}
+                      className="px-5 py-2 rounded-xl bg-[#F1F6FF] hover:bg-[#155EEF] text-[#155EEF] hover:text-white font-extrabold text-xs border border-[#155EEF]/20 transition-all cursor-pointer"
+                    >
+                      View All {(filteredServices || services).length} Services →
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Quick Navigation Shortcuts Grid */}
