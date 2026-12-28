@@ -3314,7 +3314,7 @@ export default function AdminDashboard() {
                             {/* Banner Title overlay */}
                             <div className="absolute bottom-3 left-3 right-3 text-white z-20">
                               <h4 className="font-heading font-black text-sm text-white line-clamp-1">
-                                {b.title ? b.title : <span className="italic font-mono text-xs text-orange-300">🖼 Image Banner (No Text Overlay)</span>}
+                                {b.title ? b.title : <span className="italic font-mono text-xs text-[#08C7E8]">🖼 Image Banner (No Text Overlay)</span>}
                               </h4>
                             </div>
                           </div>
@@ -10440,14 +10440,14 @@ export default function AdminDashboard() {
                         placeholder="Field Label (e.g. Blood Group, Qualification)"
                         value={editingServiceForm.newFieldLabel || ''}
                         onChange={(e) => setEditingServiceForm({ ...editingServiceForm, newFieldLabel: e.target.value })}
-                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 outline-none font-medium text-xs focus:ring-2 focus:ring-amber-500 shadow-xs"
+                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 outline-none font-medium text-xs focus:ring-2 focus:ring-[#155EEF] shadow-xs"
                       />
                     </div>
                     <div className="sm:col-span-3">
                       <select
                         value={editingServiceForm.newFieldType || 'text'}
                         onChange={(e) => setEditingServiceForm({ ...editingServiceForm, newFieldType: e.target.value })}
-                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 outline-none font-medium text-xs focus:ring-2 focus:ring-amber-500 shadow-xs cursor-pointer"
+                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 outline-none font-medium text-xs focus:ring-2 focus:ring-[#155EEF] shadow-xs cursor-pointer"
                       >
                         <option value="text">Short answer (Text Input)</option>
                         <option value="textarea">Paragraph (Textarea / Address)</option>
@@ -10462,7 +10462,7 @@ export default function AdminDashboard() {
                       <select
                         value={editingServiceForm.newFieldIsRequired !== false ? '1' : '0'}
                         onChange={(e) => setEditingServiceForm({ ...editingServiceForm, newFieldIsRequired: e.target.value === '1' })}
-                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 shadow-xs cursor-pointer"
+                        className="w-full bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-[#155EEF] shadow-xs cursor-pointer"
                       >
                         <option value="1">🔴 கட்டாயம் (Mandatory)</option>
                         <option value="0">🟢 விருப்பத்தேர்வு (Optional)</option>

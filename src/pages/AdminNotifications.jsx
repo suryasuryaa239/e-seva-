@@ -108,7 +108,7 @@ export default function AdminNotifications() {
           </div>
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Unread Alerts</span>
-            <div className="text-xl font-black text-amber-600 mt-0.5">{unreadCount}</div>
+            <div className="text-xl font-black text-[#155EEF] mt-0.5">{unreadCount}</div>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Submissions Stream</span>
@@ -205,7 +205,7 @@ export default function AdminNotifications() {
                         <div className="flex items-center space-x-2">
                           <h4 className="text-sm font-extrabold text-slate-900">{n.title}</h4>
                           {isUnread && (
-                            <span className="bg-amber-100 text-amber-900 font-mono text-[9px] font-black px-2 py-0.5 rounded-full border border-amber-300">
+                            <span className="bg-[#155EEF] text-white font-mono text-[9px] font-black px-2 py-0.5 rounded-full">
                               UNREAD
                             </span>
                           )}

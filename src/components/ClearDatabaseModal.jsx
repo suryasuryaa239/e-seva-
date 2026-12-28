@@ -221,7 +221,7 @@ export default function ClearDatabaseModal({
             </div>
             <div className="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/60">
               <p className="text-[10px] font-bold text-slate-400 uppercase">Services (Safe)</p>
-              <p className="text-base font-black text-amber-400 font-mono mt-0.5">
+              <p className="text-base font-black text-[#08C7E8] font-mono mt-0.5">
                 {stats ? stats.services : '...'}
               </p>
             </div>
@@ -270,11 +270,11 @@ export default function ClearDatabaseModal({
         </div>
 
         {/* Safety Warning */}
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start space-x-3 text-amber-900">
-          <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="bg-[#F1F6FF] border border-blue-200 rounded-2xl p-4 flex items-start space-x-3 text-[#061638]">
+          <ShieldAlert className="w-5 h-5 text-[#155EEF] shrink-0 mt-0.5" />
           <div className="text-xs space-y-1">
             <p className="font-extrabold">Warning: This action is permanent and cannot be undone.</p>
-            <p className="text-amber-800 leading-relaxed">
+            <p className="text-[#071D49] leading-relaxed">
               Targeted records will be wiped from both TiDB Cloud MySQL and local storage.
               {scope === 'all' && (
                 <strong className="block text-slate-900 font-bold mt-1">

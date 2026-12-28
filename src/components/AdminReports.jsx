@@ -489,7 +489,7 @@ export default function AdminReports({
                 </p>
               </div>
               <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-700">
-                <Icon className="w-5 h-5 text-orange-500" />
+                <Icon className="w-5 h-5 text-[#155EEF]" />
               </div>
             </div>
           );
@@ -506,7 +506,7 @@ export default function AdminReports({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={`Search ${reportTabs.find(t => t.id === activeReport)?.label}... (Name, Phone, Email, App No)`}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-hidden transition-all"
+            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#155EEF] focus:ring-2 focus:ring-blue-100 outline-hidden transition-all"
           />
           {searchQuery && (
             <button
@@ -571,7 +571,7 @@ export default function AdminReports({
         
         {loading ? (
           <div className="py-20 text-center space-y-3">
-            <RefreshCw className="w-8 h-8 text-orange-500 animate-spin mx-auto" />
+            <RefreshCw className="w-8 h-8 text-[#155EEF] animate-spin mx-auto" />
             <p className="text-xs font-bold text-slate-500">Loading audit report records...</p>
           </div>
         ) : filteredData.length === 0 ? (
@@ -607,7 +607,7 @@ export default function AdminReports({
                     <tr key={user.id} className="hover:bg-slate-50/60 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center space-x-3">
-                          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-400 text-white font-black text-xs flex items-center justify-center shadow-xs">
+                          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#061638] to-[#155EEF] text-white font-black text-xs flex items-center justify-center shadow-xs">
                             {(user.name || 'C')[0].toUpperCase()}
                           </div>
                           <div>
@@ -633,7 +633,7 @@ export default function AdminReports({
                       </td>
                       <td className="py-3.5 px-4 text-center">
                         <div className="inline-flex items-center space-x-1.5 font-mono text-[11px]">
-                          <span className="bg-orange-50 text-orange-700 px-2 py-0.5 rounded-full font-bold border border-orange-200" title="Total Apps">
+                          <span className="bg-blue-50 text-[#155EEF] px-2 py-0.5 rounded-full font-bold border border-blue-200" title="Total Apps">
                             {user.total_applications} Apps
                           </span>
                           {user.pending_count > 0 && (
@@ -661,7 +661,7 @@ export default function AdminReports({
                           <button
                             type="button"
                             onClick={() => onInspectUser(user)}
-                            className="p-1.5 text-slate-500 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-500 hover:text-[#155EEF] hover:bg-blue-50 rounded-xl transition-colors cursor-pointer"
                             title="Inspect Citizen Profile"
                           >
                             <Eye className="w-4 h-4" />
@@ -739,7 +739,7 @@ export default function AdminReports({
                           <button
                             type="button"
                             onClick={() => onInspectApp(app)}
-                            className="px-2.5 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-600 rounded-xl text-xs font-black transition-colors cursor-pointer"
+                            className="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-[#155EEF] rounded-xl text-xs font-black transition-colors cursor-pointer"
                           >
                             Update
                           </button>
@@ -815,7 +815,7 @@ export default function AdminReports({
                           <button
                             type="button"
                             onClick={() => handleSendReminder(item)}
-                            className="p-1.5 text-slate-500 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-500 hover:text-[#155EEF] hover:bg-blue-50 rounded-xl transition-colors cursor-pointer"
                             title="Send Payment Reminder Alert"
                           >
                             <Send className="w-3.5 h-3.5" />
@@ -935,7 +935,7 @@ export default function AdminReports({
                         <button
                           type="button"
                           onClick={() => handleSendReminder(item)}
-                          className="px-2.5 py-1 bg-orange-50 hover:bg-orange-100 text-orange-600 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                          className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-[#155EEF] rounded-xl text-xs font-bold transition-colors cursor-pointer"
                           title="Send follow-up message"
                         >
                           Notify
