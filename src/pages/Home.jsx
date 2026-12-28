@@ -683,7 +683,7 @@ export default function Home() {
         
         {/* CENTERED SECTION HEADER */}
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-block text-xs font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3.5 py-1 rounded-full">
+          <span className="inline-block text-xs font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-blue-200/80 px-3.5 py-1 rounded-full">
             {t.howItWorksTitle || (lang === 'ta' ? 'எப்படி செயல்படுகிறது' : 'How It Works')}
           </span>
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
@@ -705,25 +705,25 @@ export default function Home() {
                 step: '01',
                 title: t.stepChooseService || (lang === 'ta' ? 'ஒரு சேவையைத் தேர்ந்தெடுக்கவும்' : 'Choose a Service'),
                 desc: lang === 'ta' ? 'உங்களுக்குத் தேவையான சேவையைத் தேடித் தேர்ந்தெடுக்கவும்.' : 'Find and select the service you need.',
-                icon: <Search className="w-6 h-6 text-orange-600" />
+                icon: <Search className="w-6 h-6 text-[#155EEF]" />
               },
               {
                 step: '02',
                 title: t.stepFillApp || (lang === 'ta' ? 'விண்ணப்பத்தைப் பூர்த்தி செய்யவும்' : 'Fill Application'),
                 desc: lang === 'ta' ? 'தேவையான விவரங்களைப் பூர்த்தி செய்து ஆவணங்களைப் பதிவேற்றவும்.' : 'Fill in the required information and upload documents.',
-                icon: <FileText className="w-6 h-6 text-orange-600" />
+                icon: <FileText className="w-6 h-6 text-[#155EEF]" />
               },
               {
                 step: '03',
                 title: t.stepMakePayment || (lang === 'ta' ? 'கட்டணத்தைச் செலுத்தவும்' : 'Make Payment'),
                 desc: lang === 'ta' ? 'உங்கள் விண்ணப்பத்தைச் சரிபார்த்து கட்டணத்தை நிறைவு செய்யவும்.' : 'Review your application and complete the payment.',
-                icon: <CreditCard className="w-6 h-6 text-orange-600" />
+                icon: <CreditCard className="w-6 h-6 text-[#155EEF]" />
               },
               {
                 step: '04',
                 title: t.stepTrackApp || (lang === 'ta' ? 'விண்ணப்பத்தை கண்காணிக்கவும்' : 'Track Application'),
                 desc: lang === 'ta' ? 'விண்ணப்ப எண்ணைப் பெற்று அதன் நிலையை உடனுக்குடன் அறியவும்.' : 'Receive your application ID and track the progress.',
-                icon: <FileCheck className="w-6 h-6 text-orange-600" />
+                icon: <FileCheck className="w-6 h-6 text-[#155EEF]" />
               }
             ].map((item, idx) => (
               <div
@@ -732,17 +732,17 @@ export default function Home() {
               >
                 {/* ICON & NUMBER BADGE */}
                 <div className="relative">
-                  <div className="w-16 h-16 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+                  <div className="w-16 h-16 rounded-2xl bg-[#F1F6FF] border border-blue-100 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                     {item.icon}
                   </div>
-                  <span className="absolute -top-2 -right-2 bg-[#0b192c] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full border-2 border-white shadow-xs">
+                  <span className="absolute -top-2 -right-2 bg-[#061638] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full border-2 border-white shadow-xs">
                     {item.step}
                   </span>
                 </div>
 
                 {/* TITLE & DESCRIPTION */}
                 <div className="space-y-1.5">
-                  <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-orange-600 transition-colors">
+                  <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-[#155EEF] transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs text-slate-500 font-normal leading-relaxed">
@@ -762,7 +762,7 @@ export default function Home() {
           
           {/* CENTERED SECTION HEADER */}
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="inline-block text-xs font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3.5 py-1 rounded-full">
+            <span className="inline-block text-xs font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-blue-200/80 px-3.5 py-1 rounded-full">
               {lang === 'ta' ? 'விண்ணப்ப நிலை' : 'APPLICATION STATUS'}
             </span>
             <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
@@ -778,7 +778,7 @@ export default function Home() {
             <form onSubmit={handleTrackSubmit} className="space-y-4">
               <div className="space-y-2">
                 <label className="text-xs font-extrabold text-slate-800 uppercase tracking-wider block">
-                  {lang === 'ta' ? 'விண்ணப்ப எண்' : 'Application ID'} <span className="text-orange-500">*</span>
+                  {lang === 'ta' ? 'விண்ணப்ப எண்' : 'Application ID'} <span className="text-[#155EEF]">*</span>
                 </label>
 
                 <div className="flex flex-col sm:flex-row gap-3">
@@ -800,10 +800,10 @@ export default function Home() {
 
                   <button
                     type="submit"
-                    className="bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all shrink-0 flex items-center justify-center gap-2 group"
+                    className="bg-[#061638] hover:bg-[#087BFF] text-white font-extrabold text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all shrink-0 flex items-center justify-center gap-2 group"
                   >
                     <span>{lang === 'ta' ? 'நிலையை சரிபார்க்க' : 'Check Status'}</span>
-                    <ArrowRight className="w-4 h-4 text-orange-400 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-[#08C7E8] group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
               </div>
@@ -821,7 +821,7 @@ export default function Home() {
               <span className="flex items-center gap-1.5 font-medium">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" /> {lang === 'ta' ? 'உடனடி நேரடி விண்ணப்ப கண்காணிப்பு' : 'Instant Real-Time Application Tracking'}
               </span>
-              <Link to="/track" className="font-bold text-slate-800 hover:text-orange-600 transition-colors">
+              <Link to="/track" className="font-bold text-slate-800 hover:text-[#155EEF] transition-colors">
                 {lang === 'ta' ? 'விரிவான கண்காணிப்பு பக்கம் →' : 'Advanced Tracking Page →'}
               </Link>
             </div>
@@ -836,7 +836,7 @@ export default function Home() {
           
           {/* CENTERED SECTION HEADER */}
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="inline-block text-xs font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3.5 py-1 rounded-full">
+            <span className="inline-block text-xs font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-blue-200/80 px-3.5 py-1 rounded-full">
               {t.whyChooseUsTitle || (lang === 'ta' ? 'ஏன் எங்களை தேர்ந்தெடுக்க வேண்டும்' : 'WHY CHOOSE US')}
             </span>
             <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
@@ -852,11 +852,11 @@ export default function Home() {
             
             {/* CARD 01: EASY TO USE */}
             <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all duration-300 hover:-translate-y-1 flex flex-col items-start space-y-4 group h-full">
-              <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <MousePointer className="w-6 h-6 text-orange-600" />
+              <div className="w-12 h-12 rounded-xl bg-[#F1F6FF] border border-blue-100 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <MousePointer className="w-6 h-6 text-[#155EEF]" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-orange-600 transition-colors">
+                <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-[#155EEF] transition-colors">
                   {t.easyProcess || (lang === 'ta' ? 'எளிதான பயன்பாடு' : 'Easy to Use')}
                 </h3>
                 <p className="text-xs text-slate-500 font-normal leading-relaxed">
@@ -867,11 +867,11 @@ export default function Home() {
 
             {/* CARD 02: SECURE & RELIABLE */}
             <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all duration-300 hover:-translate-y-1 flex flex-col items-start space-y-4 group h-full">
-              <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <ShieldCheck className="w-6 h-6 text-orange-600" />
+              <div className="w-12 h-12 rounded-xl bg-[#F1F6FF] border border-blue-100 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <ShieldCheck className="w-6 h-6 text-[#155EEF]" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-orange-600 transition-colors">
+                <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-[#155EEF] transition-colors">
                   {t.secureService || (lang === 'ta' ? 'பாதுகாப்பான மற்றும் நம்பகமான' : 'Secure & Reliable')}
                 </h3>
                 <p className="text-xs text-slate-500 font-normal leading-relaxed">
@@ -882,11 +882,11 @@ export default function Home() {
 
             {/* CARD 03: QUICK PROCESSING */}
             <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all duration-300 hover:-translate-y-1 flex flex-col items-start space-y-4 group h-full">
-              <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <Clock className="w-6 h-6 text-orange-600" />
+              <div className="w-12 h-12 rounded-xl bg-[#F1F6FF] border border-blue-100 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <Clock className="w-6 h-6 text-[#155EEF]" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-orange-600 transition-colors">
+                <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-[#155EEF] transition-colors">
                   {t.fastSupport || (lang === 'ta' ? 'வேகமான செயல்முறை' : 'Quick Processing')}
                 </h3>
                 <p className="text-xs text-slate-500 font-normal leading-relaxed">
@@ -897,11 +897,11 @@ export default function Home() {
 
             {/* CARD 04: CUSTOMER SUPPORT */}
             <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all duration-300 hover:-translate-y-1 flex flex-col items-start space-y-4 group h-full">
-              <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <Headset className="w-6 h-6 text-orange-600" />
+              <div className="w-12 h-12 rounded-xl bg-[#F1F6FF] border border-blue-100 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <Headset className="w-6 h-6 text-[#155EEF]" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-orange-600 transition-colors">
+                <h3 className="font-heading font-extrabold text-base text-slate-900 group-hover:text-[#155EEF] transition-colors">
                   {t.transparentProcess || (lang === 'ta' ? 'வெளிப்படையான செயல்முறை' : 'Transparent Process')}
                 </h3>
                 <p className="text-xs text-slate-500 font-normal leading-relaxed">
@@ -917,10 +917,10 @@ export default function Home() {
       {/* 7. APPLICATION CTA / TRACK BANNER (STEP 7 SPECIFICATION) */}
       <section className="bg-slate-50/80 py-16 sm:py-20 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#0b192c] rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-xl text-white relative overflow-hidden">
+          <div className="bg-[#061638] rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-xl text-white relative overflow-hidden">
             
             {/* Subtle Background Accent Orbs */}
-            <div className="absolute -right-16 -bottom-16 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute -right-16 -bottom-16 w-80 h-80 bg-[#08C7E8]/15 rounded-full blur-3xl pointer-events-none"></div>
             <div className="absolute -left-16 -top-16 w-60 h-60 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
@@ -928,14 +928,14 @@ export default function Home() {
               {/* LEFT CONTENT COLUMN */}
               <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
                 <div>
-                  <span className="inline-block text-xs font-extrabold text-orange-400 uppercase tracking-widest bg-orange-950/60 border border-orange-500/30 px-3.5 py-1 rounded-full">
+                  <span className="inline-block text-xs font-extrabold text-[#08C7E8] uppercase tracking-widest bg-orange-950/60 border border-orange-500/30 px-3.5 py-1 rounded-full">
                     {t.needHelpApp || (lang === 'ta' ? 'உங்கள் விண்ணப்பத்திற்கு உதவி தேவையா?' : 'NEED HELP WITH YOUR APPLICATION?')}
                   </span>
                 </div>
 
                 <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
                   {lang === 'ta' ? 'எளிதாக விண்ணப்பிக்கவும். ' : 'Apply Easily. '}
-                  <span className="text-orange-400">{lang === 'ta' ? 'எப்போதும் கண்காணிக்கவும்.' : 'Track Anytime.'}</span>
+                  <span className="text-[#08C7E8]">{lang === 'ta' ? 'எப்போதும் கண்காணிக்கவும்.' : 'Track Anytime.'}</span>
                 </h2>
 
                 <p className="text-slate-300 text-xs sm:text-sm max-w-xl font-normal leading-relaxed">
@@ -947,7 +947,7 @@ export default function Home() {
               <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-center lg:justify-end gap-3.5">
                 <Link
                   to="/services"
-                  className="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all text-center flex items-center justify-center gap-2 group"
+                  className="w-full sm:w-auto bg-orange-500 hover:bg-[#087BFF] text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all text-center flex items-center justify-center gap-2 group"
                 >
                   <span>{t.exploreServices || (lang === 'ta' ? 'சேவைகளைக் கண்டறிய' : 'Explore Services')}</span>
                   <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
@@ -958,7 +958,7 @@ export default function Home() {
                   className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition-all text-center flex items-center justify-center gap-2 group"
                 >
                   <span>{t.trackAppHero || t.trackApp || (lang === 'ta' ? 'விண்ணப்ப நிலை அறிய' : 'Track Application')}</span>
-                  <ArrowRight className="w-4 h-4 text-orange-400 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 text-[#08C7E8] group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
 
@@ -990,7 +990,7 @@ export default function Home() {
             
             {/* SMALL UPPERCASE LABEL */}
             <div>
-              <span className="inline-block text-xs font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3.5 py-1 rounded-full">
+              <span className="inline-block text-xs font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-blue-200/80 px-3.5 py-1 rounded-full">
                 {lang === 'ta' ? 'இ-சேவை பற்றி' : 'ABOUT E-SEVA'}
               </span>
             </div>
@@ -998,7 +998,7 @@ export default function Home() {
             {/* HEADING */}
             <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
               {lang === 'ta' ? 'அனைவருக்கும் டிஜிட்டல் சேவைகள் ' : 'Making Digital Services '}
-              <span className="text-orange-500 font-extrabold">{lang === 'ta' ? 'எளிதானதாக மாற்றுகிறோம்' : 'Simple for Everyone'}</span>
+              <span className="text-[#155EEF] font-extrabold">{lang === 'ta' ? 'எளிதானதாக மாற்றுகிறோம்' : 'Simple for Everyone'}</span>
             </h2>
 
             {/* SUPPORTING PARAGRAPH */}
@@ -1060,10 +1060,10 @@ export default function Home() {
             <div className="pt-2">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 bg-[#0b192c] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all text-center group"
+                className="inline-flex items-center gap-2 bg-[#061638] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all text-center group"
               >
                 <span>{t.learnMore || (lang === 'ta' ? 'மேலும் அறிய' : 'Learn More')}</span>
-                <ArrowRight className="w-4 h-4 text-orange-400 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-[#08C7E8] group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 
@@ -1079,7 +1079,7 @@ export default function Home() {
           
           {/* CENTERED SECTION HEADER */}
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="inline-block text-xs font-extrabold text-orange-600 uppercase tracking-widest bg-orange-50 border border-orange-200/80 px-3.5 py-1 rounded-full">
+            <span className="inline-block text-xs font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-blue-200/80 px-3.5 py-1 rounded-full">
               {t.contactUs || (lang === 'ta' ? 'தொடர்புகொள்ள' : 'CONTACT US')}
             </span>
             <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
@@ -1098,11 +1098,11 @@ export default function Home() {
               
               {/* CARD 1: PHONE SUPPORT */}
               <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all flex items-start gap-4 group">
-                <div className="w-11 h-11 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600 shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-11 h-11 rounded-xl bg-[#F1F6FF] border border-blue-100 flex items-center justify-center text-[#155EEF] shrink-0 group-hover:scale-105 transition-transform">
                   <PhoneCall className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-orange-600 transition-colors">
+                  <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-[#155EEF] transition-colors">
                     {t.phoneSupport || (lang === 'ta' ? 'தொலைபேசி ஆதரவு' : 'Phone Support')}
                   </h4>
                   <p className="text-xs text-slate-600 font-mono font-medium">{siteInfo.contact_phone || '+91 98940 59591'}</p>
@@ -1112,11 +1112,11 @@ export default function Home() {
 
               {/* CARD 2: EMAIL SUPPORT */}
               <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all flex items-start gap-4 group">
-                <div className="w-11 h-11 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600 shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-11 h-11 rounded-xl bg-[#F1F6FF] border border-blue-100 flex items-center justify-center text-[#155EEF] shrink-0 group-hover:scale-105 transition-transform">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-orange-600 transition-colors">
+                  <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-[#155EEF] transition-colors">
                     {t.emailSupport || (lang === 'ta' ? 'மின்னஞ்சல் ஆதரவு' : 'Email Support')}
                   </h4>
                   <p className="text-xs text-slate-600 font-medium">{siteInfo.contact_email || 'econnectindia@gmail.com'}</p>
@@ -1126,11 +1126,11 @@ export default function Home() {
 
               {/* CARD 3: OFFICE LOCATION */}
               <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all flex items-start gap-4 group">
-                <div className="w-11 h-11 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600 shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-11 h-11 rounded-xl bg-[#F1F6FF] border border-blue-100 flex items-center justify-center text-[#155EEF] shrink-0 group-hover:scale-105 transition-transform">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-orange-600 transition-colors">
+                  <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-[#155EEF] transition-colors">
                     {t.serviceLocation || (lang === 'ta' ? 'சேவை மையம்' : 'Service Location')}
                   </h4>
                   <p className="text-xs text-slate-600 font-normal leading-relaxed">
@@ -1141,11 +1141,11 @@ export default function Home() {
 
               {/* CARD 4: SUPPORT HOURS */}
               <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-orange-500/40 transition-all flex items-start gap-4 group">
-                <div className="w-11 h-11 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600 shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-11 h-11 rounded-xl bg-[#F1F6FF] border border-blue-100 flex items-center justify-center text-[#155EEF] shrink-0 group-hover:scale-105 transition-transform">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-orange-600 transition-colors">
+                  <h4 className="font-heading font-extrabold text-sm text-slate-900 group-hover:text-[#155EEF] transition-colors">
                     {t.supportHours || (lang === 'ta' ? 'ஆதரவு நேரம்' : 'Support Hours')}
                   </h4>
                   <p className="text-xs text-slate-600 font-normal">{lang === 'ta' ? 'திங்கள் - சனி: காலை 08:00 - மாலை 08:00' : 'Mon - Sat: 08:00 AM - 08:00 PM'}</p>
@@ -1169,7 +1169,7 @@ export default function Home() {
                   {/* FULL NAME */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-extrabold text-slate-800 uppercase tracking-wider block">
-                      {lang === 'ta' ? 'முழு பெயர்' : 'Full Name'} <span className="text-orange-500">*</span>
+                      {lang === 'ta' ? 'முழு பெயர்' : 'Full Name'} <span className="text-[#155EEF]">*</span>
                     </label>
                     <input
                       type="text"
@@ -1184,7 +1184,7 @@ export default function Home() {
                   {/* MOBILE NUMBER */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-extrabold text-slate-800 uppercase tracking-wider block">
-                      {lang === 'ta' ? 'மொபைல் எண்' : 'Mobile Number'} <span className="text-orange-500">*</span>
+                      {lang === 'ta' ? 'மொபைல் எண்' : 'Mobile Number'} <span className="text-[#155EEF]">*</span>
                     </label>
                     <input
                       type="tel"
@@ -1230,7 +1230,7 @@ export default function Home() {
                 {/* MESSAGE TEXTAREA */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-extrabold text-slate-800 uppercase tracking-wider block">
-                    {lang === 'ta' ? 'செய்தி' : 'Message'} <span className="text-orange-500">*</span>
+                    {lang === 'ta' ? 'செய்தி' : 'Message'} <span className="text-[#155EEF]">*</span>
                   </label>
                   <textarea
                     rows={4}
@@ -1247,10 +1247,10 @@ export default function Home() {
                   <button
                     type="submit"
                     disabled={isSubmittingContact}
-                    className="w-full sm:w-auto bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group disabled:opacity-50"
+                    className="w-full sm:w-auto bg-[#061638] hover:bg-[#087BFF] text-white font-extrabold text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group disabled:opacity-50"
                   >
                     <span>{isSubmittingContact ? (lang === 'ta' ? 'அனுப்பப்படுகிறது...' : 'Sending Message...') : (t.sendEnquiry || (lang === 'ta' ? 'விசாரணையை அனுப்பவும்' : 'Send Message'))}</span>
-                    <Send className="w-4 h-4 text-orange-400 group-hover:translate-x-1 transition-transform" />
+                    <Send className="w-4 h-4 text-[#08C7E8] group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
               </form>
