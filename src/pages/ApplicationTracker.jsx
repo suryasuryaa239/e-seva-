@@ -301,13 +301,13 @@ export default function ApplicationTracker() {
                 </div>
               </div>
             ) : (
-              <div className="bg-amber-50/90 border border-amber-200 p-4.5 rounded-2xl flex items-start gap-3 text-xs text-amber-950">
-                <MessageSquare className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <div className="bg-[#F1F6FF] border border-blue-200 p-4.5 rounded-2xl flex items-start gap-3 text-xs text-[#061638]">
+                <MessageSquare className="w-5 h-5 text-[#155EEF] shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
-                  <span className="text-[10px] font-black text-amber-950 uppercase tracking-wider block">
+                  <span className="text-[10px] font-black text-[#061638] uppercase tracking-wider block">
                     Officer Remarks & Notes
                   </span>
-                  <p className="font-medium text-amber-900 leading-relaxed">
+                  <p className="font-medium text-[#071D49] leading-relaxed">
                     "{trackResult.application.admin_remarks || 'Application submitted successfully and assigned to executive queue for review.'}"
                   </p>
                 </div>

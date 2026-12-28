@@ -165,7 +165,7 @@ export default function AnnouncementPopup({
           </div>
 
           {/* Quick Notice Pill */}
-          <div className="flex items-center gap-2 p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/60 text-amber-900 text-xs">
+          <div className="flex items-center gap-2 p-2.5 rounded-2xl bg-[#F1F6FF] border border-blue-200/80 text-[#071D49] text-xs">
             <BellRing className="w-4 h-4 text-[#155EEF] shrink-0" />
             <span className="font-medium text-[11px] leading-tight">
               Official e-Seva announcement verified for citizens.

@@ -122,9 +122,9 @@ export default function ApplicationDetailView() {
         />
 
         {/* Notice Disclaimer */}
-        <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-2xl shadow-sm flex items-start space-x-3">
-          <ShieldAlert className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-          <div className="text-xs text-amber-900 leading-relaxed">
+        <div className="bg-[#F1F6FF] border-l-4 border-[#155EEF] p-4 rounded-r-2xl shadow-sm flex items-start space-x-3">
+          <ShieldAlert className="w-5 h-5 text-[#155EEF] flex-shrink-0 mt-0.5" />
+          <div className="text-xs text-[#071D49] leading-relaxed">
             <span className="font-extrabold">{lang === 'ta' ? 'இ-சேவை அறிவிப்பு: ' : 'E-Seva Facilitation Notice: '}</span>
             {lang === 'ta' ? 'இந்த பதிவு இ-சேவை மூலம் சமர்ப்பிக்கப்பட்ட உங்கள் விண்ணப்பத்தைப் பிரதிபலிக்கிறது. துறை தணிக்கை அதிகாரப்பூர்வ அதிகாரிகளால் கையாளப்படுகிறது.' : 'This record reflects your application submitted through E-Seva. Official department verification is handled by authorized executives.'}
           </div>

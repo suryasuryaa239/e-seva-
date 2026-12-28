@@ -262,10 +262,10 @@ export default function MyApplications() {
             <div className="pt-2">
               <Link
                 to="/services"
-                className="inline-flex items-center space-x-2 px-6 py-3 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl shadow-md transition-all group"
+                className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl shadow-md transition-all group"
               >
                 <span>{lang === 'ta' ? 'சேவைகளை விண்ணப்பிக்க' : 'Explore & Apply Services'}</span>
-                <ArrowRight className="w-4 h-4 text-orange-400 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-[#08C7E8] group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
@@ -277,7 +277,7 @@ export default function MyApplications() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#0b192c] text-xs sm:text-sm font-black text-slate-300 uppercase tracking-wider border-b border-slate-800">
-                    <th className="py-4 px-6 text-orange-400">{t.appId || 'Application ID'}</th>
+                    <th className="py-4 px-6 text-[#08C7E8]">{t.appId || 'Application ID'}</th>
                     <th className="py-4 px-6">{t.serviceName || 'Requested Service'}</th>
                     <th className="py-4 px-6">{t.appliedDate || 'Filing Date'}</th>
                     <th className="py-4 px-6">{t.status || 'Officer Audit Status'}</th>
@@ -313,7 +313,7 @@ export default function MyApplications() {
                             <div className="flex items-center justify-end space-x-2">
                               <Link
                                 to={`/apply/${app.service_id}?draftId=${app.id}`}
-                                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs rounded-xl shadow-xs transition-colors"
+                                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white font-black text-xs rounded-xl shadow-xs transition-colors"
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
                                 <span>{lang === 'ta' ? 'வரைவைத் தொடரவும்' : 'Resume Draft'}</span>
@@ -330,9 +330,9 @@ export default function MyApplications() {
                           ) : (
                             <Link
                               to={`/my-applications/${app.id}`}
-                              className="inline-flex items-center space-x-1 px-4 py-2 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl transition-all shadow-xs"
+                              className="inline-flex items-center space-x-1 px-4 py-2 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl transition-all shadow-xs"
                             >
-                              <Eye className="w-3.5 h-3.5 text-orange-400" />
+                              <Eye className="w-3.5 h-3.5 text-[#08C7E8]" />
                               <span>{t.viewDetails || 'View Application'}</span>
                             </Link>
                           )}
@@ -352,7 +352,7 @@ export default function MyApplications() {
                 return (
                   <div key={app.id} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-black text-orange-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                      <span className="font-mono text-xs font-black text-[#155EEF] bg-white px-2.5 py-1 rounded-lg border border-slate-200">
                         {app.application_number}
                       </span>
                       <StatusBadge status={app.status} />
@@ -371,7 +371,7 @@ export default function MyApplications() {
                         <div className="grid grid-cols-2 gap-2">
                           <Link
                             to={`/apply/${app.service_id}?draftId=${app.id}`}
-                            className="w-full inline-flex items-center justify-center space-x-1 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs rounded-xl shadow-xs"
+                            className="w-full inline-flex items-center justify-center space-x-1 py-2.5 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white font-black text-xs rounded-xl shadow-xs"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                             <span>{lang === 'ta' ? 'தொடர்க' : 'Resume'}</span>
@@ -387,7 +387,7 @@ export default function MyApplications() {
                       ) : (
                         <Link
                           to={`/my-applications/${app.id}`}
-                          className="w-full block text-center py-2.5 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl shadow-xs"
+                          className="w-full block text-center py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl shadow-xs"
                         >
                           {t.viewDetails || 'View Application'}
                         </Link>

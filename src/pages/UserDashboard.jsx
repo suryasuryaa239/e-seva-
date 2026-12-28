@@ -233,7 +233,7 @@ export default function UserDashboard() {
       sub: lang === 'ta' ? 'சமர்ப்பிக்கப்பட்டது' : 'Submitted & queued',
       icon: Clock,
       gradient: 'from-orange-500 to-amber-500',
-      iconText: 'text-orange-600',
+      iconText: 'text-[#155EEF]',
       activeRing: 'ring-4 ring-orange-300',
     },
     {
@@ -379,7 +379,7 @@ export default function UserDashboard() {
 
             <Link
               to="/my-applications"
-              className="text-xs font-extrabold text-[#0b192c] hover:text-orange-600 hover:underline flex items-center space-x-1 transition-colors"
+              className="text-xs font-extrabold text-[#0b192c] hover:text-[#155EEF] hover:underline flex items-center space-x-1 transition-colors"
             >
               <span>{lang === 'ta' ? 'அனைத்தையும் பார்க்க' : 'View All Applications'}</span>
               <ChevronRight className="w-4 h-4 text-orange-500" />
@@ -441,7 +441,7 @@ export default function UserDashboard() {
                               <div className="flex items-center justify-end space-x-2">
                                 <Link
                                   to={`/apply/${app.service_id}?draftId=${app.id}`}
-                                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-xs shadow-xs transition-colors"
+                                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white font-black rounded-xl text-xs shadow-xs transition-colors"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
                                   <span>{lang === 'ta' ? 'வரைவைத் தொடரவும்' : 'Resume Draft'}</span>
@@ -458,7 +458,7 @@ export default function UserDashboard() {
                             ) : (
                               <Link
                                 to={`/my-applications/${app.id}`}
-                                className="px-3.5 py-2 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold rounded-xl text-xs transition-all shadow-xs inline-block"
+                                className="px-3.5 py-2 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold rounded-xl text-xs transition-all shadow-xs inline-block"
                               >
                                 {t.viewDetails}
                               </Link>
@@ -479,7 +479,7 @@ export default function UserDashboard() {
                   return (
                     <div key={app.id} className="p-4 bg-slate-50/90 rounded-2xl border border-slate-200 space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-black text-orange-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-xs">
+                        <span className="font-mono text-xs font-black text-[#155EEF] bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-xs">
                           {app.application_number}
                         </span>
                         <StatusBadge status={app.status} />
@@ -497,7 +497,7 @@ export default function UserDashboard() {
                           <div className="grid grid-cols-2 gap-2">
                             <Link
                               to={`/apply/${app.service_id}?draftId=${app.id}`}
-                              className="w-full inline-flex items-center justify-center space-x-1 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs rounded-xl shadow-xs"
+                              className="w-full inline-flex items-center justify-center space-x-1 py-2.5 bg-gradient-to-r from-[#155EEF] to-[#087BFF] hover:from-[#061638] hover:to-[#155EEF] text-white font-black text-xs rounded-xl shadow-xs"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                               <span>{lang === 'ta' ? 'தொடர்க' : 'Resume'}</span>
@@ -513,7 +513,7 @@ export default function UserDashboard() {
                         ) : (
                           <Link
                             to={`/my-applications/${app.id}`}
-                            className="w-full block text-center py-2.5 bg-[#0b192c] hover:bg-orange-600 text-white font-extrabold text-xs rounded-xl shadow-xs"
+                            className="w-full block text-center py-2.5 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl shadow-xs"
                           >
                             {t.viewDetails}
                           </Link>
