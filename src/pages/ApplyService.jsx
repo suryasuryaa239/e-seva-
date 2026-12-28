@@ -1125,6 +1125,14 @@ export default function ApplyService() {
                 <span className="hidden sm:inline">{savingDraft ? t.savingDraftText : t.saveDraftBtn}</span>
               </button>
             )}
+
+            <Link
+              to="/dashboard"
+              className="px-4 py-3 bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs rounded-xl shadow-sm flex items-center gap-2 transition-colors shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-[#08C7E8]" />
+              <span className="hidden sm:inline">{lang === 'ta' ? 'டாஷ்போர்டு' : 'Back to Dashboard'}</span>
+            </Link>
           </div>
         </div>
 
@@ -1532,6 +1540,14 @@ export default function ApplyService() {
 
                         const previewImgUrl = currentFile?._previewUrl || currentFile?.url;
 
+                        const docBoxGradients = [
+                          'from-[#155EEF] to-[#087BFF]',
+                          'from-emerald-500 to-teal-600',
+                          'from-indigo-500 to-blue-700',
+                          'from-violet-500 to-purple-700'
+                        ];
+                        const docIconGrad = docBoxGradients[idx % docBoxGradients.length];
+
                         return (
                           <div 
                             key={idx}
@@ -1542,41 +1558,42 @@ export default function ApplyService() {
                                 ? 'bg-emerald-50/50 border-emerald-300' 
                                 : hasErr 
                                 ? 'bg-rose-50/50 border-rose-300' 
-                                : 'bg-slate-50 border-slate-200 hover:border-orange-400 hover:bg-slate-100/60'
+                                : 'bg-[#F1F6FF]/50 border-blue-200 hover:border-[#155EEF] hover:bg-[#F1F6FF]/80'
                             } space-y-3 overflow-hidden`}
                           >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-sm font-bold text-slate-900 flex items-center gap-2 min-w-0">
-                                <FileText className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#155EEF] shrink-0" />
-                                <span className="truncate">{displayDocName}</span>
-                              </span>
-                              <span className={`text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-md uppercase shrink-0 ${
-                                isDocMandatory(doc) ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-700 border border-slate-300'
-                              }`}>
-                                {isDocMandatory(doc) ? t.requiredTag : t.optionalTag}
-                              </span>
-                            </div>
-
-                            <p className="text-xs text-slate-600 font-normal leading-relaxed">
-                              {getLocalizedDocDesc(doc.description, docName, isDocMandatory(doc), lang)}
-                            </p>
-
-                            <div className="text-[11px] sm:text-xs text-slate-500 font-bold flex items-center gap-2">
-                              <span className="bg-slate-200/60 px-2 py-0.5 rounded text-slate-700">JPG, PNG, WEBP, PDF</span>
-                              <span className="text-emerald-600 font-semibold">{lang === 'ta' ? 'தானாக சுருக்கப்படும் (Auto-Compress)' : 'Auto-Optimized'}</span>
+                            <div className="flex items-start gap-3">
+                              <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${docIconGrad} text-white flex items-center justify-center shadow-sm shrink-0`}>
+                                <FileText className="w-5 h-5" />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-sm font-extrabold text-[#061638] truncate">{displayDocName}</span>
+                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase shrink-0 ${
+                                    isDocMandatory(doc) ? 'bg-blue-100 text-[#155EEF] border border-blue-200' : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                  }`}>
+                                    {isDocMandatory(doc) ? t.requiredTag : t.optionalTag}
+                                  </span>
+                                </div>
+                                <p className="text-xs text-[#64748B] font-medium mt-0.5 line-clamp-1">
+                                  JPG, PNG, PDF • {isDocMandatory(doc) ? (lang === 'ta' ? 'கட்டாயம்' : 'Required') : (lang === 'ta' ? 'விருப்பத்தேர்வு' : 'Optional')}
+                                </p>
+                              </div>
                             </div>
 
                             {isOptimizing ? (
-                              <div className="p-3.5 bg-orange-50 border border-blue-200 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-orange-700">
+                              <div className="p-3.5 bg-[#F1F6FF] border border-blue-200 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-[#155EEF]">
                                 <RefreshCw className="w-4 h-4 animate-spin text-[#155EEF]" />
                                 <span>{lang === 'ta' ? 'படம் உகப்பாக்கப்படுகிறது...' : 'Compressing & optimizing image...'}</span>
                               </div>
                             ) : !currentFile ? (
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                                <label className="block w-full py-2.5 sm:py-3 px-3 bg-orange-50 hover:bg-orange-100/80 border-2 border-dashed border-orange-300 rounded-xl text-center cursor-pointer transition-colors shadow-xs group/up">
-                                  <span className="text-xs sm:text-sm font-bold text-[#155EEF] flex items-center justify-center gap-1.5 group-hover/up:scale-105 transition-transform">
-                                    <Upload className="w-4 h-4 text-[#155EEF]" />
-                                    <span>{t.selectFileBtn || (lang === 'ta' ? 'கோப்பை பதிவேற்ற' : 'Upload File')}</span>
+                                <label className="flex items-center justify-between px-3 py-2.5 bg-white hover:bg-blue-50/70 border border-slate-300 hover:border-[#155EEF] rounded-xl cursor-pointer transition-all shadow-2xs group/up">
+                                  <span className="text-xs font-extrabold text-[#061638] bg-[#F1F6FF] px-2.5 py-1 rounded-lg border border-blue-100">
+                                    {lang === 'ta' ? 'தேர்வு செய்க' : 'Choose file'}
+                                  </span>
+                                  <span className="text-xs text-[#64748B] font-medium flex items-center gap-1.5 truncate pl-2">
+                                    <Upload className="w-3.5 h-3.5 text-[#155EEF] shrink-0" />
+                                    <span className="truncate">{t.selectFileBtn || (lang === 'ta' ? 'கோப்பு இல்லை' : 'No file chosen')}</span>
                                   </span>
                                   <input
                                     type="file"
@@ -1594,7 +1611,7 @@ export default function ApplyService() {
                                     setActiveCameraMaxMB(maxMB);
                                     setCameraModalOpen(true);
                                   }}
-                                  className="w-full py-3.5 px-3 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs hover:shadow border border-slate-800 group/cam"
+                                  className="w-full py-2.5 px-3 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs hover:shadow group/cam cursor-pointer"
                                 >
                                   <Camera className="w-4 h-4 text-[#08C7E8] group-hover/cam:scale-110 transition-transform" />
                                   <span>{t.takePhotoBtn || (lang === 'ta' ? 'நேரலை கேமரா' : 'Live Camera')}</span>
