@@ -281,12 +281,144 @@ export default function UserDashboard() {
   const logoSrc = siteSettings?.site_logo_url ? resolveMediaUrl(siteSettings.site_logo_url) : '/logo.png';
 
   return (
-    <div className="min-h-screen bg-[#F1F6FF] flex flex-col font-sans text-[#101D3A] selection:bg-[#155EEF] selection:text-white">
+    <div className="min-h-screen bg-[#F1F6FF] flex font-sans text-[#101D3A] selection:bg-[#155EEF] selection:text-white">
+      {/* MOBILE SIDEBAR BACKDROP */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-[#061638]/60 backdrop-blur-xs z-40 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {/* LEFT DARK NAVY SIDEBAR */}
+      <aside
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-gradient-to-b from-[#061638] via-[#071D49] to-[#061638] text-white shrink-0 flex flex-col border-r border-white/10 shadow-2xl transition-transform duration-300 ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        }`}
+      >
+        {/* Brand Header */}
+        <div className="p-5 border-b border-white/10 flex flex-col items-center text-center relative">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            className="lg:hidden absolute right-3 top-3 p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20"
+            aria-label="Close sidebar"
+          >
+            <X className="w-4 h-4" />
+          </button>
+          <div className="w-14 h-14 rounded-2xl bg-white p-1.5 shadow-lg mb-2.5 flex items-center justify-center overflow-hidden">
+            <img src={logoSrc} alt="Portal Logo" className="w-full h-full object-contain" />
+          </div>
+          <h2 className="text-xs font-black tracking-wider uppercase text-white leading-tight">
+            {siteSettings?.site_name || 'E-CONNECT PORTAL'}
+          </h2>
+          <span className="mt-1.5 px-3 py-0.5 rounded-full bg-[#155EEF]/30 border border-[#08C7E8]/30 text-[#08C7E8] text-[10px] font-extrabold tracking-widest uppercase">
+            {lang === 'ta' ? 'குடிமக்கள் தளம்' : 'CITIZEN PORTAL'}
+          </span>
+        </div>
+
+        {/* Navigation Links */}
+        <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-6">
+          <div>
+            <p className="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+              {lang === 'ta' ? 'முதன்மை மெனு' : 'MAIN MENU'}
+            </p>
+            <nav className="space-y-1">
+              {sidebarLinks.map((item) => {
+                const Icon = item.icon;
+                const isActive = location.pathname === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setSidebarOpen(false)}
+                    className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                      isActive
+                        ? 'bg-gradient-to-r from-[#08C7E8] to-[#155EEF] text-white shadow-md font-black'
+                        : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span className="truncate">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Popular Real Services */}
+          {services.length > 0 && (
+            <div>
+              <p className="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                {lang === 'ta' ? 'பிரபல சேவைகள்' : 'POPULAR SERVICES'}
+              </p>
+              <div className="space-y-1">
+                {services.slice(0, 6).map((srv) => {
+                  const loc = getLocalizedService(srv, lang);
+                  return (
+                    <Link
+                      key={srv.id}
+                      to={`/apply/${srv.slug || srv.id}`}
+                      onClick={() => setSidebarOpen(false)}
+                      className="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+                    >
+                      <FileText className="w-3.5 h-3.5 text-[#08C7E8] shrink-0" />
+                      <span className="truncate">{loc.title || srv.name}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </aside>
+
       {/* MAIN CONTENT AREA */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-8">
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
+          {/* WHITE ROUNDED TOP HEADER */}
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center space-x-3">
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                className="lg:hidden p-2 rounded-xl bg-[#F1F6FF] text-[#061638] hover:bg-blue-100 transition-colors"
+                aria-label="Open menu"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <div>
+                <h1 className="text-sm sm:text-base font-black tracking-tight text-[#061638] uppercase">
+                  {siteSettings?.site_name || 'E-CONNECT'}{' '}
+                  <span className="text-[#155EEF]">{lang === 'ta' ? 'குடிமக்கள் டாஷ்போர்டு' : 'CITIZEN DASHBOARD'}</span>
+                </h1>
+                <p className="text-xs text-[#64748B] font-semibold">
+                  {lang === 'ta' ? `நல்வரவு, ${user?.name || 'குடிமகன்'} 👋` : `Welcome back, ${user?.name || 'Citizen'} 👋`}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-2.5 sm:space-x-3">
+              <NotificationBell />
+              <Link
+                to="/payments"
+                className="hidden sm:inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#F1F6FF] hover:bg-blue-100 text-[#061638] border border-blue-100 text-xs font-extrabold transition-colors"
+              >
+                <CreditCard className="w-4 h-4 text-[#155EEF]" />
+                <span>{lang === 'ta' ? 'கட்டணப் பதிவேடு' : 'Payment Ledger'}</span>
+              </Link>
+              <Link
+                to="/profile"
+                className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#155EEF] hover:bg-[#071D49] text-white text-xs font-extrabold shadow-sm transition-colors"
+              >
+                <User className="w-4 h-4" />
+                <span>{lang === 'ta' ? 'சுயவிவரம்' : 'My Profile'}</span>
+              </Link>
+            </div>
+          </div>
+
           {/* 3. HERO WELCOME PANEL */}
-          <div className="bg-gradient-to-br from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-gradient-to-r from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#08C7E8]/15 blur-2xl pointer-events-none" />
             <div className="relative z-10 space-y-2.5 max-w-2xl">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#08C7E8] text-xs font-bold">
@@ -297,25 +429,32 @@ export default function UserDashboard() {
                 {lang === 'ta' ? 'உங்கள் அனைத்து அரசு சேவைகளும் ஒரே இடத்தில்' : 'All Your Government & E-Seva Services'}
               </h2>
               <p className="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
-                {t.userDashboardDesc || (lang === 'ta'
-                  ? 'புதிய சேவைகளுக்கு விண்ணப்பிக்கவும், விண்ணப்ப நிலையைக் கண்காணிக்கவும், சான்றிதழ்களைப் பதிவிறக்கவும்.'
-                  : 'Apply for new certificates, track live verification status, and manage your payment ledger.')}
+                {lang === 'ta'
+                  ? `மொத்த விண்ணப்பங்கள்: ${totalCount} • அங்கீகரிக்கப்பட்டவை: ${completedCount} • நிலுவையில்: ${pendingCount}`
+                  : `${totalCount} Total Applications • ${completedCount} Approved • ${pendingCount} Pending Verification`}
               </p>
             </div>
-            <div className="relative z-10 flex flex-wrap gap-3 shrink-0">
+            <div className="relative z-10 flex flex-wrap gap-2.5 shrink-0">
               <Link
                 to="/services"
-                className="inline-flex items-center space-x-2 px-5 py-3 bg-[#08C7E8] hover:bg-white text-[#061638] font-black text-xs sm:text-sm rounded-xl shadow-md transition-all"
+                className="inline-flex items-center space-x-2 px-4 sm:px-5 py-2.5 sm:py-3 bg-[#08C7E8] hover:bg-white text-[#061638] font-black text-xs sm:text-sm rounded-xl shadow-md transition-all"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span>{t.applyNewService || (lang === 'ta' ? 'புதிய சேவை' : 'Apply New Service')}</span>
               </Link>
               <Link
-                to="/track"
-                className="inline-flex items-center space-x-2 px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm rounded-xl transition-all"
+                to="/payments"
+                className="inline-flex items-center space-x-2 px-4 py-2.5 sm:py-3 bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs sm:text-sm rounded-xl transition-all"
               >
-                <Search className="w-4 h-4" />
-                <span>{t.trackAppStatus || (lang === 'ta' ? 'நிலை அறிக' : 'Track Status')}</span>
+                <CreditCard className="w-4 h-4" />
+                <span>{lang === 'ta' ? 'கட்டணப் பதிவேடு' : 'Ledger'}</span>
+              </Link>
+              <Link
+                to="/my-applications"
+                className="inline-flex items-center space-x-2 px-4 py-2.5 sm:py-3 bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs sm:text-sm rounded-xl transition-all"
+              >
+                <FileText className="w-4 h-4" />
+                <span>{lang === 'ta' ? 'வரலாறு' : 'History'}</span>
               </Link>
             </div>
           </div>
@@ -527,18 +666,23 @@ export default function UserDashboard() {
           )}
         </div>
 
-        {/* 6. SERVICE DIRECTORY SECTION */}
+        {/* 6. PREMIUM SERVICES CATALOG SECTION */}
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-            <div>
-              <h3 className="text-lg font-black text-[#061638]">
-                {lang === 'ta' ? 'சேவைப் பட்டியல்' : 'Service Directory'}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#64748B]">
-                {lang === 'ta'
-                  ? 'தேவையான சேவையைத் தேர்ந்தெடுத்து உடனடியாக விண்ணப்பிக்கவும்'
-                  : 'Search services, filter by category, and open any service directly'}
-              </p>
+            <div className="flex items-center space-x-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#061638] to-[#155EEF] text-white flex items-center justify-center shadow-md shrink-0">
+                <Grid className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-black text-[#061638] uppercase tracking-tight">
+                  {lang === 'ta' ? 'சிறப்பு சேவைகள்' : 'PREMIUM SERVICES'}
+                </h3>
+                <p className="text-xs text-[#64748B] font-medium">
+                  {lang === 'ta'
+                    ? `தொடங்க கீழே உள்ள சேவையைத் தேர்ந்தெடுக்கவும் (${services.length} செயலில் உள்ள சேவைகள்)`
+                    : `Select any service below to get started (${services.length} Active Services)`}
+                </p>
+              </div>
             </div>
             <div className="relative w-full md:w-80">
               <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -546,8 +690,8 @@ export default function UserDashboard() {
                 type="text"
                 value={serviceSearch}
                 onChange={(e) => setServiceSearch(e.target.value)}
-                placeholder={lang === 'ta' ? 'சேவையைத் தேடுங்கள்...' : 'Search services...'}
-                className="w-full pl-10 pr-4 py-2.5 bg-[#F1F6FF] border border-slate-200 rounded-xl text-sm text-[#101D3A] placeholder-[#64748B] focus:outline-none focus:border-[#155EEF]"
+                placeholder={lang === 'ta' ? 'சேவையைத் தேடுங்கள் (PAN, Aadhaar...)' : 'Search service (e.g. PAN, Aadhaar, Voter)...'}
+                className="w-full pl-10 pr-4 py-2.5 bg-[#F1F6FF] border border-slate-200 rounded-xl text-xs sm:text-sm text-[#101D3A] placeholder-[#64748B] focus:outline-none focus:border-[#155EEF]"
               />
             </div>
           </div>
@@ -557,18 +701,21 @@ export default function UserDashboard() {
             <button
               type="button"
               onClick={() => setSelectedCatSlug('all')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
                 selectedCatSlug === 'all'
-                  ? 'bg-[#061638] text-white shadow-xs'
-                  : 'bg-[#F1F6FF] text-[#64748B] hover:text-[#061638]'
+                  ? 'bg-[#155EEF] text-white shadow-sm'
+                  : 'bg-[#F1F6FF] text-[#64748B] hover:text-[#061638] border border-slate-200/80'
               }`}
             >
-              {lang === 'ta' ? 'அனைத்தும்' : 'All Categories'} ({services.length})
+              {lang === 'ta' ? 'அனைத்தும்' : 'All'} ({services.length})
             </button>
             {categories.map((cat) => {
               const catSlug = cat.slug || cat.name;
               const style = getCategoryStyle(catSlug);
               const isSelected = selectedCatSlug === catSlug || selectedCatSlug === cat.name;
+              const catCount = services.filter(
+                (s) => s.category_slug === catSlug || s.category_name === cat.name || s.category_id === cat.id
+              ).length;
               return (
                 <button
                   key={cat.id || catSlug}
@@ -576,55 +723,68 @@ export default function UserDashboard() {
                   onClick={() => setSelectedCatSlug(catSlug)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#155EEF] text-white border-[#155EEF] shadow-xs'
-                      : `${style.badgeBg} ${style.badgeText} ${style.badgeBorder} hover:opacity-90`
+                      ? 'bg-[#155EEF] text-white border-[#155EEF] shadow-sm'
+                      : 'bg-white text-[#101D3A] border-slate-200 hover:border-[#155EEF]/50 hover:bg-[#F1F6FF]'
                   }`}
                 >
-                  {lang === 'ta' && cat.name_ta ? cat.name_ta : cat.name}
+                  {lang === 'ta' && cat.name_ta ? cat.name_ta : cat.name} ({catCount})
                 </button>
               );
             })}
           </div>
 
-          {/* Services Grid */}
+          {/* 4-Column Coloured-Header Services Grid */}
           {filteredServices.length === 0 ? (
             <div className="p-8 text-center bg-[#F1F6FF] rounded-2xl border border-slate-200 text-sm text-[#64748B]">
               {lang === 'ta' ? 'தேடிய சேவை கிடைக்கவில்லை.' : 'No matching services found.'}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {filteredServices.map((srv) => {
                 const catStyle = getCategoryStyle(srv.category_slug || srv.category_name);
                 const loc = getLocalizedService(srv, lang);
                 const feeNum = Number(srv.fee_amount || 0);
+                const CatIcon = catStyle.icon || FileText;
                 return (
                   <div
                     key={srv.id}
-                    className={`bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-all ${catStyle.accentBorder}`}
+                    className="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col overflow-hidden"
                   >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${catStyle.badgeBg} ${catStyle.badgeText} ${catStyle.badgeBorder} truncate`}>
-                          {srv.category_name || (lang === 'ta' ? 'பொது சேவை' : 'Service')}
-                        </span>
-                        <span className="text-xs font-black text-[#061638] bg-[#F1F6FF] px-2.5 py-1 rounded-lg border border-slate-200 shrink-0">
-                          {feeNum > 0 ? `₹${feeNum.toFixed(0)}` : (lang === 'ta' ? 'இலவசம்' : 'Free')}
-                        </span>
-                      </div>
-                      <h4 className="font-extrabold text-sm sm:text-base text-[#101D3A] line-clamp-2">
-                        {loc.title || srv.name}
-                      </h4>
-                      <p className="text-xs text-[#64748B] line-clamp-2">
-                        {loc.description || srv.description}
-                      </p>
+                    {/* Colored Header */}
+                    <div className={`bg-gradient-to-br ${catStyle.gradient} h-24 p-3.5 flex items-start justify-between relative`}>
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase tracking-wider truncate max-w-[65%]">
+                        {srv.category_name || (lang === 'ta' ? 'சேவை' : 'Service')}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#08C7E8] text-[#061638] text-[11px] font-black shadow-xs shrink-0">
+                        {feeNum > 0 ? `₹${feeNum.toFixed(0)}` : (lang === 'ta' ? 'இலவசம்' : 'Free')}
+                      </span>
                     </div>
-                    <Link
-                      to={`/apply/${srv.slug || srv.id}`}
-                      className="inline-flex items-center justify-center space-x-2 w-full py-2.5 px-4 rounded-xl bg-[#061638] hover:bg-[#155EEF] text-white text-xs font-extrabold transition-colors"
-                    >
-                      <span>{lang === 'ta' ? 'சேவையைத் திற' : 'Open Service'}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+
+                    {/* Floating White Icon Box */}
+                    <div className="flex justify-center -mt-7 relative z-10">
+                      <div className={`w-14 h-14 rounded-2xl bg-white shadow-md border border-slate-100 flex items-center justify-center ${catStyle.text}`}>
+                        <CatIcon className="w-6 h-6" />
+                      </div>
+                    </div>
+
+                    {/* Card Body */}
+                    <div className="p-5 pt-3 flex-1 flex flex-col justify-between text-center gap-4">
+                      <div className="space-y-1.5">
+                        <h4 className="font-black text-sm text-[#101D3A] line-clamp-2">
+                          {loc.title || srv.name}
+                        </h4>
+                        <p className="text-xs text-[#64748B] line-clamp-2 leading-relaxed">
+                          {loc.description || srv.description}
+                        </p>
+                      </div>
+                      <Link
+                        to={`/apply/${srv.slug || srv.id}`}
+                        className={`inline-flex items-center justify-center space-x-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r ${catStyle.gradient} text-white text-xs font-black uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity`}
+                      >
+                        <span>{lang === 'ta' ? 'சேவையைத் திற' : 'OPEN SERVICE'}</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 );
               })}
