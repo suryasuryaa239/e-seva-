@@ -601,7 +601,7 @@ export default function UserDashboard() {
               {filteredServices.map((srv) => {
                 const catStyle = getCategoryStyle(srv.category_slug || srv.category_name);
                 const loc = getLocalizedService(srv, lang);
-                const feeNum = Number(srv.fee_amount || 0);
+                const feeNum = Number(srv.fee ?? srv.fee_amount ?? 0);
                 const CatIcon = catStyle.icon || FileText;
                 return (
                   <div
@@ -609,7 +609,7 @@ export default function UserDashboard() {
                     className="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col overflow-hidden"
                   >
                     {/* Colored Header */}
-                    <div className={`bg-gradient-to-br ${catStyle.gradient} h-24 p-3.5 flex items-start justify-between relative`}>
+                    <div className={`bg-gradient-to-br ${catStyle.solidGradient} h-24 p-3.5 flex items-start justify-between relative`}>
                       <span className="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase tracking-wider truncate max-w-[65%]">
                         {srv.category_name || (lang === 'ta' ? 'சேவை' : 'Service')}
                       </span>
@@ -620,8 +620,23 @@ export default function UserDashboard() {
 
                     {/* Floating White Icon Box */}
                     <div className="flex justify-center -mt-7 relative z-10">
-                      <div className={`w-14 h-14 rounded-2xl bg-white shadow-md border border-slate-100 flex items-center justify-center ${catStyle.text}`}>
-                        <CatIcon className="w-6 h-6" />
+                      <div className={`w-14 h-14 rounded-2xl bg-white shadow-md border border-slate-100 flex items-center justify-center overflow-hidden p-1.5 ${catStyle.iconText}`}>
+                        {srv.image_url ? (
+                          <img
+                            src={resolveMediaUrl(srv.image_url)}
+                            alt={loc.title || srv.name}
+                            className="w-full h-full object-cover object-center rounded-xl"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                              if (e.currentTarget.nextSibling) {
+                                e.currentTarget.nextSibling.style.display = 'flex';
+                              }
+                            }}
+                          />
+                        ) : null}
+                        <span className="flex items-center justify-center w-full h-full" style={{ display: srv.image_url ? 'none' : 'flex' }}>
+                          <CatIcon className="w-6 h-6" />
+                        </span>
                       </div>
                     </div>
 
@@ -637,7 +652,7 @@ export default function UserDashboard() {
                       </div>
                       <Link
                         to={`/apply/${srv.slug || srv.id}`}
-                        className={`inline-flex items-center justify-center space-x-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r ${catStyle.gradient} text-white text-xs font-black uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity`}
+                        className={`inline-flex items-center justify-center space-x-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r ${catStyle.solidGradient} text-white text-xs font-black uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity`}
                       >
                         <span>{lang === 'ta' ? 'சேவையைத் திற' : 'OPEN SERVICE'}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
