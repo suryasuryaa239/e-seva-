@@ -425,31 +425,40 @@ export default function AdminReports({
         </div>
 
         {/* 5 Dedicated Report Tabs Selector */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-2 border-t border-slate-100">
-          {reportTabs.map((tab) => {
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-3 border-t border-slate-100">
+          {reportTabs.map((tab, tIdx) => {
             const Icon = tab.icon;
             const isActive = activeReport === tab.id;
+            const tabGradients = [
+              { grad: 'from-orange-500 to-amber-500', iconText: 'text-orange-600' },
+              { grad: 'from-[#155EEF] to-[#087BFF]', iconText: 'text-[#155EEF]' },
+              { grad: 'from-emerald-500 to-teal-600', iconText: 'text-emerald-600' },
+              { grad: 'from-[#061638] to-[#1e293b]', iconText: 'text-[#061638]' },
+              { grad: 'from-rose-500 to-red-600', iconText: 'text-rose-600' }
+            ];
+            const style = tabGradients[tIdx % tabGradients.length];
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveReport(tab.id)}
-                className={`p-3 rounded-2xl text-left transition-all border cursor-pointer flex flex-col justify-between ${
+                className={`bg-gradient-to-br ${style.grad} text-white p-4 rounded-2xl text-left transition-all cursor-pointer flex flex-col justify-between space-y-3 group ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#061638] to-[#155EEF] text-white border-[#155EEF] shadow-md ring-2 ring-[#08C7E8]/30'
-                    : 'bg-[#F1F6FF]/60 text-[#101D3A] border-blue-100 hover:bg-[#F1F6FF] hover:border-blue-200'
+                    ? 'shadow-xl ring-4 ring-[#08C7E8]/60 -translate-y-0.5'
+                    : 'shadow-md opacity-90 hover:opacity-100 hover:shadow-lg hover:-translate-y-0.5'
                 }`}
               >
-                <div className="flex items-center space-x-2 mb-1">
-                  <div className={`p-1.5 rounded-lg ${isActive ? 'bg-[#08C7E8] text-[#061638]' : 'bg-white text-[#155EEF] border border-blue-100'}`}>
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <span className={`text-xs font-black truncate ${isActive ? 'text-white' : 'text-[#101D3A]'}`}>
+                <div className="flex items-start justify-between gap-2 w-full">
+                  <span className="text-xs font-black text-white leading-snug">
                     {tab.label}
                   </span>
+                  <div className={`w-9 h-9 rounded-full bg-white ${style.iconText} flex items-center justify-center shadow-sm shrink-0`}>
+                    <Icon className="w-4 h-4" />
+                  </div>
                 </div>
-                <p className={`text-[10px] truncate ${isActive ? 'text-blue-100' : 'text-slate-500'}`}>
-                  {tab.desc}
-                </p>
+                <div className="flex items-center justify-between text-[11px] text-white/90 font-semibold w-full pt-1">
+                  <span className="truncate">{tab.desc}</span>
+                  <span className="ml-1 group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
               </button>
             );
           })}
