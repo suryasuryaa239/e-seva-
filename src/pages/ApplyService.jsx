@@ -187,6 +187,89 @@ export default function ApplyService() {
     return [];
   };
 
+  const getDefaultFieldOptions = (field, serviceSlug = '') => {
+    const key = String(field?.field_name || field?.name || '').toLowerCase().trim();
+    const label = String(field?.field_label || field?.label || '').toLowerCase().trim();
+    const slug = String(serviceSlug || '').toLowerCase().trim();
+
+    if (key.includes('gender') || label.includes('gender')) {
+      return ['Male', 'Female', 'Transgender'];
+    }
+    if (key === 'marital_status' || label.includes('marital')) {
+      return ['Single', 'Married', 'Divorced', 'Widowed'];
+    }
+    if (key === 'caste_category' || label.includes('community')) {
+      return ['OC (General)', 'BC', 'BCM', 'MBC / DNC', 'SC', 'SCA', 'ST'];
+    }
+    if (key === 'sterilization_status' || label.includes('sterilization')) {
+      return ['Yes - Government Hospital', 'Yes - Private Hospital', 'No'];
+    }
+    if (key === 'correction_type') {
+      if (slug.includes('voter')) {
+        return ['Address Shift (Within Constituency)', 'Address Shift (Outside Constituency)', 'Name / Age / Gender Correction', 'Photo Replacement'];
+      }
+      return ['Name Correction', 'Father Name Correction', 'Date of Birth Correction', 'Photo / Signature Update', 'Address Update'];
+    }
+    if (key === 'reason') {
+      if (slug.includes('pan')) return ['Lost PAN Card', 'Damaged / Torn PAN Card', 'Stolen PAN Card'];
+      if (slug.includes('deletion')) return ['Shifted Permanently', 'Deceased', 'Duplicate Entry', 'Not Eligible'];
+      if (slug.includes('voter')) return ['Lost / Misplaced', 'Damaged / Destroyed', 'Old Black & White Card Upgrade'];
+      if (slug.includes('ration') || slug.includes('head')) return ['Demise of Family Head', 'Senior Member Transfer', 'Mutual Family Consent', 'Marriage / Separation'];
+      return ['Lost / Misplaced', 'Damaged', 'Correction / Update Required', 'Other'];
+    }
+    if (key === 'purpose') {
+      if (slug.includes('solvency')) return ['Government Tender / Contract', 'Bank Loan / Guarantee', 'Business Licensing', 'Court / Legal Bail', 'Other Official Purpose'];
+      if (slug.includes('unmarried')) return ['Employment / Recruitment', 'Passport / Visa', 'Marriage Registration', 'Government Welfare Scheme', 'Other Official Purpose'];
+      return ['Higher Education / College Admission', 'State Government Employment', 'Passport / Visa', 'Scholarship / Welfare Scheme', 'Other Official Purpose'];
+    }
+    if (key === 'reason_for_reissue') {
+      return ['Validity Expired / Expiring Soon', 'Pages Exhausted', 'Change in Personal Particulars', 'Lost / Stolen Passport', 'Damaged Passport'];
+    }
+    if (key === 'country_applying_for') {
+      return ['United Arab Emirates (UAE)', 'Saudi Arabia', 'Singapore', 'Malaysia', 'United Kingdom (UK)', 'United States (USA)', 'Canada', 'Australia', 'Qatar', 'Kuwait', 'Oman', 'Other Country'];
+    }
+    if (key === 'vehicle_class') {
+      if (slug.includes('fastag')) {
+        return ['Car / Jeep / Van (Class 4)', 'Light Commercial Vehicle (LCV)', 'Bus / Truck (2-Axle)', '3-Axle Commercial Vehicle', 'Heavy Construction / Multi-Axle'];
+      }
+      return ['MCWG (Motorcycle with Gear)', 'MCWOG (Scooter / Without Gear)', 'LMV (Car / Light Motor Vehicle)', 'MCWG + LMV (Both Two & Four Wheeler)', 'Transport / Commercial Vehicle'];
+    }
+    if (key === 'transfer_reason') {
+      return ['Sale of Vehicle', 'Succession / Inheritance (Owner Deceased)', 'Transfer to Family Member', 'Public Auction Purchase'];
+    }
+    if (key === 'business_type') {
+      if (slug.includes('fssai')) {
+        return ['Restaurant / Hotel / Cafe', 'Retailer / Grocery / Supermarket', 'Manufacturer / Food Processor', 'Caterer / Cloud Kitchen', 'Distributor / Wholesaler', 'Hawker / Petty Food Business'];
+      }
+      return ['Manufacturing', 'Services', 'Trading (Wholesale / Retail)'];
+    }
+    if (key === 'constitution_type') {
+      return ['Proprietorship', 'Partnership Firm', 'Private Limited Company', 'LLP (Limited Liability Partnership)', 'Hindu Undivided Family (HUF)', 'Trust / Society'];
+    }
+    if (key === 'trade_category') {
+      return ['Retail Shop / Showroom', 'Food & Beverage / Hotel', 'Manufacturing / Workshop', 'Service Center / Clinic / Salon', 'Warehouse / Godown', 'Other Commercial Trade'];
+    }
+    if (key === 'premises_type') {
+      return ['Owned Property', 'Rented / Leased Property', 'Family / Consent Property'];
+    }
+    if (key === 'connection_type') {
+      return ['Domestic (Home)', 'Commercial (Shop / Office)', 'Industrial', 'Agricultural'];
+    }
+    if (key === 'tariff_category') {
+      return ['Tariff I-A (Domestic)', 'Tariff V (Commercial)', 'Tariff III-B (Industrial)', 'Tariff IV (Agriculture)'];
+    }
+    if (key === 'property_type') {
+      return ['Residential House / Flat', 'Commercial Building / Shop', 'Vacant Land / Plot', 'Industrial Building'];
+    }
+    if (key === 'action_type') {
+      return ['Add New Family Member', 'Remove / Delete Member', 'Correct Member Name / Age'];
+    }
+    if (key === 'relationship') {
+      return ['Spouse (Husband / Wife)', 'Son', 'Daughter', 'Father', 'Mother', 'Brother / Sister', 'Other Dependent'];
+    }
+    return [];
+  };
+
   const { user, admin, userToken, loading: authLoading } = useAuth();
   const { addToast } = useToast();
   const isCitizenAuthenticated = hasCitizenSession(user, userToken);
@@ -375,12 +458,33 @@ export default function ApplyService() {
 
         // Fallback to catalog definition if API fields or documents are empty
         const fallbackLookupKey = data.slug || serviceParam;
+        const fallbackDef = getServiceDefinition(fallbackLookupKey, lang);
         let rawFields = Array.isArray(data.fields) ? data.fields : [];
         if (rawFields.length === 0) {
-          const fallbackDef = getServiceDefinition(fallbackLookupKey, lang);
           if (fallbackDef && fallbackDef.fields && fallbackDef.fields.length > 0) {
             rawFields = fallbackDef.fields;
           }
+        } else {
+          // Fill in missing select/radio options from catalog definition or default option map
+          rawFields = rawFields.map(f => {
+            if (!f) return f;
+            const fType = String(f.field_type || f.type || '').toLowerCase();
+            if (fType === 'select' || fType === 'dropdown' || fType === 'radio' || fType === 'multiple choice' || fType === 'multiple_choice') {
+              const existingOpts = parseOptions(f.options_json || f.options || f.field_options);
+              if (existingOpts.length === 0) {
+                const fKey = String(f.field_name || f.name || '').toLowerCase().trim();
+                const catalogMatch = fallbackDef?.fields?.find(
+                  cf => String(cf.field_name || cf.name || '').toLowerCase().trim() === fKey
+                );
+                const catalogOpts = catalogMatch ? parseOptions(catalogMatch.options_json || catalogMatch.options || catalogMatch.field_options) : [];
+                const resolvedOpts = catalogOpts.length > 0 ? catalogOpts : getDefaultFieldOptions(f, fallbackLookupKey);
+                if (resolvedOpts.length > 0) {
+                  return { ...f, options: resolvedOpts, options_json: resolvedOpts };
+                }
+              }
+            }
+            return f;
+          });
         }
         // Strictly honor documents configured by Admin in backend (do NOT auto-inject static catalog documents)
         data.documents = Array.isArray(data.documents) ? data.documents : [];
@@ -1348,7 +1452,10 @@ export default function ApplyService() {
                                 const isSelect = fType === 'select' || fType === 'dropdown';
                                 const isRadio = fType === 'radio' || fType === 'multiple choice' || fType === 'multiple_choice';
                                 const isCheckbox = fType === 'checkbox' || fType === 'checkboxes';
-                                const optionsList = parseOptions(f.options_json || f.options || f.field_options);
+                                const rawParsedOpts = parseOptions(f.options_json || f.options || f.field_options);
+                                const optionsList = (isSelect || isRadio) && rawParsedOpts.length === 0
+                                  ? getDefaultFieldOptions(f, service?.slug || serviceParam)
+                                  : rawParsedOpts;
                                 const placeholderText = getLocalizedPlaceholder(f.placeholder, rawLabel, lang);
 
                                 return (
@@ -1373,27 +1480,35 @@ export default function ApplyService() {
                                         <option value="">
                                           {lang === 'ta' ? `-- ${fLabel} தேர்ந்தெடுக்கவும் --` : `-- Select ${fLabel} --`}
                                         </option>
-                                        {optionsList.map((opt, oIdx) => (
-                                          <option key={oIdx} value={opt}>
-                                            {getLocalizedOption(opt, lang)}
-                                          </option>
-                                        ))}
+                                        {optionsList.map((opt, oIdx) => {
+                                          const optVal = typeof opt === 'object' && opt !== null ? (opt.value ?? opt.label ?? '') : opt;
+                                          const optLabel = typeof opt === 'object' && opt !== null ? (opt.label ?? opt.value ?? '') : opt;
+                                          return (
+                                            <option key={oIdx} value={optVal}>
+                                              {getLocalizedOption(optLabel, lang)}
+                                            </option>
+                                          );
+                                        })}
                                       </select>
                                     ) : isRadio ? (
                                       <div className="flex flex-wrap gap-2.5 py-1">
-                                        {optionsList.map((opt, oIdx) => (
-                                          <label key={oIdx} className="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer bg-white px-3 py-2 rounded-xl border border-slate-200 hover:border-orange-400 transition-colors shadow-2xs">
-                                            <input
-                                              type="radio"
-                                              name={key}
-                                              value={opt}
-                                              checked={fieldValues[key] === opt}
-                                              onChange={e => handleInputChange(key, e.target.value)}
-                                              className="w-4 h-4 text-[#155EEF] focus:ring-[#155EEF]"
-                                            />
-                                            <span>{getLocalizedOption(opt, lang)}</span>
-                                          </label>
-                                        ))}
+                                        {optionsList.map((opt, oIdx) => {
+                                          const optVal = typeof opt === 'object' && opt !== null ? (opt.value ?? opt.label ?? '') : opt;
+                                          const optLabel = typeof opt === 'object' && opt !== null ? (opt.label ?? opt.value ?? '') : opt;
+                                          return (
+                                            <label key={oIdx} className="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer bg-white px-3 py-2 rounded-xl border border-slate-200 hover:border-orange-400 transition-colors shadow-2xs">
+                                              <input
+                                                type="radio"
+                                                name={key}
+                                                value={optVal}
+                                                checked={fieldValues[key] === optVal}
+                                                onChange={e => handleInputChange(key, e.target.value)}
+                                                className="w-4 h-4 text-[#155EEF] focus:ring-[#155EEF]"
+                                              />
+                                              <span>{getLocalizedOption(optLabel, lang)}</span>
+                                            </label>
+                                          );
+                                        })}
                                       </div>
                                     ) : isCheckbox ? (
                                       <label className="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer py-1">
