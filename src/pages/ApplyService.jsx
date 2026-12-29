@@ -1128,10 +1128,10 @@ export default function ApplyService() {
 
             <Link
               to="/dashboard"
-              className="px-4 py-3 bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs rounded-xl shadow-sm flex items-center gap-2 transition-colors shrink-0"
+              className="px-4 py-2.5 bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs rounded-xl shadow-sm flex items-center gap-2 transition-colors shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#08C7E8]" />
-              <span className="hidden sm:inline">{lang === 'ta' ? 'டாஷ்போர்டு' : 'Back to Dashboard'}</span>
+              <span>{lang === 'ta' ? 'டாஷ்போர்டு' : 'Back to Dashboard'}</span>
             </Link>
           </div>
         </div>
@@ -1493,8 +1493,10 @@ export default function ApplyService() {
 
                     return (
                       <div className="border-b pb-4 border-slate-100 flex items-center justify-between gap-2">
-                        <h3 className="font-heading font-extrabold text-base sm:text-lg text-slate-900 flex items-center gap-2">
-                          <Upload className="w-5 h-5 text-emerald-600" />
+                        <h3 className="font-heading font-extrabold text-base sm:text-lg text-[#061638] flex items-center gap-2.5">
+                          <span className="w-7 h-7 rounded-lg bg-[#155EEF] text-white text-xs font-black flex items-center justify-center shadow-xs shrink-0">
+                            2
+                          </span>
                           <span>{stepHeading}</span>
                         </h3>
                         <span className="text-[11px] sm:text-xs text-slate-400 font-bold shrink-0">PDF, JPG, PNG ({t.maxFileSizeText})</span>
@@ -1542,9 +1544,9 @@ export default function ApplyService() {
 
                         const docBoxGradients = [
                           'from-[#155EEF] to-[#087BFF]',
-                          'from-emerald-500 to-teal-600',
-                          'from-indigo-500 to-blue-700',
-                          'from-violet-500 to-purple-700'
+                          'from-teal-500 to-emerald-600',
+                          'from-orange-500 to-amber-500',
+                          'from-indigo-500 to-blue-700'
                         ];
                         const docIconGrad = docBoxGradients[idx % docBoxGradients.length];
 
@@ -1587,13 +1589,12 @@ export default function ApplyService() {
                               </div>
                             ) : !currentFile ? (
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                                <label className="flex items-center justify-between px-3 py-2.5 bg-white hover:bg-blue-50/70 border border-slate-300 hover:border-[#155EEF] rounded-xl cursor-pointer transition-all shadow-2xs group/up">
-                                  <span className="text-xs font-extrabold text-[#061638] bg-[#F1F6FF] px-2.5 py-1 rounded-lg border border-blue-100">
+                                <label className="flex items-center bg-white hover:bg-blue-50/40 border border-slate-300 hover:border-[#155EEF] rounded-xl cursor-pointer transition-all shadow-2xs overflow-hidden group/up">
+                                  <span className="text-xs font-bold text-[#061638] bg-slate-50 group-hover/up:bg-blue-50 px-3.5 py-2.5 border-r border-slate-300 shrink-0">
                                     {lang === 'ta' ? 'தேர்வு செய்க' : 'Choose file'}
                                   </span>
-                                  <span className="text-xs text-[#64748B] font-medium flex items-center gap-1.5 truncate pl-2">
-                                    <Upload className="w-3.5 h-3.5 text-[#155EEF] shrink-0" />
-                                    <span className="truncate">{t.selectFileBtn || (lang === 'ta' ? 'கோப்பு இல்லை' : 'No file chosen')}</span>
+                                  <span className="text-xs text-[#64748B] font-medium px-3 py-2.5 truncate">
+                                    {t.selectFileBtn || (lang === 'ta' ? 'கோப்பு தேர்ந்தெடுக்கப்படவில்லை' : 'No file chosen')}
                                   </span>
                                   <input
                                     type="file"
