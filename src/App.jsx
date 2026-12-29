@@ -108,8 +108,10 @@ function ScrollToTop() {
 function AppContent() {
   const location = useLocation();
   const isAdminDashboard = (location.pathname.startsWith('/admin') || location.pathname.startsWith('/admin-')) && !['/admin/login', '/admin-login'].includes(location.pathname);
+  const isUserDashboard = location.pathname === '/dashboard';
   const isLoginPage = ['/login', '/register', '/admin/login', '/admin-login'].includes(location.pathname);
-  const hideFooter = isAdminDashboard || isLoginPage;
+  const hideChrome = isAdminDashboard || isUserDashboard;
+  const hideFooter = isAdminDashboard || isLoginPage || isUserDashboard;
 
   React.useEffect(() => {
     const applyGlobalBranding = () => {
@@ -156,9 +158,9 @@ function AppContent() {
     <div className="min-h-screen flex flex-col bg-slate-100 font-sans text-slate-900 selection:bg-indigo-500 selection:text-white">
       <ScrollToTop />
       
-      {/* Top Info Bar & Main Navbar - Hidden only on Admin Dashboard Pages */}
-      {!isAdminDashboard && <TopBar />}
-      {!isAdminDashboard && <Navbar />}
+      {/* Top Info Bar & Main Navbar - Hidden on Admin & Citizen Dashboard Pages */}
+      {!hideChrome && <TopBar />}
+      {!hideChrome && <Navbar />}
 
       {/* Main Content Area */}
       <main className="flex-1">
