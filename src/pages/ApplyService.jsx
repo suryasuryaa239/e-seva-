@@ -4,7 +4,7 @@ import {
   ShieldAlert, FileText, Upload, CheckCircle2, ArrowRight, ArrowLeft,
   AlertCircle, Lock, Info, Save, Edit3, Check, FileCheck, UserCheck, Clock, Download,
   Phone, Mail, HelpCircle, Shield, Sparkles, Building, CreditCard, QrCode, Building2, Wallet,
-  Copy, Printer, ExternalLink, User, Camera, Eye, X, Maximize2, ShieldCheck, RefreshCw
+  Copy, Printer, ExternalLink, User, Camera, Eye, X, Maximize2, ShieldCheck, RefreshCw, PenTool
 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import CameraCaptureModal from '../components/CameraCaptureModal';
@@ -1524,7 +1524,7 @@ export default function ApplyService() {
 
                   {/* REQUIRED DOCUMENTS GRID */}
                   {service.documents && service.documents.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-4">
                       {service.documents.map((doc, idx) => {
                         const docName = doc.document_name || doc.name;
                         const displayDocName = getLocalizedDocName(docName, lang);
@@ -1542,13 +1542,27 @@ export default function ApplyService() {
 
                         const previewImgUrl = currentFile?._previewUrl || currentFile?.url;
 
-                        const docBoxGradients = [
-                          'from-[#155EEF] to-[#087BFF]',
-                          'from-teal-500 to-emerald-600',
-                          'from-orange-500 to-amber-500',
-                          'from-indigo-500 to-blue-700'
-                        ];
-                        const docIconGrad = docBoxGradients[idx % docBoxGradients.length];
+                        const lowerDoc = (docName || '').toLowerCase();
+                        let DocIcon = FileText;
+                        let docIconGrad = 'from-[#155EEF] to-[#087BFF]';
+                        let formatHint = 'PDF or Image';
+                        if (lowerDoc.includes('photo') || lowerDoc.includes('selfie')) {
+                          DocIcon = Camera;
+                          docIconGrad = 'from-sky-500 to-blue-600';
+                          formatHint = 'Image (JPG, PNG)';
+                        } else if (lowerDoc.includes('sign')) {
+                          DocIcon = PenTool;
+                          docIconGrad = 'from-teal-500 to-emerald-600';
+                          formatHint = 'Image (JPG, PNG)';
+                        } else if (lowerDoc.includes('aadhaar') || lowerDoc.includes('pan') || lowerDoc.includes('id')) {
+                          DocIcon = ShieldCheck;
+                          docIconGrad = 'from-orange-500 to-amber-500';
+                          formatHint = 'PDF or Image';
+                        } else if (lowerDoc.includes('pdf') || lowerDoc.includes('support') || lowerDoc.includes('proof')) {
+                          DocIcon = FileText;
+                          docIconGrad = 'from-[#155EEF] to-[#087BFF]';
+                          formatHint = 'PDF Only (.pdf)';
+                        }
 
                         return (
                           <div 
@@ -1557,27 +1571,22 @@ export default function ApplyService() {
                             onDrop={handleFileDrop}
                             className={`p-4 sm:p-5 rounded-2xl border-2 border-dashed transition-all ${
                               currentFile 
-                                ? 'bg-emerald-50/50 border-emerald-300' 
+                                ? 'bg-emerald-50/40 border-emerald-300' 
                                 : hasErr 
-                                ? 'bg-rose-50/50 border-rose-300' 
-                                : 'bg-[#F1F6FF]/50 border-blue-200 hover:border-[#155EEF] hover:bg-[#F1F6FF]/80'
-                            } space-y-3 overflow-hidden`}
+                                ? 'bg-rose-50/40 border-rose-300' 
+                                : 'bg-white border-blue-200 hover:border-[#155EEF]'
+                            } space-y-3.5 overflow-hidden shadow-2xs`}
                           >
-                            <div className="flex items-start gap-3">
-                              <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${docIconGrad} text-white flex items-center justify-center shadow-sm shrink-0`}>
-                                <FileText className="w-5 h-5" />
+                            <div className="flex items-center gap-3.5">
+                              <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${docIconGrad} text-white flex items-center justify-center shadow-sm shrink-0`}>
+                                <DocIcon className="w-5 h-5" />
                               </div>
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-sm font-extrabold text-[#061638] truncate">{displayDocName}</span>
-                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase shrink-0 ${
-                                    isDocMandatory(doc) ? 'bg-blue-100 text-[#155EEF] border border-blue-200' : 'bg-slate-100 text-slate-600 border border-slate-200'
-                                  }`}>
-                                    {isDocMandatory(doc) ? t.requiredTag : t.optionalTag}
-                                  </span>
+                                  <span className="text-sm sm:text-base font-extrabold text-[#061638] truncate">{displayDocName}</span>
                                 </div>
-                                <p className="text-xs text-[#64748B] font-medium mt-0.5 line-clamp-1">
-                                  JPG, PNG, PDF • {isDocMandatory(doc) ? (lang === 'ta' ? 'கட்டாயம்' : 'Required') : (lang === 'ta' ? 'விருப்பத்தேர்வு' : 'Optional')}
+                                <p className="text-xs text-[#64748B] font-medium mt-0.5">
+                                  {formatHint} • {isDocMandatory(doc) ? (lang === 'ta' ? 'கட்டாயம்' : 'Required') : (lang === 'ta' ? 'விருப்பத்தேர்வு' : 'Optional')}
                                 </p>
                               </div>
                             </div>
@@ -1588,13 +1597,13 @@ export default function ApplyService() {
                                 <span>{lang === 'ta' ? 'படம் உகப்பாக்கப்படுகிறது...' : 'Compressing & optimizing image...'}</span>
                               </div>
                             ) : !currentFile ? (
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                                <label className="flex items-center bg-white hover:bg-blue-50/40 border border-slate-300 hover:border-[#155EEF] rounded-xl cursor-pointer transition-all shadow-2xs overflow-hidden group/up">
-                                  <span className="text-xs font-bold text-[#061638] bg-slate-50 group-hover/up:bg-blue-50 px-3.5 py-2.5 border-r border-slate-300 shrink-0">
+                              <div className="flex items-center w-full bg-white border border-slate-200 hover:border-[#155EEF] rounded-xl overflow-hidden shadow-2xs transition-colors">
+                                <label className="flex-1 flex items-center cursor-pointer min-w-0 group/up">
+                                  <span className="text-xs sm:text-sm font-bold text-[#061638] bg-slate-50 group-hover/up:bg-blue-50 px-4 py-2.5 border-r border-slate-200 shrink-0 transition-colors">
                                     {lang === 'ta' ? 'தேர்வு செய்க' : 'Choose file'}
                                   </span>
-                                  <span className="text-xs text-[#64748B] font-medium px-3 py-2.5 truncate">
-                                    {t.selectFileBtn || (lang === 'ta' ? 'கோப்பு தேர்ந்தெடுக்கப்படவில்லை' : 'No file chosen')}
+                                  <span className="text-xs sm:text-sm text-[#64748B] font-medium px-3.5 py-2.5 truncate">
+                                    {lang === 'ta' ? 'கோப்பு தேர்ந்தெடுக்கப்படவில்லை' : 'No file chosen'}
                                   </span>
                                   <input
                                     type="file"
@@ -1612,10 +1621,10 @@ export default function ApplyService() {
                                     setActiveCameraMaxMB(maxMB);
                                     setCameraModalOpen(true);
                                   }}
-                                  className="w-full py-2.5 px-3 bg-gradient-to-r from-[#061638] to-[#155EEF] hover:from-[#155EEF] hover:to-[#087BFF] text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs hover:shadow group/cam cursor-pointer"
+                                  title={t.takePhotoBtn || (lang === 'ta' ? 'நேரலை கேமரா' : 'Live Camera')}
+                                  className="px-3.5 py-2.5 bg-[#F1F6FF] hover:bg-[#155EEF] text-[#155EEF] hover:text-white border-l border-slate-200 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                                 >
-                                  <Camera className="w-4 h-4 text-[#08C7E8] group-hover/cam:scale-110 transition-transform" />
-                                  <span>{t.takePhotoBtn || (lang === 'ta' ? 'நேரலை கேமரா' : 'Live Camera')}</span>
+                                  <Camera className="w-4 h-4" />
                                 </button>
                               </div>
                             ) : (

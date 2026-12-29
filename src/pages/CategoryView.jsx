@@ -201,26 +201,26 @@ export default function CategoryView() {
         ) : (
           <>
             {/* Category Header Banner */}
-            <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="bg-gradient-to-r from-[#061638] via-[#071D49] to-[#155EEF] rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
-                <div className="inline-flex items-center space-x-2 px-3 py-1 bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold rounded-full">
+                <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/10 border border-white/15 text-[#08C7E8] text-xs font-bold rounded-full">
                   <CategoryIcon className="w-4 h-4" />
                   <span>{lang === 'ta' ? 'சேவை பிரிவு' : 'Category Code'} #{categoryData.id || 1}</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                   {categoryData.displayName || categoryData.name}
                 </h1>
-                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
                   {categoryData.displayDesc || categoryData.description}
                 </p>
               </div>
 
               {/* Dynamic Service Count Badge */}
-              <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-4 sm:p-5 text-center flex-shrink-0 min-w-[140px]">
-                <div className="text-2xl sm:text-3xl font-black text-emerald-400">
+              <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 text-center flex-shrink-0 min-w-[140px]">
+                <div className="text-2xl sm:text-3xl font-black text-[#08C7E8]">
                   {services.length}
                 </div>
-                <div className="text-xs uppercase font-bold tracking-wider text-slate-300 mt-1">
+                <div className="text-xs uppercase font-bold tracking-wider text-slate-200 mt-1">
                   {lang === 'ta' ? 'செயலில் உள்ள சேவைகள்' : 'Active Services'}
                 </div>
               </div>
@@ -273,55 +273,53 @@ export default function CategoryView() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch">
                 {filteredServices.map((srv) => {
                   const catStyle = getCategoryStyle(srv.category_slug || catSlug);
                   return (
                   <div
                     key={srv.id}
-                    className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl ${catStyle.accentBorder} transition-all duration-200 hover:-translate-y-1 flex flex-col h-full overflow-hidden group`}
+                    className="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-200 hover:-translate-y-1 flex flex-col h-full overflow-hidden group"
                   >
                     {/* COLOURED GRADIENT HEADER */}
-                    <div className={`bg-gradient-to-br ${catStyle.solidGradient} px-5 pt-4 pb-6 flex items-center justify-between gap-2`}>
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div 
-                          className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center overflow-hidden shrink-0 shadow-xs p-1 text-white"
-                          style={{ width: '44px', height: '44px', minWidth: '44px', minHeight: '44px', maxWidth: '44px', maxHeight: '44px' }}
-                        >
-                          {srv.image_url ? (
-                            <img 
-                              src={resolveMediaUrl(srv.image_url)} 
-                              alt={srv.name} 
-                              className="w-full h-full object-cover object-center rounded-lg"
-                              onError={(e) => {
-                                e.currentTarget.style.display = 'none';
-                                if (e.currentTarget.nextSibling) {
-                                  e.currentTarget.nextSibling.style.display = 'flex';
-                                }
-                              }}
-                            />
-                          ) : null}
-                          <span className="flex items-center justify-center w-full h-full text-white" style={{ display: srv.image_url ? 'none' : 'flex' }}>
-                            <CategoryIcon className="w-5 h-5 text-white" />
-                          </span>
-                        </div>
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20 backdrop-blur-sm text-white border border-white/30 truncate">
-                          {categoryData.displayName || categoryData.name}
-                        </span>
-                      </div>
-                      
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold shrink-0 bg-white/20 backdrop-blur-sm text-white border border-white/30">
+                    <div className={`bg-gradient-to-br ${catStyle.gradient || catStyle.solidGradient} h-24 p-3.5 flex items-start justify-between relative`}>
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase tracking-wider truncate max-w-[65%]">
+                        {categoryData.displayName || categoryData.name}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#08C7E8] text-[#061638] text-[11px] font-black shadow-xs shrink-0">
                         {srv.fee === 0 ? (lang === 'ta' ? 'இலவசம்' : 'FREE') : `₹${srv.fee}`}
                       </span>
                     </div>
 
-                    {/* OVERLAPPING ROUNDED WHITE BODY */}
-                    <div className="-mt-3 bg-white rounded-t-2xl p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3.5">
+                    {/* FLOATING WHITE ICON BOX */}
+                    <div className="flex justify-center -mt-7 relative z-10">
+                      <div className={`w-14 h-14 rounded-2xl bg-white shadow-md border border-slate-100 flex items-center justify-center overflow-hidden p-1.5 ${catStyle.text || 'text-[#155EEF]'}`}>
+                        {srv.image_url ? (
+                          <img
+                            src={resolveMediaUrl(srv.image_url)}
+                            alt={srv.name}
+                            className="w-full h-full object-cover object-center rounded-xl"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                              if (e.currentTarget.nextSibling) {
+                                e.currentTarget.nextSibling.style.display = 'flex';
+                              }
+                            }}
+                          />
+                        ) : null}
+                        <span className="flex items-center justify-center w-full h-full" style={{ display: srv.image_url ? 'none' : 'flex' }}>
+                          <CategoryIcon className="w-6 h-6" />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* CARD BODY */}
+                    <div className="p-5 pt-3 flex-1 flex flex-col justify-between text-center gap-3.5">
                       <div className="space-y-1.5">
-                        <h3 className={`text-base sm:text-lg font-bold text-[#101D3A] ${catStyle.hoverText} transition-colors line-clamp-2 h-[2.75rem] leading-snug flex items-start`}>
+                        <h3 className={`text-sm sm:text-base font-black text-[#101D3A] ${catStyle.hoverText} transition-colors line-clamp-2 leading-snug`}>
                           {srv.name}
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#64748B] font-normal line-clamp-2 h-[2.5rem] leading-relaxed overflow-hidden">
+                        <p className="text-xs text-[#64748B] font-normal line-clamp-2 leading-relaxed">
                           {typeof srv.description === 'string'
                             ? srv.description
                             : Array.isArray(srv.description)
@@ -331,35 +329,33 @@ export default function CategoryView() {
                       </div>
 
                       {/* Meta Pills */}
-                      <div className="flex flex-wrap gap-1.5 pt-1 text-xs min-h-[1.85rem] items-center">
-                        <div className="flex items-center space-x-1.5 px-2.5 py-1 bg-[#F1F6FF] text-[#071D49] rounded-lg font-medium shrink-0">
-                          <Clock className="w-3.5 h-3.5 text-[#155EEF] shrink-0" />
-                          <span>SLA: {srv.processing_time || (lang === 'ta' ? '3-5 நாட்கள்' : '3-5 Days')}</span>
+                      <div className="flex flex-wrap justify-center gap-1.5 text-[11px] items-center">
+                        <div className="flex items-center space-x-1 px-2.5 py-0.5 bg-[#F1F6FF] text-[#071D49] rounded-full font-semibold">
+                          <Clock className="w-3 h-3 text-[#155EEF] shrink-0" />
+                          <span>{srv.processing_time || (lang === 'ta' ? '3-5 நாட்கள்' : '3-5 Days')}</span>
                         </div>
                         {(srv.documents_count > 0 || srv.required_docs_count > 0) && (
-                          <div className="flex items-center space-x-1.5 px-2.5 py-1 bg-[#F1F6FF] text-[#071D49] rounded-lg font-medium shrink-0">
-                            <FileCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                            <span>{srv.documents_count || srv.required_docs_count} {lang === 'ta' ? 'ஆவணங்கள்' : 'Proof Docs'}</span>
+                          <div className="flex items-center space-x-1 px-2.5 py-0.5 bg-[#F1F6FF] text-[#071D49] rounded-full font-semibold">
+                            <FileCheck className="w-3 h-3 text-emerald-600 shrink-0" />
+                            <span>{srv.documents_count || srv.required_docs_count} {lang === 'ta' ? 'ஆவணங்கள்' : 'Docs'}</span>
                           </div>
                         )}
                       </div>
 
-                      {/* Card Action Footer */}
-                      <div className="pt-3 mt-1 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0">
-                        <Link
-                          to={`/enquiry/${srv.slug || srv.id}`}
-                          className={`text-xs font-bold text-[#64748B] ${catStyle.hoverText} px-2 py-1.5 rounded-lg hover:bg-slate-100 transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1`}
-                        >
-                          <span>{lang === 'ta' ? 'விவரங்கள்' : 'View Details'}</span>
-                          <span>→</span>
-                        </Link>
-
+                      {/* Full-Width Coloured Open Service Button */}
+                      <div className="space-y-2 pt-1">
                         <Link
                           to={`/apply/${srv.slug || srv.id}`}
-                          className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-[#061638] hover:bg-[#155EEF] text-white text-xs font-extrabold rounded-xl shadow-xs transition-all shrink-0 whitespace-nowrap active:scale-95 group/btn"
+                          className={`inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r ${catStyle.gradient || catStyle.solidGradient} text-white text-xs font-black uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity`}
                         >
-                          <span>{lang === 'ta' ? 'சேவையைத் திறக்க' : 'Open Service'}</span>
-                          <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover/btn:translate-x-0.5 transition-transform" />
+                          <span>{lang === 'ta' ? 'சேவையைத் திற' : 'OPEN SERVICE'}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                          to={`/enquiry/${srv.slug || srv.id}`}
+                          className="inline-block text-[11px] font-bold text-[#64748B] hover:text-[#155EEF] transition-colors"
+                        >
+                          {lang === 'ta' ? 'விவரங்கள் பார்க்க →' : 'View Details →'}
                         </Link>
                       </div>
                     </div>
