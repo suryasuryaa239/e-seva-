@@ -279,61 +279,55 @@ export default function CategoryView() {
                   return (
                   <div
                     key={srv.id}
-                    className={`bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-xl ${catStyle.accentBorder} transition-all duration-200 flex flex-col h-full overflow-hidden group`}
+                    className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl ${catStyle.accentBorder} transition-all duration-200 hover:-translate-y-1 flex flex-col h-full overflow-hidden group`}
                   >
-                    {/* TOP BODY (Fills remaining space evenly so footer is always anchored at bottom) */}
-                    <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3.5">
-                      <div className="space-y-3.5">
-                        {/* Top Badges */}
-                        <div className="flex items-center justify-between gap-2">
-                          <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold ${catStyle.badgeBg} ${catStyle.badgeText} border ${catStyle.badgeBorder} truncate`}>
-                            {categoryData.displayName || categoryData.name}
-                          </span>
-                          
-                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 ${
-                            srv.fee === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-[#F1F6FF] text-[#071D49] border border-blue-200'
-                          }`}>
-                            {srv.fee === 0 ? (lang === 'ta' ? 'இலவச சேவை' : 'FREE SERVICE') : `${lang === 'ta' ? 'கட்டணம்' : 'Fee'}: ₹${srv.fee}`}
+                    {/* COLOURED GRADIENT HEADER */}
+                    <div className={`bg-gradient-to-br ${catStyle.solidGradient} px-5 pt-4 pb-6 flex items-center justify-between gap-2`}>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div 
+                          className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center overflow-hidden shrink-0 shadow-xs p-1 text-white"
+                          style={{ width: '44px', height: '44px', minWidth: '44px', minHeight: '44px', maxWidth: '44px', maxHeight: '44px' }}
+                        >
+                          {srv.image_url ? (
+                            <img 
+                              src={resolveMediaUrl(srv.image_url)} 
+                              alt={srv.name} 
+                              className="w-full h-full object-cover object-center rounded-lg"
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                                if (e.currentTarget.nextSibling) {
+                                  e.currentTarget.nextSibling.style.display = 'flex';
+                                }
+                              }}
+                            />
+                          ) : null}
+                          <span className="flex items-center justify-center w-full h-full text-white" style={{ display: srv.image_url ? 'none' : 'flex' }}>
+                            <CategoryIcon className="w-5 h-5 text-white" />
                           </span>
                         </div>
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20 backdrop-blur-sm text-white border border-white/30 truncate">
+                          {categoryData.displayName || categoryData.name}
+                        </span>
+                      </div>
+                      
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold shrink-0 bg-white/20 backdrop-blur-sm text-white border border-white/30">
+                        {srv.fee === 0 ? (lang === 'ta' ? 'இலவசம்' : 'FREE') : `₹${srv.fee}`}
+                      </span>
+                    </div>
 
-                        {/* Icon & Title & Description */}
-                        <div className="flex items-start space-x-3">
-                          <div 
-                            className={`w-12 h-12 rounded-xl border ${catStyle.iconBorder} ${catStyle.iconBg} flex items-center justify-center overflow-hidden shrink-0 shadow-2xs p-1`}
-                            style={{ width: '48px', height: '48px', minWidth: '48px', minHeight: '48px', maxWidth: '48px', maxHeight: '48px' }}
-                          >
-                            {srv.image_url ? (
-                              <img 
-                                src={resolveMediaUrl(srv.image_url)} 
-                                alt={srv.name} 
-                                className="w-full h-full object-cover object-center rounded-lg"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = 'none';
-                                  if (e.currentTarget.nextSibling) {
-                                    e.currentTarget.nextSibling.style.display = 'flex';
-                                  }
-                                }}
-                              />
-                            ) : null}
-                            <span className="flex items-center justify-center w-full h-full" style={{ display: srv.image_url ? 'none' : 'flex' }}>
-                              <CategoryIcon className={`w-6 h-6 ${catStyle.iconText}`} />
-                            </span>
-                          </div>
-
-                          <div className="space-y-1.5 flex-1 min-w-0">
-                            <h3 className={`text-base sm:text-lg font-bold text-[#101D3A] ${catStyle.hoverText} transition-colors line-clamp-2 h-[2.75rem] leading-snug flex items-start`}>
-                              {srv.name}
-                            </h3>
-                            <p className="text-xs sm:text-sm text-[#64748B] font-normal line-clamp-2 h-[2.5rem] leading-relaxed overflow-hidden">
-                              {typeof srv.description === 'string'
-                                ? srv.description
-                                : Array.isArray(srv.description)
-                                  ? srv.description.join(' ')
-                                  : (srv.description ? String(srv.description) : '')}
-                            </p>
-                          </div>
-                        </div>
+                    {/* OVERLAPPING ROUNDED WHITE BODY */}
+                    <div className="-mt-3 bg-white rounded-t-2xl p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3.5">
+                      <div className="space-y-1.5">
+                        <h3 className={`text-base sm:text-lg font-bold text-[#101D3A] ${catStyle.hoverText} transition-colors line-clamp-2 h-[2.75rem] leading-snug flex items-start`}>
+                          {srv.name}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#64748B] font-normal line-clamp-2 h-[2.5rem] leading-relaxed overflow-hidden">
+                          {typeof srv.description === 'string'
+                            ? srv.description
+                            : Array.isArray(srv.description)
+                              ? srv.description.join(' ')
+                              : (srv.description ? String(srv.description) : '')}
+                        </p>
                       </div>
 
                       {/* Meta Pills */}
@@ -350,25 +344,24 @@ export default function CategoryView() {
                         )}
                       </div>
 
-                    </div>
+                      {/* Card Action Footer */}
+                      <div className="pt-3 mt-1 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0">
+                        <Link
+                          to={`/enquiry/${srv.slug || srv.id}`}
+                          className={`text-xs font-bold text-[#64748B] ${catStyle.hoverText} px-2 py-1.5 rounded-lg hover:bg-slate-100 transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1`}
+                        >
+                          <span>{lang === 'ta' ? 'விவரங்கள்' : 'View Details'}</span>
+                          <span>→</span>
+                        </Link>
 
-                    {/* Card Action Footer - LOCKED IN STRAIGHT UNIFORM BASELINE */}
-                    <div className="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0">
-                      <Link
-                        to={`/enquiry/${srv.slug || srv.id}`}
-                        className={`text-xs font-bold text-[#64748B] ${catStyle.hoverText} px-2 py-1.5 rounded-lg hover:bg-slate-200 transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1`}
-                      >
-                        <span>{lang === 'ta' ? 'விவரங்கள்' : 'View Details'}</span>
-                        <span>→</span>
-                      </Link>
-
-                      <Link
-                        to={`/apply/${srv.slug || srv.id}`}
-                        className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-[#061638] hover:bg-[#155EEF] text-white text-xs font-extrabold rounded-xl shadow-xs transition-all shrink-0 whitespace-nowrap active:scale-95 group/btn"
-                      >
-                        <span>{lang === 'ta' ? 'சேவையைத் திறக்க' : 'Open Service'}</span>
-                        <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover/btn:translate-x-0.5 transition-transform" />
-                      </Link>
+                        <Link
+                          to={`/apply/${srv.slug || srv.id}`}
+                          className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-[#061638] hover:bg-[#155EEF] text-white text-xs font-extrabold rounded-xl shadow-xs transition-all shrink-0 whitespace-nowrap active:scale-95 group/btn"
+                        >
+                          <span>{lang === 'ta' ? 'சேவையைத் திறக்க' : 'Open Service'}</span>
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover/btn:translate-x-0.5 transition-transform" />
+                        </Link>
+                      </div>
                     </div>
 
                   </div>
