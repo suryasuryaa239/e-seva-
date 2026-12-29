@@ -472,24 +472,31 @@ export default function AdminReports({
       </div>
 
       {/* Metrics Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
         {summaryMetrics.map((metric, idx) => {
           const Icon = metric.icon;
+          const cardStyles = [
+            { grad: 'from-[#155EEF] to-[#087BFF]', iconText: 'text-[#155EEF]' },
+            { grad: 'from-violet-600 to-purple-700', iconText: 'text-violet-700' },
+            { grad: 'from-orange-500 to-amber-500', iconText: 'text-orange-600' },
+            { grad: 'from-emerald-500 to-teal-600', iconText: 'text-emerald-600' }
+          ];
+          const style = cardStyles[idx % cardStyles.length];
           return (
             <div 
               key={idx}
-              className="bg-white p-4 rounded-3xl border border-slate-200/90 shadow-xs flex items-center justify-between"
+              className={`bg-gradient-to-br ${style.grad} text-white p-4 sm:p-5 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-start justify-between gap-2`}
             >
               <div>
-                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
+                <p className="text-[10px] font-black text-white/85 uppercase tracking-wider">
                   {metric.label}
                 </p>
-                <p className="text-lg sm:text-xl font-black text-slate-900 mt-0.5 font-mono">
+                <p className="text-xl sm:text-2xl font-black text-white mt-1 font-mono tracking-tight">
                   {metric.value}
                 </p>
               </div>
-              <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-700">
-                <Icon className="w-5 h-5 text-[#155EEF]" />
+              <div className={`w-10 h-10 rounded-full bg-white ${style.iconText} flex items-center justify-center shadow-sm shrink-0`}>
+                <Icon className="w-5 h-5" />
               </div>
             </div>
           );
