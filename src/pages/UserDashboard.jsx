@@ -75,8 +75,21 @@ export default function UserDashboard() {
   }, [applications, selectedStatusFilter]);
 
   const filteredServices = useMemo(() => {
+    const selectedCatObj =
+      selectedCatSlug === 'all'
+        ? null
+        : categories.find((c) => (c.slug || c.name) === selectedCatSlug || c.name === selectedCatSlug);
+
     return services.filter(srv => {
-      const catMatch = selectedCatSlug === 'all' || srv.category_slug === selectedCatSlug || srv.category_name === selectedCatSlug;
+      const catMatch =
+        selectedCatSlug === 'all' ||
+        srv.category_slug === selectedCatSlug ||
+        srv.category_name === selectedCatSlug ||
+        (selectedCatObj && (
+          srv.category_id === selectedCatObj.id ||
+          srv.category_slug === selectedCatObj.slug ||
+          srv.category_name === selectedCatObj.name
+        ));
       if (!catMatch) return false;
       if (!serviceSearch.trim()) return true;
       const q = serviceSearch.toLowerCase();
@@ -88,7 +101,7 @@ export default function UserDashboard() {
         (srv.category_name || '').toLowerCase().includes(q)
       );
     });
-  }, [services, selectedCatSlug, serviceSearch, lang]);
+  }, [services, categories, selectedCatSlug, serviceSearch, lang]);
 
   const fetchDashboardData = async () => {
     try {
@@ -499,7 +512,10 @@ export default function UserDashboard() {
                   <button
                     key={card.key}
                     type="button"
-                    onClick={() => setSelectedStatusFilter(card.key)}
+                    onClick={() => {
+                      setSelectedStatusFilter(card.key);
+                      document.getElementById('recent-applications')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
                     className={`text-left bg-gradient-to-br ${card.gradient} text-white p-4 sm:p-5 rounded-3xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
                       isSelected ? card.activeRing : ''
                     }`}
@@ -666,7 +682,7 @@ export default function UserDashboard() {
         </div>
 
         {/* 6. RECENT APPLICATIONS SECTION */}
-        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 space-y-5">
+        <div id="recent-applications" className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 space-y-5">
           <div className="flex items-center justify-between border-b pb-4 border-slate-100">
             <div>
               <h3 className="text-base sm:text-lg font-black text-slate-900">{t.myRecentApplications}</h3>

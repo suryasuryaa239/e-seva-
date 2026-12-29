@@ -87,6 +87,11 @@ export default function ServicesDirectory() {
 
   const localizedServices = services.map(srv => getLocalizedService(srv, lang));
 
+  const selectedCatObj =
+    selectedCategory === 'All'
+      ? null
+      : categories.find((c) => c.slug === selectedCategory || c.name === selectedCategory);
+
   const filteredServices = localizedServices.filter((srv) => {
     const q = searchQuery.toLowerCase().trim();
     const catNameStr = toSearchText(srv.category_name);
@@ -97,7 +102,12 @@ export default function ServicesDirectory() {
       selectedCategory === 'All' ||
       srv.category_slug === selectedCategory ||
       catSlugStr === selectedCatLower ||
-      catNameStr === selectedCatLower;
+      catNameStr === selectedCatLower ||
+      (selectedCatObj && (
+        srv.category_id === selectedCatObj.id ||
+        srv.category_slug === selectedCatObj.slug ||
+        catNameStr === toSearchText(selectedCatObj.name)
+      ));
 
     if (!q) return matchesCategory;
 
