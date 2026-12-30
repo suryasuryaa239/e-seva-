@@ -486,8 +486,22 @@ export default function ApplyService() {
             return f;
           });
         }
-        // Strictly honor documents configured by Admin in backend (do NOT auto-inject static catalog documents)
-        data.documents = Array.isArray(data.documents) ? data.documents : [];
+        // Use Admin-configured documents if present; otherwise fall back to catalog or standard proof documents
+        const apiDocs = Array.isArray(data.documents) ? data.documents : [];
+        if (apiDocs.length > 0) {
+          data.documents = apiDocs;
+        } else if (fallbackDef && Array.isArray(fallbackDef.documents) && fallbackDef.documents.length > 0) {
+          data.documents = fallbackDef.documents;
+        } else if (!String(fallbackLookupKey).includes('status-check')) {
+          data.documents = [
+            { document_name: 'Applicant Passport Photo', description: 'Image (JPG, PNG)', is_required: 1 },
+            { document_name: 'Applicant Signature', description: 'Image (JPG, PNG)', is_required: 1 },
+            { document_name: 'Aadhaar Card Copy', description: 'PDF or Image', is_required: 1 },
+            { document_name: 'Supporting Document', description: 'PDF Only (.pdf)', is_required: 1 }
+          ];
+        } else {
+          data.documents = [];
+        }
 
         // Deduplicate dynamic fields from API so each field key is strictly unique
         const seenFieldMap = new Set();
@@ -513,10 +527,15 @@ export default function ApplyService() {
         });
         setFieldValues(prev => ({ ...initialFields, ...prev }));
       } else {
-        // Fallback service definition (never auto-inject static documents)
+        // Fallback service definition
         const fallback = getServiceDefinition(serviceParam, lang);
-        if (fallback) {
-          fallback.documents = [];
+        if (fallback && (!Array.isArray(fallback.documents) || fallback.documents.length === 0) && !String(serviceParam).includes('status-check')) {
+          fallback.documents = [
+            { document_name: 'Applicant Passport Photo', description: 'Image (JPG, PNG)', is_required: 1 },
+            { document_name: 'Applicant Signature', description: 'Image (JPG, PNG)', is_required: 1 },
+            { document_name: 'Aadhaar Card Copy', description: 'PDF or Image', is_required: 1 },
+            { document_name: 'Supporting Document', description: 'PDF Only (.pdf)', is_required: 1 }
+          ];
         }
         if (fallback && fallback.fields) {
           const seenFallbackKeys = new Set();
