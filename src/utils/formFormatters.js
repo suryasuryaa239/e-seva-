@@ -54,15 +54,27 @@ export function getFieldConstraints(field = {}) {
   const lowerLabel = (field.field_label || field.label || '').toLowerCase();
   const fType = (field.field_type || field.type || '').toLowerCase();
 
+  // Never apply numeric/ID formatting or validation to textarea, select, radio, checkbox, date, or email fields
+  if (['textarea', 'select', 'dropdown', 'radio', 'checkbox', 'date', 'email'].includes(fType)) {
+    return { kind: fType || 'text' };
+  }
+
+  // Never treat address, name, date, status, reason, or descriptive text fields as ID/phone numbers
+  const isDescriptiveText = /\b(address|name|dob|date|gender|status|reason|purpose|type|category|street|area|city|village|taluk|district|state|member|relation|proof|detail|remarks?)\b/.test(
+    `${lowerKey.replace(/_/g, ' ')} ${lowerLabel}`
+  );
+
   // Phone / Mobile Number Field
   if (
     fType === 'phone' ||
-    lowerKey.includes('phone') ||
-    lowerKey.includes('mobile') ||
-    lowerLabel.includes('mobile') ||
-    lowerLabel.includes('phone') ||
-    lowerLabel.includes('கைபேசி') ||
-    lowerLabel.includes('மொபைல்')
+    (!isDescriptiveText && (
+      lowerKey.includes('phone') ||
+      lowerKey.includes('mobile') ||
+      lowerLabel.includes('mobile') ||
+      lowerLabel.includes('phone') ||
+      lowerLabel.includes('கைபேசி') ||
+      lowerLabel.includes('மொபைல்')
+    ))
   ) {
     return {
       kind: 'phone',
@@ -80,9 +92,13 @@ export function getFieldConstraints(field = {}) {
 
   // Aadhaar Number Field
   if (
-    lowerKey.includes('aadhaar') ||
-    lowerLabel.includes('aadhaar') ||
-    lowerLabel.includes('ஆதார்')
+    !isDescriptiveText && (
+      lowerKey.includes('aadhaar') ||
+      lowerKey.includes('aadhar') ||
+      lowerLabel.includes('aadhaar') ||
+      lowerLabel.includes('aadhar') ||
+      lowerLabel.includes('ஆதார்')
+    )
   ) {
     return {
       kind: 'aadhaar',
@@ -100,11 +116,13 @@ export function getFieldConstraints(field = {}) {
 
   // Pincode Field
   if (
-    lowerKey.includes('pincode') ||
-    lowerKey.includes('pin_code') ||
-    lowerLabel.includes('pincode') ||
-    lowerLabel.includes('pin code') ||
-    lowerLabel.includes('அஞ்சல் குறியீடு')
+    !isDescriptiveText && (
+      lowerKey.includes('pincode') ||
+      lowerKey.includes('pin_code') ||
+      lowerLabel.includes('pincode') ||
+      lowerLabel.includes('pin code') ||
+      lowerLabel.includes('அஞ்சல் குறியீடு')
+    )
   ) {
     return {
       kind: 'pincode',
@@ -122,13 +140,15 @@ export function getFieldConstraints(field = {}) {
 
   // PAN Card Number Field
   if (
-    lowerKey.includes('pan_no') ||
-    lowerKey.includes('pan_num') ||
-    lowerKey.includes('existing_pan') ||
-    lowerKey === 'pan' ||
-    lowerLabel.includes('pan card') ||
-    lowerLabel.includes('pan number') ||
-    lowerLabel.includes('பான் எண்')
+    !isDescriptiveText && (
+      lowerKey.includes('pan_no') ||
+      lowerKey.includes('pan_num') ||
+      lowerKey.includes('existing_pan') ||
+      lowerKey === 'pan' ||
+      lowerLabel.includes('pan card') ||
+      lowerLabel.includes('pan number') ||
+      lowerLabel.includes('பான் எண்')
+    )
   ) {
     return {
       kind: 'pan',
@@ -146,10 +166,12 @@ export function getFieldConstraints(field = {}) {
 
   // Smart Ration Card Number Field
   if (
-    lowerKey.includes('ration') ||
-    lowerKey.includes('smart_card') ||
-    lowerLabel.includes('ration') ||
-    lowerLabel.includes('ரேஷன்')
+    !isDescriptiveText && (
+      lowerKey.includes('ration') ||
+      lowerKey.includes('smart_card') ||
+      lowerLabel.includes('ration') ||
+      lowerLabel.includes('ரேஷன்')
+    )
   ) {
     return {
       kind: 'ration',
@@ -170,11 +192,13 @@ export function getFieldConstraints(field = {}) {
 
   // Voter ID / EPIC Number Field
   if (
-    lowerKey.includes('voter') ||
-    lowerKey.includes('epic') ||
-    lowerLabel.includes('voter') ||
-    lowerLabel.includes('epic') ||
-    lowerLabel.includes('வாக்காளர்')
+    !isDescriptiveText && (
+      lowerKey.includes('voter') ||
+      lowerKey.includes('epic') ||
+      lowerLabel.includes('voter') ||
+      lowerLabel.includes('epic') ||
+      lowerLabel.includes('வாக்காளர்')
+    )
   ) {
     return {
       kind: 'voter',
