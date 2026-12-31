@@ -572,11 +572,11 @@ export default function UserDashboard() {
           </div>
 
           {/* Category Filters */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible pb-1.5 sm:pb-0 scrollbar-none">
             <button
               type="button"
               onClick={() => setSelectedCatSlug('all')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer shrink-0 ${
                 selectedCatSlug === 'all'
                   ? 'bg-[#155EEF] text-white shadow-sm'
                   : 'bg-[#F1F6FF] text-[#64748B] hover:text-[#061638] border border-slate-200/80'
@@ -595,7 +595,7 @@ export default function UserDashboard() {
                   key={cat.id || catSlug}
                   type="button"
                   onClick={() => setSelectedCatSlug(catSlug)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer shrink-0 ${
                     isSelected
                       ? 'bg-[#155EEF] text-white border-[#155EEF] shadow-sm'
                       : 'bg-white text-[#101D3A] border-slate-200 hover:border-[#155EEF]/50 hover:bg-[#F1F6FF]'

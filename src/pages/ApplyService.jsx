@@ -1197,8 +1197,8 @@ export default function ApplyService() {
   ];
 
   return (
-    <div className="bg-[#F1F6FF] min-h-screen py-10 selection:bg-[#155EEF] selection:text-white font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="bg-[#F1F6FF] min-h-screen py-4 sm:py-8 selection:bg-[#155EEF] selection:text-white font-sans overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-8">
 
         {/* BREADCRUMB */}
         <Breadcrumbs 
@@ -1211,12 +1211,12 @@ export default function ApplyService() {
         />
 
         {/* PAGE HEADING & HEADER BANNER */}
-        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2">
+        <div className="bg-white rounded-3xl p-4 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
+          <div className="space-y-1.5 sm:space-y-2 w-full md:w-auto">
             <span className="text-[11px] font-extrabold text-[#155EEF] uppercase tracking-widest bg-[#F1F6FF] border border-[#155EEF]/20 px-3 py-0.5 rounded-full inline-block">
               {currentStep === 2 ? (lang === 'ta' ? 'ஆவணங்கள்' : 'DOCUMENTS') : currentStep === 3 ? (lang === 'ta' ? 'சரிபார்ப்பு' : 'REVIEW') : currentStep === 4 ? (lang === 'ta' ? 'கட்டணம்' : 'PAYMENT') : currentStep === 5 ? (lang === 'ta' ? 'உறுதிப்படுத்தல்' : 'CONFIRMATION') : (lang === 'ta' ? 'விண்ணப்பம்' : 'APPLICATION')}
             </span>
-            <h1 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#061638] tracking-tight">
+            <h1 className="font-heading font-extrabold text-xl sm:text-3xl lg:text-4xl text-[#061638] tracking-tight leading-tight">
               {currentStep === 2 
                 ? (lang === 'ta' ? 'தேவையான ஆவணங்களைப் பதிவேற்றவும்' : 'Upload Required Documents')
                 : currentStep === 3 
@@ -1238,16 +1238,16 @@ export default function ApplyService() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 w-full md:w-auto">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
             {(service.category_slug === 'pan-services' || service.slug?.toLowerCase().includes('pan')) && (
               <div className="hidden sm:flex w-24 h-14 rounded-2xl bg-white border border-slate-200/90 p-1.5 items-center justify-center shrink-0 shadow-xs">
                 <img src="/pan_card.png" alt="PAN Card" className="w-full h-full object-contain drop-shadow-xs" />
               </div>
             )}
 
-            <div className="bg-[#F1F6FF] border border-[#155EEF]/20 rounded-2xl px-5 py-3 text-center md:text-right min-w-[130px] flex-1 md:flex-initial">
+            <div className="bg-[#F1F6FF] border border-[#155EEF]/20 rounded-2xl px-4 py-2.5 text-left sm:text-right min-w-[110px] flex-1 sm:flex-initial">
               <div className="text-[10px] font-extrabold text-[#64748B] uppercase tracking-wider">{lang === 'ta' ? 'சேவை கட்டணம்' : 'Service Fee'}</div>
-              <div className="text-2xl font-black text-[#155EEF]">
+              <div className="text-xl sm:text-2xl font-black text-[#155EEF]">
                 {service.fee === 0 ? (lang === 'ta' ? 'இலவசம்' : 'FREE') : `₹${service.fee}`}
               </div>
             </div>
@@ -1257,17 +1257,17 @@ export default function ApplyService() {
                 type="button"
                 onClick={handleSaveDraft}
                 disabled={savingDraft}
-                className="px-4 py-3 bg-[#F1F6FF] hover:bg-[#155EEF] text-[#061638] hover:text-white font-bold text-xs rounded-xl border border-[#155EEF]/20 flex items-center gap-2 transition-colors shrink-0 cursor-pointer"
+                className="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-[#F1F6FF] hover:bg-[#155EEF] text-[#061638] hover:text-white font-bold text-xs rounded-xl border border-[#155EEF]/20 flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
                 title="Save application progress as draft"
               >
-                <Save className="w-4 h-4 text-[#155EEF] group-hover:text-white" />
-                <span className="hidden sm:inline">{savingDraft ? t.savingDraftText : t.saveDraftBtn}</span>
+                <Save className="w-4 h-4 text-[#155EEF]" />
+                <span>{savingDraft ? t.savingDraftText : t.saveDraftBtn}</span>
               </button>
             )}
 
             <Link
               to="/dashboard"
-              className="px-4 py-2.5 bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs rounded-xl shadow-sm flex items-center gap-2 transition-colors shrink-0"
+              className="px-3.5 py-2.5 sm:px-4 bg-[#061638] hover:bg-[#155EEF] text-white font-extrabold text-xs rounded-xl shadow-sm flex items-center gap-1.5 transition-colors shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#08C7E8]" />
               <span>{lang === 'ta' ? 'டாஷ்போர்டு' : 'Back to Dashboard'}</span>
@@ -1306,24 +1306,24 @@ export default function ApplyService() {
 
         {/* 4-STEP PROGRESS INDICATOR STEPPER */}
         {currentStep < 4 && (
-          <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm">
-            <div className="grid grid-cols-4 gap-2 sm:gap-4 relative">
+          <div className="bg-white p-3.5 sm:p-6 rounded-3xl border border-slate-200/90 shadow-sm">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-4 relative">
               {stepsList.map((st) => {
                 const isActive = currentStep === st.step;
                 const isDone = currentStep > st.step;
                 return (
                   <div key={st.step} className="flex flex-col items-center text-center relative z-10">
-                    <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center transition-all ${
+                    <div className={`w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl font-black text-[11px] sm:text-sm flex items-center justify-center transition-all ${
                       isDone
                         ? 'bg-emerald-600 text-white'
                         : isActive
                         ? 'bg-gradient-to-br from-[#061638] to-[#155EEF] text-white shadow-md ring-4 ring-[#155EEF]/20'
                         : 'bg-slate-100 text-slate-400 border border-slate-200'
                     }`}>
-                      {isDone ? <Check className="w-5 h-5" /> : `0${st.step}`}
+                      {isDone ? <Check className="w-4 h-4 sm:w-5 sm:h-5" /> : `0${st.step}`}
                     </div>
-                    <div className="mt-2 space-y-0.5">
-                      <div className={`text-xs font-bold ${isActive ? 'text-[#155EEF]' : isDone ? 'text-[#061638]' : 'text-slate-400'}`}>
+                    <div className="mt-1.5 sm:mt-2 space-y-0.5">
+                      <div className={`text-[10px] sm:text-xs font-bold leading-tight ${isActive ? 'text-[#155EEF]' : isDone ? 'text-[#061638]' : 'text-slate-400'}`}>
                         {st.title}
                       </div>
                       <div className="text-[11px] text-slate-400 hidden sm:block font-medium">{st.sub}</div>
@@ -1349,16 +1349,16 @@ export default function ApplyService() {
                   className="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-sm space-y-6"
                 >
                   {/* TOP GRADIENT SERVICE BANNER */}
-                  <div className="rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-[#155EEF] px-5 py-4 text-white shadow-md flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
-                        <FolderPlus className="w-5 h-5 text-white" />
+                  <div className="rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-[#155EEF] px-4 py-3.5 sm:px-5 sm:py-4 text-white shadow-md flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
+                        <FolderPlus className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                       </div>
-                      <h3 className="font-heading font-black text-sm sm:text-base uppercase tracking-wide truncate">
+                      <h3 className="font-heading font-black text-xs sm:text-base uppercase tracking-wide leading-snug">
                         {service.name}
                       </h3>
                     </div>
-                    <div className="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-xs border border-white/25 text-xs font-extrabold whitespace-nowrap shrink-0">
+                    <div className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/20 backdrop-blur-xs border border-white/25 text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">
                       {lang === 'ta' ? 'கட்டணம்:' : 'Fee:'} {service.fee === 0 ? (lang === 'ta' ? 'இலவசம்' : 'FREE') : `₹${Number(service.fee || 0).toFixed(2)}`}
                     </div>
                   </div>
