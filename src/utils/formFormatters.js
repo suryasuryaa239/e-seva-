@@ -90,9 +90,14 @@ export function getFieldConstraints(field = {}) {
     };
   }
 
-  // Aadhaar Number Field
+  // Aadhaar Number Field (exclude EID/URN/reference fields)
   if (
-    !isDescriptiveText && (
+    !isDescriptiveText &&
+    !lowerKey.includes('eid') &&
+    !lowerKey.includes('urn') &&
+    !lowerLabel.includes('urn') &&
+    !lowerLabel.includes('eid') &&
+    !lowerLabel.includes('reference') && (
       lowerKey.includes('aadhaar') ||
       lowerKey.includes('aadhar') ||
       lowerLabel.includes('aadhaar') ||
@@ -164,12 +169,12 @@ export function getFieldConstraints(field = {}) {
     };
   }
 
-  // Smart Ration Card Number Field
+  // Smart Ration Card Number Field (use word boundary so 'duration' / 'registration' never match)
   if (
     !isDescriptiveText && (
-      lowerKey.includes('ration') ||
+      /\bration\b/.test(lowerKey.replace(/_/g, ' ')) ||
+      /\bration\b/.test(lowerLabel) ||
       lowerKey.includes('smart_card') ||
-      lowerLabel.includes('ration') ||
       lowerLabel.includes('ரேஷன்')
     )
   ) {
