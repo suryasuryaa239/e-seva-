@@ -4,7 +4,8 @@ import {
   ShieldAlert, FileText, Upload, CheckCircle2, ArrowRight, ArrowLeft,
   AlertCircle, Lock, Info, Save, Edit3, Check, FileCheck, UserCheck, Clock, Download,
   Phone, Mail, HelpCircle, Shield, Sparkles, Building, CreditCard, QrCode, Building2, Wallet,
-  Copy, Printer, ExternalLink, User, Camera, Eye, X, Maximize2, ShieldCheck, RefreshCw, PenTool
+  Copy, Printer, ExternalLink, User, Camera, Eye, X, Maximize2, ShieldCheck, RefreshCw, PenTool,
+  Fingerprint, MapPin, Calendar, Smartphone, Map, FolderPlus, ListFilter
 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import CameraCaptureModal from '../components/CameraCaptureModal';
@@ -268,6 +269,21 @@ export default function ApplyService() {
       return ['Spouse (Husband / Wife)', 'Son', 'Daughter', 'Father', 'Mother', 'Brother / Sister', 'Other Dependent'];
     }
     return [];
+  };
+
+  const getFieldIcon = (fieldKey = '', fieldType = '') => {
+    const k = String(fieldKey).toLowerCase();
+    const t = String(fieldType).toLowerCase();
+    if (k.includes('aadhaar') || k.includes('aadhar')) return Fingerprint;
+    if (k.includes('phone') || k.includes('mobile') || t === 'phone') return Smartphone;
+    if (k.includes('email') || t === 'email') return Mail;
+    if (k.includes('district') || k.includes('state')) return Map;
+    if (k.includes('pin') || k.includes('address') || k.includes('street') || k.includes('area') || k.includes('village') || k.includes('taluk') || k.includes('city')) return MapPin;
+    if (k.includes('dob') || k.includes('date') || t === 'date') return Calendar;
+    if (k.includes('pan') || k.includes('voter') || k.includes('epic') || k.includes('ration') || k.includes('card') || k.includes('licence') || k.includes('license')) return CreditCard;
+    if (t === 'select' || t === 'dropdown') return ListFilter;
+    if (k.includes('name') || k.includes('father') || k.includes('mother') || k.includes('spouse') || k.includes('husband') || k.includes('user')) return User;
+    return FileText;
   };
 
   const { user, admin, userToken, loading: authLoading } = useAuth();
@@ -1330,68 +1346,102 @@ export default function ApplyService() {
               {currentStep === 1 && (
                 <div 
                   style={{ backgroundColor: siteSettings.service_card_bg || undefined }}
-                  className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6"
+                  className="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-sm space-y-6"
                 >
-                  
-                  <div className="border-b pb-4 border-slate-100 flex items-center justify-between">
-                    <h3 className="font-heading font-extrabold text-lg sm:text-xl text-slate-900 flex items-center gap-2">
-                      <UserCheck className="w-5 h-5 text-[#155EEF]" />
-                      <span>{t.applicantInformation}</span>
-                    </h3>
-                    <span className="text-xs text-slate-500 font-bold">* {t.requiredFieldsNotice}</span>
+                  {/* TOP GRADIENT SERVICE BANNER */}
+                  <div className="rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-[#155EEF] px-5 py-4 text-white shadow-md flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
+                        <FolderPlus className="w-5 h-5 text-white" />
+                      </div>
+                      <h3 className="font-heading font-black text-sm sm:text-base uppercase tracking-wide truncate">
+                        {service.name}
+                      </h3>
+                    </div>
+                    <div className="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-xs border border-white/25 text-xs font-extrabold whitespace-nowrap shrink-0">
+                      {lang === 'ta' ? 'கட்டணம்:' : 'Fee:'} {service.fee === 0 ? (lang === 'ta' ? 'இலவசம்' : 'FREE') : `₹${Number(service.fee || 0).toFixed(2)}`}
+                    </div>
                   </div>
 
-                  {/* PRIMARY APPLICANT CONTACT & IDENTIFICATION (FOR TRACKING & NOTIFICATIONS) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {/* SECTION 1: APPLICANT DETAILS HEADER */}
+                  <div className="flex items-center justify-between border-b pb-3.5 border-slate-100">
+                    <div className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white text-sm font-black flex items-center justify-center shadow-xs shrink-0">
+                        1
+                      </span>
+                      <h3 className="font-heading font-black text-base sm:text-lg text-[#061638]">
+                        {t.applicantInformation || (lang === 'ta' ? 'விண்ணப்பதாரர் விவரங்கள்' : 'Applicant Details')}
+                      </h3>
+                    </div>
+                    <span className="text-[11px] text-slate-500 font-bold">* {t.requiredFieldsNotice}</span>
+                  </div>
+
+                  {/* PRIMARY APPLICANT CONTACT & IDENTIFICATION */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                        {t.fullName || t.fullNameLabel || (lang === 'ta' ? 'விண்ணப்பதாரர் பெயர்' : 'Full Name')} <span className="text-rose-500">*</span>
+                      <label className="block text-xs sm:text-sm font-extrabold text-[#101D3A] mb-1.5">
+                        {t.fullName || t.fullNameLabel || (lang === 'ta' ? 'விண்ணப்பதாரர் முழுப் பெயர்' : 'Full Name of Applicant')} <span className="text-rose-500">*</span>
                       </label>
-                      <input
-                        type="text"
-                        name="user_name"
-                        placeholder={lang === 'ta' ? 'எ.கா. கார்த்திக் சுப்பிரமணியன்' : 'e.g. Karthik Subramanian'}
-                        value={applicantInfo.user_name}
-                        onChange={handleApplicantChange}
-                        className={`w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border ${errors.user_name ? 'border-rose-500 bg-rose-50/50' : 'border-slate-300'} rounded-xl text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-[#0b192c] focus:bg-white transition-all`}
-                      />
+                      <div className={`flex items-center bg-white border ${errors.user_name ? 'border-rose-500 bg-rose-50/40' : 'border-slate-200 focus-within:border-[#155EEF] focus-within:ring-2 focus-within:ring-[#155EEF]/15'} rounded-2xl overflow-hidden shadow-2xs transition-all`}>
+                        <div className="w-10 h-10 m-1.5 rounded-xl bg-[#EFF6FF] text-[#155EEF] flex items-center justify-center shrink-0">
+                          <User className="w-4.5 h-4.5" />
+                        </div>
+                        <input
+                          type="text"
+                          name="user_name"
+                          placeholder={lang === 'ta' ? 'விண்ணப்பதாரர் முழுப் பெயரை உள்ளிடவும்' : 'Enter Applicant Full Name'}
+                          value={applicantInfo.user_name}
+                          onChange={handleApplicantChange}
+                          className="w-full px-3 py-2.5 bg-transparent text-xs sm:text-sm font-medium text-[#101D3A] placeholder-slate-400 focus:outline-none"
+                        />
+                      </div>
                       {errors.user_name && <p className="text-[11px] sm:text-xs text-rose-600 font-bold mt-1">{errors.user_name}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                        {t.mobileNumber || t.mobileLabel || (lang === 'ta' ? 'கைபேசி / மொபைல் எண்' : 'Mobile Number')} <span className="text-rose-500">*</span>
+                      <label className="block text-xs sm:text-sm font-extrabold text-[#101D3A] mb-1.5">
+                        {t.mobileNumber || t.mobileLabel || (lang === 'ta' ? 'கைபேசி / மொபைல் எண்' : 'Linked Mobile Number')} <span className="text-rose-500">*</span>
                       </label>
-                      <input
-                        type="tel"
-                        name="user_phone"
-                        placeholder="e.g. 9876543210"
-                        maxLength={10}
-                        inputMode="numeric"
-                        value={applicantInfo.user_phone}
-                        onChange={handleApplicantChange}
-                        className={`w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border ${errors.user_phone ? 'border-rose-500 bg-rose-50/50' : 'border-slate-300'} rounded-xl text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-[#0b192c] focus:bg-white transition-all`}
-                      />
+                      <div className={`flex items-center bg-white border ${errors.user_phone ? 'border-rose-500 bg-rose-50/40' : 'border-slate-200 focus-within:border-[#155EEF] focus-within:ring-2 focus-within:ring-[#155EEF]/15'} rounded-2xl overflow-hidden shadow-2xs transition-all`}>
+                        <div className="w-10 h-10 m-1.5 rounded-xl bg-[#EFF6FF] text-[#155EEF] flex items-center justify-center shrink-0">
+                          <Smartphone className="w-4.5 h-4.5" />
+                        </div>
+                        <input
+                          type="tel"
+                          name="user_phone"
+                          placeholder={lang === 'ta' ? '10 இலக்க மொபைல் எண்' : 'Enter 10-Digit Mobile Number'}
+                          maxLength={10}
+                          inputMode="numeric"
+                          value={applicantInfo.user_phone}
+                          onChange={handleApplicantChange}
+                          className="w-full px-3 py-2.5 bg-transparent text-xs sm:text-sm font-medium text-[#101D3A] placeholder-slate-400 focus:outline-none"
+                        />
+                      </div>
                       {errors.user_phone && <p className="text-[11px] sm:text-xs text-rose-600 font-bold mt-1">{errors.user_phone}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                      <label className="block text-xs sm:text-sm font-extrabold text-[#101D3A] mb-1.5">
                         {t.emailAddress || t.emailLabel || (lang === 'ta' ? 'மின்னஞ்சல் முகவரி' : 'Email Address')} <span className="text-rose-500">*</span>
                       </label>
-                      <input
-                        type="email"
-                        name="user_email"
-                        placeholder="e.g. karthik@example.com"
-                        value={applicantInfo.user_email}
-                        onChange={handleApplicantChange}
-                        className={`w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border ${errors.user_email ? 'border-rose-500 bg-rose-50/50' : 'border-slate-300'} rounded-xl text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-[#0b192c] focus:bg-white transition-all`}
-                      />
+                      <div className={`flex items-center bg-white border ${errors.user_email ? 'border-rose-500 bg-rose-50/40' : 'border-slate-200 focus-within:border-[#155EEF] focus-within:ring-2 focus-within:ring-[#155EEF]/15'} rounded-2xl overflow-hidden shadow-2xs transition-all`}>
+                        <div className="w-10 h-10 m-1.5 rounded-xl bg-[#EFF6FF] text-[#155EEF] flex items-center justify-center shrink-0">
+                          <Mail className="w-4.5 h-4.5" />
+                        </div>
+                        <input
+                          type="email"
+                          name="user_email"
+                          placeholder="e.g. karthik@example.com"
+                          value={applicantInfo.user_email}
+                          onChange={handleApplicantChange}
+                          className="w-full px-3 py-2.5 bg-transparent text-xs sm:text-sm font-medium text-[#101D3A] placeholder-slate-400 focus:outline-none"
+                        />
+                      </div>
                       {errors.user_email && <p className="text-[11px] sm:text-xs text-rose-600 font-bold mt-1">{errors.user_email}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                      <label className="block text-xs sm:text-sm font-extrabold text-[#101D3A] mb-1.5">
                         {lang === 'ta' ? 'ஆதார் எண்' : 'Aadhaar Number'}{' '}
                         {isAadhaarRequired ? (
                           <span className="text-rose-500">*</span>
@@ -1399,48 +1449,57 @@ export default function ApplyService() {
                           <span className="text-slate-500 font-medium text-xs">({lang === 'ta' ? 'விருப்பத்தேர்வு' : 'Optional'})</span>
                         )}
                       </label>
-                      <input
-                        type="text"
-                        name="aadhaar_no"
-                        placeholder={isAadhaarRequired ? "e.g. 9876 5432 1098" : (lang === 'ta' ? 'ஆதார் எண் (தேவைப்பட்டால் மட்டும்)' : 'e.g. 9876 5432 1098 (Optional)')}
-                        maxLength={14}
-                        inputMode="numeric"
-                        value={applicantInfo.aadhaar_no}
-                        onChange={handleApplicantChange}
-                        className={`w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border ${errors.aadhaar_no ? 'border-rose-500 bg-rose-50/50' : 'border-slate-300'} rounded-xl text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-[#0b192c] focus:bg-white transition-all`}
-                      />
+                      <div className={`flex items-center bg-white border ${errors.aadhaar_no ? 'border-rose-500 bg-rose-50/40' : 'border-slate-200 focus-within:border-[#155EEF] focus-within:ring-2 focus-within:ring-[#155EEF]/15'} rounded-2xl overflow-hidden shadow-2xs transition-all`}>
+                        <div className="w-10 h-10 m-1.5 rounded-xl bg-[#EFF6FF] text-[#155EEF] flex items-center justify-center shrink-0">
+                          <Fingerprint className="w-4.5 h-4.5" />
+                        </div>
+                        <input
+                          type="text"
+                          name="aadhaar_no"
+                          placeholder={isAadhaarRequired ? (lang === 'ta' ? '12 இலக்க ஆதார் எண்' : 'Enter 12-Digit Aadhaar Number') : (lang === 'ta' ? '12 இலக்க ஆதார் எண் (தேவைப்பட்டால்)' : 'Enter 12-Digit Aadhaar Number (Optional)')}
+                          maxLength={14}
+                          inputMode="numeric"
+                          value={applicantInfo.aadhaar_no}
+                          onChange={handleApplicantChange}
+                          className="w-full px-3 py-2.5 bg-transparent text-xs sm:text-sm font-medium text-[#101D3A] placeholder-slate-400 focus:outline-none"
+                        />
+                      </div>
                       {errors.aadhaar_no && <p className="text-[11px] sm:text-xs text-rose-600 font-bold mt-1">{errors.aadhaar_no}</p>}
                     </div>
 
                     {/* APPLICANT RESIDENTIAL ADDRESS (FALLBACK WHEN SERVICE HAS NO SPECIFIC ADDRESS FIELD) */}
                     {!hasCustomAddressField && (
-                      <div className="sm:col-span-2 lg:col-span-4 pt-1">
-                        <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                      <div className="sm:col-span-2 pt-1">
+                        <label className="block text-xs sm:text-sm font-extrabold text-[#101D3A] mb-1.5">
                           {lang === 'ta' ? 'விண்ணப்பதாரர் முகவரி' : 'Applicant Residential Address'}{' '}
                           <span className="text-slate-500 font-medium text-xs">({lang === 'ta' ? 'விருப்பத்தேர்வு' : 'Optional'})</span>
                         </label>
-                        <input
-                          type="text"
-                          name="address"
-                          placeholder={lang === 'ta' ? 'எ.கா. கதவு எண், தெரு பெயர், ஊர், மாவட்டம், அஞ்சல் குறியீடு' : 'e.g. Door No, Street Name, City/Town, District, Pincode'}
-                          value={applicantInfo.address}
-                          onChange={handleApplicantChange}
-                          className="w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-[#0b192c] focus:bg-white transition-all"
-                        />
+                        <div className="flex items-center bg-white border border-slate-200 focus-within:border-[#155EEF] focus-within:ring-2 focus-within:ring-[#155EEF]/15 rounded-2xl overflow-hidden shadow-2xs transition-all">
+                          <div className="w-10 h-10 m-1.5 rounded-xl bg-[#EFF6FF] text-[#155EEF] flex items-center justify-center shrink-0">
+                            <MapPin className="w-4.5 h-4.5" />
+                          </div>
+                          <input
+                            type="text"
+                            name="address"
+                            placeholder={lang === 'ta' ? 'எ.கா. கதவு எண், தெரு பெயர், ஊர், மாவட்டம், அஞ்சல் குறியீடு' : 'Enter Door No, Street Name, City/Town, District, Pincode'}
+                            value={applicantInfo.address}
+                            onChange={handleApplicantChange}
+                            className="w-full px-3 py-2.5 bg-transparent text-xs sm:text-sm font-medium text-[#101D3A] placeholder-slate-400 focus:outline-none"
+                          />
+                        </div>
                       </div>
                     )}
                   </div>
 
                   {/* DYNAMIC SERVICE SPECIFIC FIELDS */}
                   {Object.keys(groupedFields).length > 0 && (
-                    <div className="pt-6 border-t border-slate-100 space-y-6">
-                      <h4 className="font-heading font-extrabold text-base text-slate-900 flex items-center gap-2">
-                        <FileText className="w-5 h-5 text-[#155EEF]" />
-                        <span className="text-base sm:text-lg font-extrabold">{t.customInputsTitle}</span>
-                      </h4>
-
+                    <div className="pt-4 border-t border-slate-100 space-y-6">
                       {Object.entries(groupedFields).map(([secTitle, secFields], sIdx) => {
                         const localizedSecTitle = getLocalizedSectionTitle(secTitle, lang);
+                        const hasPinOrAddress = secFields.some(sf => {
+                          const sk = String(sf.field_name || sf.name || '').toLowerCase();
+                          return sk.includes('pin') || sk.includes('address');
+                        });
                         return (
                           <div 
                             key={sIdx} 
@@ -1448,19 +1507,32 @@ export default function ApplyService() {
                               backgroundColor: siteSettings.service_form_bg || undefined,
                               borderColor: siteSettings.service_form_border || undefined
                             }}
-                            className="space-y-4 bg-slate-50/80 p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs transition-colors"
+                            className="space-y-4 transition-colors"
                           >
-                            <h5 
-                              style={{
-                                color: siteSettings.service_form_title_color || undefined,
-                                borderBottomColor: siteSettings.service_form_border || undefined
-                              }}
-                              className="text-xs sm:text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-slate-200/80 pb-2 transition-colors"
-                            >
-                              {localizedSecTitle}
-                            </h5>
+                            <div className="flex items-center gap-3">
+                              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white text-sm font-black flex items-center justify-center shadow-xs shrink-0">
+                                {sIdx + 2}
+                              </span>
+                              <h5 
+                                style={{ color: siteSettings.service_form_title_color || undefined }}
+                                className="text-base sm:text-lg font-black text-[#061638]"
+                              >
+                                {localizedSecTitle}
+                              </h5>
+                            </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                            {hasPinOrAddress && (
+                              <div className="bg-[#EFF6FF] border border-blue-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-[#155EEF] flex items-center gap-2">
+                                <Sparkles className="w-4 h-4 shrink-0" />
+                                <span>
+                                  {lang === 'ta'
+                                    ? 'சரியான 6 இலக்க அஞ்சல் குறியீடு மற்றும் முகவரி விவரங்களை உள்ளிடவும்'
+                                    : 'Enter accurate address, District, Taluk & 6-digit PIN Code details'}
+                                </span>
+                              </div>
+                            )}
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               {secFields.filter(isFieldVisible).map((f, fIdx) => {
                                 const key = f.field_name || f.name;
                                 const fType = (f.field_type || f.type || 'text').toLowerCase();
@@ -1476,10 +1548,11 @@ export default function ApplyService() {
                                   ? getDefaultFieldOptions(f, service?.slug || serviceParam)
                                   : rawParsedOpts;
                                 const placeholderText = getLocalizedPlaceholder(f.placeholder, rawLabel, lang);
+                                const FieldIcon = getFieldIcon(key, fType);
 
                                 return (
                                   <div key={fIdx} className={isTextArea ? 'sm:col-span-2' : ''}>
-                                    <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                                    <label className="block text-xs sm:text-sm font-extrabold text-[#101D3A] mb-1.5">
                                       {fLabel}{' '}
                                       {isFieldRequired(f) ? (
                                         <span className="text-rose-500 font-bold">*</span>
@@ -1491,31 +1564,36 @@ export default function ApplyService() {
                                     </label>
 
                                     {isSelect ? (
-                                      <select
-                                        value={fieldValues[key] || ''}
-                                        onChange={e => handleInputChange(key, e.target.value)}
-                                        className={`w-full px-3.5 py-2.5 sm:py-3 bg-white border ${hasErr ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-xl text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-[#0b192c]`}
-                                      >
-                                        <option value="">
-                                          {lang === 'ta' ? `-- ${fLabel} தேர்ந்தெடுக்கவும் --` : `-- Select ${fLabel} --`}
-                                        </option>
-                                        {optionsList.map((opt, oIdx) => {
-                                          const optVal = typeof opt === 'object' && opt !== null ? (opt.value ?? opt.label ?? '') : opt;
-                                          const optLabel = typeof opt === 'object' && opt !== null ? (opt.label ?? opt.value ?? '') : opt;
-                                          return (
-                                            <option key={oIdx} value={optVal}>
-                                              {getLocalizedOption(optLabel, lang)}
-                                            </option>
-                                          );
-                                        })}
-                                      </select>
+                                      <div className={`flex items-center bg-white border ${hasErr ? 'border-rose-500 bg-rose-50/40' : 'border-slate-200 focus-within:border-[#155EEF] focus-within:ring-2 focus-within:ring-[#155EEF]/15'} rounded-2xl overflow-hidden shadow-2xs transition-all`}>
+                                        <div className="w-10 h-10 m-1.5 rounded-xl bg-[#EFF6FF] text-[#155EEF] flex items-center justify-center shrink-0">
+                                          <FieldIcon className="w-4.5 h-4.5" />
+                                        </div>
+                                        <select
+                                          value={fieldValues[key] || ''}
+                                          onChange={e => handleInputChange(key, e.target.value)}
+                                          className="w-full px-3 py-2.5 bg-transparent text-xs sm:text-sm font-medium text-[#101D3A] focus:outline-none cursor-pointer"
+                                        >
+                                          <option value="">
+                                            {lang === 'ta' ? `-- ${fLabel} தேர்ந்தெடுக்கவும் --` : `-- Select ${fLabel} --`}
+                                          </option>
+                                          {optionsList.map((opt, oIdx) => {
+                                            const optVal = typeof opt === 'object' && opt !== null ? (opt.value ?? opt.label ?? '') : opt;
+                                            const optLabel = typeof opt === 'object' && opt !== null ? (opt.label ?? opt.value ?? '') : opt;
+                                            return (
+                                              <option key={oIdx} value={optVal}>
+                                                {getLocalizedOption(optLabel, lang)}
+                                              </option>
+                                            );
+                                          })}
+                                        </select>
+                                      </div>
                                     ) : isRadio ? (
                                       <div className="flex flex-wrap gap-2.5 py-1">
                                         {optionsList.map((opt, oIdx) => {
                                           const optVal = typeof opt === 'object' && opt !== null ? (opt.value ?? opt.label ?? '') : opt;
                                           const optLabel = typeof opt === 'object' && opt !== null ? (opt.label ?? opt.value ?? '') : opt;
                                           return (
-                                            <label key={oIdx} className="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer bg-white px-3 py-2 rounded-xl border border-slate-200 hover:border-orange-400 transition-colors shadow-2xs">
+                                            <label key={oIdx} className="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer bg-white px-3 py-2 rounded-xl border border-slate-200 hover:border-[#155EEF] transition-colors shadow-2xs">
                                               <input
                                                 type="radio"
                                                 name={key}
@@ -1540,27 +1618,37 @@ export default function ApplyService() {
                                         <span>{f.helpText || (lang === 'ta' ? 'நான் இந்த அறிவிப்பை ஒப்புக்கொள்கிறேன்' : 'I agree to this declaration')}</span>
                                       </label>
                                     ) : isTextArea ? (
-                                      <textarea
-                                        rows={3}
-                                        placeholder={placeholderText}
-                                        value={fieldValues[key] || ''}
-                                        onChange={e => handleInputChange(key, e.target.value)}
-                                        className={`w-full px-3.5 py-2.5 sm:py-3 bg-white border ${hasErr ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-xl text-xs sm:text-sm font-normal text-slate-800 focus:ring-2 focus:ring-[#0b192c]`}
-                                      />
+                                      <div className={`flex items-start bg-white border ${hasErr ? 'border-rose-500 bg-rose-50/40' : 'border-slate-200 focus-within:border-[#155EEF] focus-within:ring-2 focus-within:ring-[#155EEF]/15'} rounded-2xl overflow-hidden shadow-2xs transition-all`}>
+                                        <div className="w-10 h-10 m-1.5 rounded-xl bg-[#EFF6FF] text-[#155EEF] flex items-center justify-center shrink-0">
+                                          <FieldIcon className="w-4.5 h-4.5" />
+                                        </div>
+                                        <textarea
+                                          rows={3}
+                                          placeholder={placeholderText}
+                                          value={fieldValues[key] || ''}
+                                          onChange={e => handleInputChange(key, e.target.value)}
+                                          className="w-full px-3 py-2.5 bg-transparent text-xs sm:text-sm font-medium text-[#101D3A] placeholder-slate-400 focus:outline-none"
+                                        />
+                                      </div>
                                     ) : (
                                       (() => {
                                         const constraints = getFieldConstraints(f);
                                         return (
-                                          <input
-                                            type={fType === 'date' ? 'date' : 'text'}
-                                            placeholder={constraints.placeholder || placeholderText}
-                                            maxLength={constraints.maxLength}
-                                            inputMode={constraints.inputMode}
-                                            style={constraints.style}
-                                            value={fieldValues[key] || ''}
-                                            onChange={e => handleInputChange(key, e.target.value, f)}
-                                            className={`w-full px-3.5 py-2.5 sm:py-3 bg-white border ${hasErr ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-xl text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-[#0b192c]`}
-                                          />
+                                          <div className={`flex items-center bg-white border ${hasErr ? 'border-rose-500 bg-rose-50/40' : 'border-slate-200 focus-within:border-[#155EEF] focus-within:ring-2 focus-within:ring-[#155EEF]/15'} rounded-2xl overflow-hidden shadow-2xs transition-all`}>
+                                            <div className="w-10 h-10 m-1.5 rounded-xl bg-[#EFF6FF] text-[#155EEF] flex items-center justify-center shrink-0">
+                                              <FieldIcon className="w-4.5 h-4.5" />
+                                            </div>
+                                            <input
+                                              type={fType === 'date' ? 'date' : 'text'}
+                                              placeholder={constraints.placeholder || placeholderText}
+                                              maxLength={constraints.maxLength}
+                                              inputMode={constraints.inputMode}
+                                              style={constraints.style}
+                                              value={fieldValues[key] || ''}
+                                              onChange={e => handleInputChange(key, e.target.value, f)}
+                                              className="w-full px-3 py-2.5 bg-transparent text-xs sm:text-sm font-medium text-[#101D3A] placeholder-slate-400 focus:outline-none"
+                                            />
+                                          </div>
                                         );
                                       })()
                                     )}
